@@ -532,10 +532,34 @@ const SCHEDULE = ["pyram-1","minx-1","clock-1","skewb-1","444-1","pyram-2","minx
                   "333oh-1","333bf-1","333-1","222-1","333oh-2","333bf-2","333-2","222-2","333oh-3","333bf-3","333-3","222-3"];
 
 /* ---------- ustawienia (localStorage tylko jako wygoda) ---------- */
+/* link z ustawieniami: ?u=<base64url(JSON)> — ustawienia z linku mają pierwszeństwo nad localStorage tej przeglądarki */
+const PUBLIC_URL = "https://kbober99.github.io/cf-live/";
+const LINK = (()=>{ try{
+  const m = location.search.match(/[?&]u=([^&#]+)/); if(!m) return null;
+  const b = atob(decodeURIComponent(m[1]).replace(/-/g,"+").replace(/_/g,"/"));
+  const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c=>c.charCodeAt(0))));
+  return j && j.v===1 ? j : null;
+}catch(e){ return null; } })();
+const LS_OV = (LINK && LINK.ls) || {};
 const LS = {
-  get(k,d){try{const v=localStorage.getItem("cflive:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
-  set(k,v){try{localStorage.setItem("cflive:"+k,JSON.stringify(v))}catch(e){}}
+  get(k,d){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)){ const v=LS_OV[k]; return v==null?d:v; }
+    try{const v=localStorage.getItem("cflive:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  raw(k){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)) return LS_OV[k]==null?null:LS_OV[k];
+    try{const v=localStorage.getItem("cflive:"+k);return v==null?null:JSON.parse(v)}catch(e){return null} },
+  set(k,v){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)) LS_OV[k]=v; try{localStorage.setItem("cflive:"+k,JSON.stringify(v))}catch(e){}}
 };
+const LINK_KEYS = ["cfg","comp","ptsMode","charts","duelSlides","duelSkipDecided","board","slInt","slTypes","slSmooth","demoStep2"];
+function makeViewLink(o){
+  const ls = {}; LINK_KEYS.concat(["src:"+S.compId]).forEach(k=>{ ls[k] = LS.raw(k); });
+  if(ls.cfg && !Object.keys(ls.cfg).length) ls.cfg = null;
+  ls.comp = S.compId; ls["src:"+S.compId] = S.source;
+  const j = {v:1, ls}; if(o.pin) j.pin = o.pin; if(o.hc) j.hc = 1; if(o.na) j.na = 1;
+  const u8 = new TextEncoder().encode(JSON.stringify(j)); let b = "";
+  for(let i=0;i<u8.length;i++) b += String.fromCharCode(u8[i]);
+  const enc = btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  const base = /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname) ? location.origin+location.pathname : PUBLIC_URL;
+  return base + "?u=" + enc + "#" + (o.route||"wyniki");
+}
 let cfg = Object.assign({}, CONFIG, LS.get("cfg", {}));
 /* tryb punktów LIVE: "prognoza" = stan gdyby zawody skończyły się teraz, "pewne" = tylko punkty już zagwarantowane */
 const SURE = () => LS.get("ptsMode", CONFIG.ptsMode||"prognoza")==="pewne";
@@ -1430,7 +1454,7 @@ function renderChrome(){
   const cc = compCfg();
   $("#compSel").innerHTML = cfg.competitions.map(c=>`<option value="${esc(c.wcaId)}"${c.wcaId===S.compId?" selected":""}>${esc(c.name)}</option>`).join("");
   const r = route(), league = cc.league;
-  const tabs = [["wyniki","Wyniki"]].concat(bdCfg().on?[["tablica","Tablica"]]:[]).concat(league?[["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]]:[]).concat([["admin","Admin"]]);
+  const tabs = [["wyniki","Wyniki"]].concat(bdCfg().on?[["tablica","Tablica"]]:[]).concat(league?[["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]]:[]).concat(LINK && LINK.na ? [] : [["admin","Admin"]]);
   $("#tabs").innerHTML = tabs.map(([h,l])=>`<a href="#${h}" class="${(r===h||r.startsWith(h+"-")||(h==="wyniki"&&r.startsWith("runda-")))?"on":""}">${l}</a>`).join("")
     + `<a href="#slajdy" class="slides-link">▶ Slajdy</a>`;
   const pill = S.source==="demo" ? `<span class="pill demo">Demo · symulacja</span>`
@@ -2029,6 +2053,17 @@ function renderAdmin(){
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i podium (F)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bNeed"${bdCfg().need?" checked":""} style="width:auto"> „Czego potrzebuje”: czas na ostatnią próbę (awans / złoto / podium)</label>
     </div>
+    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Link z ustawieniami</h3>
+      <p class="small" style="margin:0 0 10px">Link zapisuje wszystkie obecne ustawienia z tej przeglądarki: zawody, źródło (live/demo), tryb punktów, tablicę, slajdy, wybrane pojedynki. Kto go otworzy, widzi dokładnie ten widok, niezależnie od swoich zapisanych ustawień. Najpierw ustaw wszystko, potem wygeneruj link.</p>
+      <div class="row" style="gap:14px;flex-wrap:wrap">
+        <label>Widok <select id="lRoute">${[["slajdy","Slajdy (rzutnik)"],["wyniki","Wyniki"],["tablica","Tablica"],["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]].map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>
+        <label>Runda na slajdach <select id="lPin"><option value="">Automatycznie (trwające rundy)</option>${S.comp?S.comp.events.flatMap(ev=>ev.rounds.filter(r=>r.open).map(r=>`<option value="${r.key}">${esc(ev.name)} · ${esc(r.name)}</option>`)).join(""):""}</select></label>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="lHc" checked style="width:auto"> Schowaj panel sterowania slajdów (przycisk ⚙ go przywraca)</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="lNa" style="width:auto"> Ukryj zakładkę Admin u oglądającego</label>
+      <div class="row" style="margin-top:10px"><button class="btn" id="lGen" type="button">Generuj link</button><button class="btn ghost" id="lCopy" type="button" disabled>Kopiuj</button><a class="btn ghost" id="lOpen" target="_blank" rel="noopener" hidden>Otwórz</a></div>
+      <textarea id="lOut" rows="3" readonly style="margin-top:8px;font-size:12px" placeholder="Tu pojawi się link"></textarea>
+    </div>
     <label>Obsługiwane zawody (JSON: wcaId, name, search = fragment nazwy do wyszukania w WCA Live, league = liczyć klasyfikacje CFL)
       <textarea id="aComps" rows="8">${esc(JSON.stringify(cfg.competitions,null,2))}</textarea></label>
     <label>Aliasy nazwisk: „nazwisko w WCA Live”: „nazwisko w klasyfikacji CF”
@@ -2055,6 +2090,9 @@ function renderAdmin(){
   const bSave = ()=>{ LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, chances:$("#bCh").checked, need:$("#bNeed").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
   ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bCh","#bNeed"].forEach(id=>$(id).onchange=bSave);
   $("#aSkipDec").onchange=e=>LS.set("duelSkipDecided", e.target.checked);
+  $("#lGen").onclick=()=>{ const u = makeViewLink({route:$("#lRoute").value, pin:$("#lPin").value||null, hc:$("#lHc").checked, na:$("#lNa").checked});
+    $("#lOut").value = u; $("#lCopy").disabled = false; $("#lOpen").href = u; $("#lOpen").hidden = false; $("#lOut").select(); };
+  $("#lCopy").onclick=async()=>{ const t=$("#lOut"); try{ await navigator.clipboard.writeText(t.value); out("Skopiowano link do schowka."); }catch(e){ t.select(); try{ document.execCommand("copy"); out("Skopiowano link do schowka."); }catch(_){ out("Zaznacz link i skopiuj ręcznie (Ctrl+C)."); } } };
   $("#aCharts").onchange=e=>{ LS.set("charts", e.target.checked); if(e.target.checked) startHistory(); };
   main.querySelectorAll("input[name=ptsMode]").forEach(c=>c.onchange=()=>{ LS.set("ptsMode", c.value); recalcCFL(); out("Tryb punktów: "+(c.value==="pewne"?"pewne":"prognoza")+"."); });
   $("#aSave").onclick = ()=>{ try{
@@ -2074,7 +2112,7 @@ function renderAdmin(){
 /* =====================================================================
    TRYB SLAJDÓW (rzutnik)
    ===================================================================== */
-const SL = { pin:null, i:0, timer:null, t0:0, paused:false, interval:LS.get("slInt",12), types:Object.assign({round:true,open:true,league:true,cat:true,duels:true,board:true},LS.get("slTypes",{})), smooth:LS.get("slSmooth",false), duelsN:6, lastI:-1, idleT:null, raf:null };
+const SL = { pin:null, i:0, timer:null, t0:0, paused:false, interval:LS.get("slInt",12), types:Object.assign({round:true,open:true,league:true,cat:true,duels:true,board:true},LS.get("slTypes",{})), smooth:LS.get("slSmooth",false), duelsN:6, lastI:-1, idleT:null, raf:null, ctrlHidden: !!(LINK && LINK.hc) };
 function focusRounds(){
   const all = S.comp.events.flatMap(ev=>ev.rounds.map(r=>[ev,r]));
   if(SL.pin){ const hit = all.find(([,r])=>r.key===SL.pin); if(hit) return [hit]; }
@@ -2127,7 +2165,8 @@ function slideClass(kind, rows, n, from=0){
   return h + `</tbody></table>`;
 }
 function openSlides(){
-  const el = $("#slides"); if(el.hidden) SL.pin = S.viewRound || null;
+  const el = $("#slides");
+  if(el.hidden){ if(LINK && LINK.pin && !SL.linkPinUsed){ SL.linkPinUsed = true; SL.pin = LINK.pin; } else SL.pin = S.viewRound || null; }
   el.hidden = false; document.body.style.overflow="hidden";
   SL.i = 0; drawSlide(); armSlide();
   el.onmousemove = ()=>{ el.classList.remove("idle"); clearTimeout(SL.idleT); SL.idleT=setTimeout(()=>el.classList.add("idle"),3000); };

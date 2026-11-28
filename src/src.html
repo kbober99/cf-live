@@ -1,0 +1,2240 @@
+<meta charset="utf-8">
+<title>CF Live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap">
+<style>
+/* Układ: granatowy pasek marki u góry, pod nim zakładki; treść to prostokątne karty z tabelami w stylu tablicy wyników. */
+:root{
+  /* finał CFL: czarno-złoty, jeden ciemny wygląd niezależnie od motywu */
+  --navy:#000000; --gold:#D4AF37; --gold-h:#E6C352; --rasp:#E2C25A; --on-gold:#0A0A0A;
+  --m1:#D4AF37; --silver:#A9AEB8; --bronze:#B87333;
+  --bg:#0A0A0A; --surface:#141414; --surface-2:#1D1C1A; --fg:#F3EFE6; --muted:#A39E92; --line:#2C2A25;
+  --adv:#13301F; --adv-fg:#7FD9A1; --up:#4CC77F; --down:#FF6B74; --demo:#E5484D; --wait:#6FA8E8;
+  --head:"Rubik","Segoe UI",system-ui,sans-serif; --body:"Ubuntu","Segoe UI",system-ui,sans-serif; --mono:"Ubuntu Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#000}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* pasek marki */
+.brand{background:#000;border-bottom:2px solid var(--gold);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+@media (max-width:760px){.brand{position:static}}
+.brand .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.logo{font-family:var(--head);font-weight:800;letter-spacing:.06em;font-size:20px;text-transform:uppercase;display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
+.logo b{background:var(--gold);color:var(--on-gold);padding:2px 7px}
+.compname{font-family:var(--head);font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:13px;opacity:.9;min-width:0}
+.compname select{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:4px 6px;font:inherit;max-width:100%}
+.compname select option{color:#0A0A0A}
+.status{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.pill.live{background:var(--gold);color:var(--on-gold)}
+.pill.live i{width:7px;height:7px;border-radius:50%;background:var(--on-gold);animation:pulse 1.4s infinite}
+.pill.demo{background:var(--demo);color:#fff}
+.pill.err{background:#5a1a2a;color:#fff}
+@keyframes pulse{50%{opacity:.25}}
+.srcbtn{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:4px 10px;font-size:12px}
+.srcbtn:hover{border-color:#fff}
+.upd{opacity:.75}
+
+/* zakładki */
+.tabs{background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;padding:13px 14px 11px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--fg)}
+.tabs a.on{color:var(--fg);border-bottom-color:var(--gold)}
+.tabs a.slides-link{margin-left:auto;color:var(--rasp)}
+
+/* baner demo */
+.demobar{background:repeating-linear-gradient(135deg,#1E1E1E 0 14px,#262626 14px 28px);color:var(--fg);border-bottom:2px solid var(--demo)}
+.demobar .wrap{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;padding-block:9px;font-size:13px}
+.demobar strong{font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;background:var(--demo);color:#fff;padding:2px 8px}
+.demobar input[type=range]{flex:1 1 220px;accent-color:var(--gold);min-width:0}
+.demobar button{background:var(--gold);color:var(--on-gold);border:0;padding:5px 12px;font-size:12px}
+.demobar .stage{font-weight:700;min-width:0}
+.notice{background:var(--surface);border-left:4px solid var(--gold);padding:12px 16px;margin:16px 0;font-size:14px}
+.notice.warn{border-left-color:var(--demo)}
+
+main{padding-block:22px 60px}
+h1,h2,h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.04em;text-wrap:balance;margin:0}
+h1{font-size:24px;font-weight:800}
+h2{font-size:18px;font-weight:700;display:inline-block;padding-bottom:4px;border-bottom:3px solid var(--gold);margin-bottom:14px}
+h3{font-size:14px;font-weight:700}
+.sub{color:var(--muted);font-size:13px;margin:6px 0 16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+.card{background:var(--surface);border:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:6px 12px;font-family:var(--head);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--fg);text-decoration:none}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+
+/* siatka konkurencji */
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ev{padding:14px 16px}
+.ev h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ev .cfl{font-size:10px;color:var(--rasp);letter-spacing:.08em}
+.rnd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;margin-top:6px;background:var(--surface-2);text-decoration:none;font-size:14px}
+.rnd:hover{outline:1px solid var(--gold)}
+.rnd .st{font-size:11px;font-family:var(--head);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.rnd .st.on{color:var(--rasp)}
+.rnd .st.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:5px;vertical-align:1px;animation:pulse 1.4s infinite}
+.rnd .st.done{color:var(--adv-fg)}
+.rnd.closed{opacity:.55}
+.rnd .when{font-style:normal;color:var(--muted);font-size:12.5px;margin-left:10px;font-variant-numeric:tabular-nums}
+
+/* tabele */
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:right;padding:9px 8px;border-bottom:2px solid var(--line);white-space:nowrap;background:var(--surface)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th.l,td.l{text-align:left}
+td.name{text-align:left;font-weight:500;white-space:normal;min-width:150px}
+td.name button{background:none;border:0;padding:0;color:inherit;text-align:left;font-weight:500}
+td.name button:hover{color:var(--rasp);text-decoration:underline}
+td.pos{font-family:var(--head);font-weight:700;width:44px}
+td.big{font-family:var(--head);font-weight:700;font-size:16px}
+td.em .plus{font-size:18px}
+td.big.em{font-size:20px;color:#fff}
+td.em small.alt{font-size:11px}
+.tot2{border-right:1px solid rgba(212,175,55,.35)!important;padding-right:16px!important}
+td.pre{padding-left:16px}
+th.c,td.pre.c{text-align:center!important}
+.evi{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.evl{display:inline-flex;align-items:center;gap:7px}
+th.ce,td.ce{text-align:center;padding-left:4px;padding-right:4px;min-width:34px}
+th.ce .evi.th{width:18px;height:18px;color:var(--muted)}
+th.ce.sep,td.ce.sep{border-left:1px solid var(--line)}
+td.ce{font-family:var(--head);font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+td.ce.al{color:var(--fg)}
+tr.done td.big.em{color:#B9B3A6}
+tr.out td.big.em{color:var(--muted)}
+td.att{font-family:var(--mono);font-size:14px;color:var(--fg)}
+td.att.x{color:var(--muted)}
+td.res{font-family:var(--mono);font-weight:700;font-size:15px}
+th.c,td.c{text-align:center}
+td.c.hasrec{padding-left:3.4em;padding-right:3.4em}
+.rv{position:relative;display:inline-block}
+.rslot{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:6px;line-height:1}
+.rslot .tag{margin:0}
+#slides .tag.rec{font-size:1.6vh;background:#D4AF37;color:#0A0A0A;border-color:#D4AF37}
+tr.adv td{background:var(--adv)}
+tr.adv td.pos{color:var(--adv-fg)}
+tr.advq td{background:rgba(212,175,55,.10)}
+tr.advq td.pos{color:var(--gold)}
+tr.out td{color:var(--muted);opacity:.5}
+tr.done td{color:#B9B3A6}
+tr.done td.name{color:#A8A296}
+tr.done .plus{color:#A8925A}
+.tag.done{color:#8F8A80;border-color:#4A463F;background:transparent}
+tr.out td.name{font-weight:400}
+td.pts-s{font-size:12px;color:var(--muted);font-weight:500}
+.mv{font-size:12px;font-weight:700;font-family:var(--head)}
+.mv.up{color:var(--up)} .mv.dn{color:var(--down)} .mv.eq{color:var(--muted)}
+.plus{color:var(--rasp);font-weight:700}
+td.fin{white-space:nowrap}
+small.alt{display:block;font-size:10.5px;font-weight:500;color:var(--muted);line-height:1.1;margin-top:1px}
+.tag{display:inline-block;font-size:10px;font-family:var(--head);font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;margin-left:6px;vertical-align:2px;border:1px solid var(--line);color:var(--muted)}
+.tag.wait{border-color:var(--wait);color:var(--wait)}
+.tag.rec{background:var(--gold);color:var(--on-gold);border-color:var(--gold);margin-left:0}
+.medal{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;color:#0A0A0A}
+.tbm{font-size:9px;color:var(--gold,#C9A227);margin-left:2px;vertical-align:super;cursor:help}
+.m1{background:var(--m1)} .m2{background:var(--silver)} .m3{background:var(--bronze);color:#fff}
+tr.chg td{animation:flash 2.4s ease-out}
+@keyframes flash{0%{background:rgba(212,175,55,.3)}100%{background:transparent}}
+.hide-s{}
+@media (max-width:760px){.hide-s{display:none}}
+.small{font-size:12px;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0}
+.assume{margin-top:28px;font-size:13px;color:var(--muted);max-width:75ch}
+.assume li{margin:4px 0}
+.more{margin:10px 0;background:none;border:1px solid var(--line);padding:7px 14px;color:var(--fg)}
+
+/* karta zawodnika */
+dialog{border:0;padding:0;max-width:min(760px,calc(100vw - 32px));width:100%;background:var(--surface);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dlg-h{background:#000;border-bottom:2px solid var(--gold);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dlg-h h3{font-size:17px}
+.dlg-h button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;padding:3px 10px}
+.dlg-b{padding:16px 18px;max-height:70vh;overflow:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px}
+.kpi{background:var(--surface-2);padding:10px 12px}
+.kpi span{display:block;font-size:11px;font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.kpi b{font-family:var(--head);font-size:20px}
+
+/* admin */
+.form{display:grid;gap:14px;max-width:760px}
+.form label{display:grid;gap:4px;font-size:13px;font-weight:500}
+.form input,.form textarea,.form select{font:inherit;padding:8px 10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:100%}
+.form textarea{min-height:90px;font-family:var(--mono);font-size:13px}
+.btn{background:var(--gold);color:var(--on-gold);border:0;padding:9px 16px;font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+.btn:hover{background:var(--gold-h)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+pre.out{background:var(--surface-2);padding:10px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
+
+/* SLAJDY (rzutnik) */
+#slides{position:fixed;inset:0;z-index:50;background:#050505;color:#fff;display:flex;flex-direction:column;
+  padding:max(2.2vh,env(safe-area-inset-top,0px)) max(3vw,env(safe-area-inset-right,0px)) max(2vh,env(safe-area-inset-bottom,0px)) max(3vw,env(safe-area-inset-left,0px))}
+#slides .s-top{display:flex;align-items:center;gap:2vw;font-family:var(--head);text-transform:uppercase;letter-spacing:.05em}
+#slides .s-logo{font-weight:800;font-size:2.6vh;display:flex;gap:.6vw;align-items:center}
+#slides .s-logo b{background:#D4AF37;color:#0A0A0A;padding:.2vh .6vw}
+#slides .s-comp{font-size:2vh;opacity:.75}
+#slides .s-right{margin-left:auto;display:flex;gap:1.2vw;align-items:center;font-size:1.7vh}
+#slides .s-title{margin:2.6vh 0 1.6vh;display:flex;align-items:baseline;gap:2vw;flex-wrap:wrap}
+#slides .s-title h1{font-size:5.2vh;font-weight:800;letter-spacing:.03em;border-bottom:.6vh solid #D4AF37;padding-bottom:.4vh}
+#slides .s-title .s-sub{font-size:2.4vh;opacity:.75;font-family:var(--head);text-transform:uppercase;letter-spacing:.06em}
+#slides .s-body{flex:1;min-height:0;overflow:hidden}
+#slides table{font-size:3.6vh}
+#slides th{background:transparent;color:rgba(255,255,255,.6);border-bottom:.3vh solid rgba(255,255,255,.25);font-size:1.7vh;padding:.9vh .8vw}
+#slides td{border-bottom:1px solid rgba(255,255,255,.12);padding:1.35vh .8vw;color:#fff}
+#slides td.att{font-size:2.6vh;color:rgba(255,255,255,.85)}
+#slides td.att.x{color:rgba(255,255,255,.4)}
+#slides td.res{font-size:4vh}
+#slides td.pre{font-size:2.3vh;color:rgba(255,255,255,.55)}
+#slides td.pos{font-size:3.1vh;width:6vw}
+#slides td.name{min-width:0}
+#slides tr.adv td{background:rgba(76,199,127,.16)}
+#slides tr.adv td.pos{color:#7FD9A1}
+#slides tr.advq td{background:rgba(212,175,55,.14)}
+#slides tr.advq td.pos{color:#D4AF37}
+#slides .medal{width:4.4vh;height:4.4vh}
+#slides .mv{font-size:2vh}
+#slides .mv.up{color:#4CC77F} #slides .mv.dn{color:#FF6B74} #slides .mv.eq{color:rgba(255,255,255,.4)}
+#slides .plus{color:#F2D27A}
+#slides small.alt{display:block;font-size:1.55vh;line-height:1;color:#9a9a9a;margin-top:.2vh}
+#slides td.fin,#slides td.res{line-height:1}
+#slides .dt tr.sum .cell{flex-direction:column;gap:.3vh}
+#slides .tag{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.7);font-size:1.3vh}
+#slides .tag.wait{border-color:#6FA8E8;color:#6FA8E8}
+#slides .s-foot{display:flex;align-items:center;gap:1.5vw;font-size:1.6vh;opacity:.8;padding-top:1.2vh}
+#slides .s-dots{display:flex;gap:.4vw;flex-wrap:wrap}
+#slides .s-dots i{width:1.1vh;height:1.1vh;background:rgba(255,255,255,.25)}
+#slides .s-dots i.on{background:#D4AF37}
+#slides .s-bar{height:.4vh;background:rgba(255,255,255,.12);margin-top:1vh}
+#slides .s-bar i{display:block;height:100%;background:#D4AF37;width:0}
+#slides .s-ctrl{position:absolute;right:max(3vw,env(safe-area-inset-right,0px));bottom:max(5vh,env(safe-area-inset-bottom,0px));background:rgba(10,10,10,.95);border:1px solid rgba(255,255,255,.2);padding:12px 14px;display:grid;gap:8px;font-size:13px;font-family:var(--body);transition:opacity .3s;width:min(320px,calc(100vw - 32px))}
+#slides.idle .s-ctrl{opacity:0;pointer-events:none}
+#slides .s-ctrl{padding-top:30px}
+#slides .s-x{position:absolute;top:4px;right:6px;background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:2px 8px}
+#slides .s-x:hover{color:#D4AF37}
+#slides .s-gear{position:absolute;right:max(3vw,env(safe-area-inset-right,0px));bottom:max(5vh,env(safe-area-inset-bottom,0px));background:rgba(10,10,10,.9);color:#fff;border:1px solid rgba(255,255,255,.25);padding:6px 12px;font-size:13px;transition:opacity .3s}
+#slides.idle .s-gear{opacity:0;pointer-events:none}
+#slides.idle{cursor:none}
+#slides .s-ctrl label{display:flex;gap:8px;align-items:center}
+#slides .s-ctrl .row button{background:#D4AF37;color:#0A0A0A;border:0;padding:5px 10px;font-size:12px}
+#slides .s-ctrl input[type=number]{width:60px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:3px}
+#slides .s-demo{background:#E5484D;color:#fff;padding:.3vh .8vw;font-weight:800}
+#slides .s-empty{font-size:3vh;opacity:.7;margin-top:6vh}
+#slides tr.out td{opacity:.42}
+#slides tr.done td{opacity:.72}
+#slides .s-stage{display:flex;flex-direction:column;flex:1;min-height:0}
+#slides .s-stage.enter{animation:sIn .7s ease-out}
+#slides .s-stage.leave{transition:opacity .4s ease-in,transform .4s ease-in;opacity:0;transform:translateY(-1vh)}
+@keyframes sIn{from{opacity:0;transform:translateY(1.5vh)}to{opacity:1;transform:none}}
+/* pojedynki */
+.duels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:12px}
+.duel{padding:14px 16px;display:grid;gap:10px;min-width:0;align-content:start}
+.duel-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.duel-h h3{font-size:13px;color:var(--rasp)}
+.duel-h .gap{font-family:var(--head);font-weight:700;font-size:13px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.people .side.in{box-shadow:inset 0 3px 0 var(--gold)}
+.tag.live-t{border-color:var(--gold);color:var(--rasp)}
+.vs .pre,.people .pre{margin-top:4px}
+.people .side{background:var(--surface-2);padding:10px 12px;min-width:0}
+.people .nm{font-weight:700;font-size:15px}
+.people .tot{font-family:var(--head);font-weight:800;font-size:22px}
+.people .meta{font-size:12px;color:var(--muted)}
+.vs .mid{font-family:var(--head);font-weight:800;color:var(--rasp);font-size:13px;text-align:center}
+.duel table td,.duel table th{padding:4px 6px;font-size:13px}
+.also{font-size:12px;color:var(--muted)}
+.chances{display:flex;gap:16px;align-items:flex-end;margin:6px 0 4px;flex-wrap:wrap}
+.chance{display:flex;flex-direction:column}
+.chance span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.chance.now b{font-family:var(--head);font-weight:800;font-size:22px;color:var(--rasp);line-height:1.1}
+.chance.now i{font-style:normal;font-size:12px;color:var(--muted);margin-right:6px}
+.chance.now b.calc{color:var(--muted)}
+.pps{display:flex;gap:12px;flex-wrap:wrap}
+.pp{display:inline-flex;align-items:baseline;gap:4px}
+.pp i{margin:0}
+.chance.pre{font-family:var(--head);font-weight:700;font-size:13px;color:var(--fg);opacity:.8}
+.dt{border:1px solid var(--line)}
+.dt th{background:var(--surface-2)}
+.dt td{vertical-align:middle}
+.dt th.dc,.dt td.dc{text-align:center}
+.dt td.rlab{font-family:var(--head);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+.dt td.cnt{box-shadow:inset 0 0 0 2px var(--gold);background:rgba(212,175,55,.08)}
+.dt .cell{display:inline-flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
+.plb{display:inline-flex;min-width:26px;height:22px;padding:0 5px;align-items:center;justify-content:center;font-family:var(--head);font-weight:800;font-size:12px;background:var(--surface-2);border:1px solid var(--line);color:var(--fg)}
+.plb.m1{background:var(--m1);color:#0A0A0A;border-color:var(--m1)} .plb.m2{background:var(--silver);color:#0A0A0A;border-color:var(--silver)} .plb.m3{background:var(--bronze);color:#fff;border-color:var(--bronze)}
+.plb.none{color:var(--muted)}
+.dt .tm{font-weight:700}
+.dt .stg{font-size:12px;color:var(--muted)}
+.dt .cell.g3{display:inline-grid;grid-template-columns:32px 34px 30px;gap:8px;justify-items:center}
+.dt .cell.g3 .stg{justify-self:center;white-space:nowrap}
+.dt .cell.g3 .ptsb{justify-self:end}
+.ptsb{font-family:var(--head);font-weight:800;color:var(--rasp)}
+.ptsb.big{font-size:16px}
+.brk{font-size:11px;color:var(--muted)}
+.dim{font-size:12px;color:var(--muted);opacity:.7}
+.dfoot{margin-top:6px}
+.chch{margin:12px 0 4px}
+.chch svg{width:100%;height:auto;display:block;overflow:visible}
+.chch .gl{stroke:rgba(255,255,255,.08);stroke-width:1}
+.chch .dl{stroke:rgba(212,175,55,.35);stroke-width:1;stroke-dasharray:3 3}
+.chch .yl{fill:var(--muted);font-size:10px;text-anchor:end;font-family:var(--body)}
+.chch .xl{fill:var(--muted);font-size:10px;font-family:var(--body)}
+.chlg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-bottom:4px}
+.chlg span{display:inline-flex;align-items:center;gap:6px}
+.chlg i{display:inline-block;width:14px;height:3px}
+#slides .chlg{font-size:1.6vh}
+#slides .chch .yl,#slides .chch .xl{font-size:17px}
+#slides .chch{margin:.4vh 0}
+#slides .chch.big .chlg{font-size:2.2vh;gap:.6vh 2.4vw;margin-bottom:1vh}
+#slides .chch.big .chlg i{width:3vh;height:.5vh}
+#slides .chch.big .yl,#slides .chch.big .xl{font-size:inherit}
+.chch .xl.on{fill:rgba(255,255,255,.85)}
+.chch .xi{fill:var(--muted)} .chch .xi.on{fill:rgba(255,255,255,.85)}
+.cs-strip{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1.2vw;margin-bottom:2vh}
+.cs-p{background:#141414;padding:1.2vh 1.2vw;display:grid;grid-template-columns:auto 1fr;column-gap:.8vw;align-items:center}
+.cs-p i{grid-row:span 3;width:.6vh;align-self:stretch}
+.cs-p b{font-size:2.4vh;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-v{font-family:var(--head);font-weight:800;font-size:3.6vh;color:#D4AF37}
+.cs-v .pps{display:flex;gap:1.2vw}.cs-v .pp i{font-style:normal;font-size:1.6vh;color:rgba(255,255,255,.6);margin-left:.4vw;font-weight:500}
+.cs-l{font-size:1.4vh;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+#slides .chlg{margin-bottom:0}
+.people .tot small{font-size:12px;color:var(--muted);font-weight:500}
+.mono{font-family:var(--mono)}
+.prog{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:10px 0 18px}
+.pgw{display:flex;gap:6px;flex-wrap:wrap}
+.pg{display:flex;flex-direction:column;gap:3px}
+.pg em{font-style:normal;font-family:var(--head);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pgs{display:flex;gap:2px}
+.pgs i{display:block;width:20px;height:8px;background:var(--surface-2);border:1px solid var(--line)}
+.pgs i.done{background:var(--gold);border-color:var(--gold)}
+.pgs i.live{background:linear-gradient(90deg,var(--gold) var(--f,0%),var(--surface-2) var(--f,0%));border-color:var(--gold);animation:pulse 1.6s infinite}
+.prog.one .pgs i{width:auto;height:auto;padding:4px 10px}
+.prog.one .pgs i b{font-family:var(--head);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--fg)}
+.prog.one .pgs i.done b{color:#0A0A0A}
+.prog.one .pgs i.live{background:linear-gradient(90deg,rgba(212,175,55,.35) var(--f,0%),var(--surface-2) var(--f,0%))}
+.pgt{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.pgt b{color:var(--fg);font-family:var(--head)}
+.pgt .lv b{color:var(--rasp)}
+tr.sum td{border-top:2px solid var(--line)}
+#slides .chance.now b{font-size:4.4vh;color:#D4AF37}
+#slides .chance.now i{font-size:1.8vh;color:rgba(255,255,255,.6)}
+#slides .chance.pre{font-size:2.2vh}
+#slides .chance span{font-size:1.4vh;color:rgba(255,255,255,.55)}
+#slides .chances{gap:2vw}
+#slides .dt{border-color:rgba(255,255,255,.15)}
+#slides .dt th{background:#141414}
+#slides .dt td.rlab{font-size:1.8vh;color:rgba(255,255,255,.6)}
+#slides .plb{min-width:3.6vh;height:3.2vh;font-size:1.9vh}
+#slides .dt .stg,#slides .brk{font-size:1.6vh;color:rgba(255,255,255,.6)}
+#slides .dt .cell.g3{grid-template-columns:4.2vh 4.6vh 4vh;gap:1.2vh}
+#slides .ptsb{color:#D4AF37}
+#slides .dim{font-size:1.7vh}
+#slides .dfoot{font-size:1.6vh}
+#slides .people .tot{font-size:4.6vh!important;color:#fff}
+#slides .people .tot small{font-size:2vh;color:rgba(255,255,255,.6)}
+#slides .duel-ev .small{font-size:1.9vh;color:rgba(255,255,255,.6)}
+#slides .dense .people .side{padding:1.5vh 1.6vw}
+#slides .dense .people .nm{font-size:2.8vh}
+#slides .dense .chance{margin:.4vh 0}
+#slides .dense .chance.now b{font-size:3.2vh}
+#slides .dense .plb{min-width:2.8vh;height:2.5vh;font-size:1.5vh}
+#slides .dense .people .tot{font-size:3.4vh!important}
+#slides .dense .people .meta{font-size:1.7vh}
+#slides .dense .duel-ev{margin-top:1.6vh}
+#slides .dense .duel-ev td,#slides .dense .duel-ev th{font-size:2vh;padding:.5vh .8vw}
+#slides .dense .duel-ev .small{font-size:1.6vh}
+#slides .dense .also{margin-top:1vh;font-size:1.8vh}
+#slides .dense .dfoot{display:none}
+#slides .dense .duel-ev td,#slides .dense .duel-ev th{padding:.4vh .8vw}
+#slides .people{gap:1.4vw;grid-template-columns:repeat(var(--n),1fr)}
+#slides .people .side.in{box-shadow:inset 0 .5vh 0 #D4AF37}
+#slides .people .nm{overflow-wrap:anywhere}
+#slides .people[style*="--n:4"] .nm,#slides .people[style*="--n:5"] .nm,#slides .people[style*="--n:6"] .nm{font-size:2.6vh}
+#slides .people[style*="--n:4"] .tot,#slides .people[style*="--n:5"] .tot,#slides .people[style*="--n:6"] .tot{font-size:4.6vh}
+#slides .people[style*="--n:4"] .meta,#slides .people[style*="--n:5"] .meta,#slides .people[style*="--n:6"] .meta{font-size:1.8vh}
+#slides .people[style*="--n:4"] .side,#slides .people[style*="--n:5"] .side,#slides .people[style*="--n:6"] .side{padding:2vh 1.2vw}
+#slides .people .side{background:#141414;padding:3vh 2vw}
+#slides .people .nm{font-size:4.4vh}
+#slides .people .tot{font-size:7vh;color:#D4AF37}
+#slides .people .meta{font-size:2.2vh;color:rgba(255,255,255,.65)}
+#slides .vs .mid{font-size:3vh;color:#D4AF37}
+#slides .duel-ev{margin-top:3vh}
+#slides .duel-ev td,#slides .duel-ev th{font-size:2.6vh}
+#slides .also{font-size:2.2vh;color:rgba(255,255,255,.65);margin-top:2vh}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* tablica na żywo */
+.bd-page{display:flex;flex-direction:column}
+.bd-page:fullscreen{background:#050505;padding:2vh 2vw}
+.bd-top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:6px 0 10px}
+.bd-top h1{margin:0}
+.bd-sub{font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-size:14px}
+.bd{--fs:18px;font-size:var(--fs);display:flex;flex-direction:column;min-height:0;height:100%;position:relative}
+.bd-cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0 16px}
+.bd-col{display:grid;min-height:0}
+.bd-hd,.bd-r{display:grid;grid-template-columns:2.2em minmax(0,1fr) repeat(var(--n),3.25em) 4.4em var(--chw);align-items:center;column-gap:.25em;padding:0 .9em}
+.bd-hd{font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid rgba(255,255,255,.2);padding-bottom:.2em;text-align:center;align-self:end}
+.bd-hd>span,.bd-hd .ch i{font-size:.58em;font-style:normal;font-weight:500;color:var(--muted)}
+.bd-hd .ch.two{font-size:1em;display:grid;grid-template-columns:1fr 1fr;gap:.2em}
+.bd-hd .ch.two i{font-size:.58em}
+.bd-hd .l{text-align:left}
+.bd-r{border-bottom:1px solid rgba(255,255,255,.09);min-height:0;position:relative;background-color:var(--bg)}
+#slides .bd-r{background-color:#050505}
+.bd-r>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-r .p{text-align:center;font-family:var(--head);font-weight:700;font-size:.95em}
+.bd-r .medal{width:1.45em;height:1.45em;font-size:.85em}
+.bd-r .nm{display:flex;align-items:center;gap:.35em;min-width:0}
+.bd-r .nm b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.bd-r .nm .st{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;height:1.45em;padding:0 .15em;box-sizing:border-box;font-size:.62em;font-family:var(--head);font-weight:700;border:1px solid currentColor;border-radius:.2em;opacity:.7;line-height:1}
+.bd-r .nm .mv,#slides .bd-r .nm .mv{font-style:normal;font-size:.6em;font-family:var(--head);font-weight:700}
+.bd.narrow .bd-hd,.bd.narrow .bd-r{grid-template-columns:2.2em minmax(0,1fr) 4.4em var(--chw)}
+.bd.narrow .a,.bd.narrow .an{display:none}
+.bd.narrow .bd-col{grid-template-rows:none!important}
+.bd.narrow .bd-r{padding-top:.45em;padding-bottom:.45em}
+.bd.narrow .bd-feed{flex-wrap:wrap;white-space:normal;row-gap:.2em}
+.bd-r .a.lng{font-size:.66em}
+.bd-r .a,.bd-r .rs{position:relative;overflow:visible}
+.bd-r .rt{position:absolute;top:-.35em;right:-.15em;font-family:var(--head);font-size:.5em;font-weight:700;letter-spacing:.03em;background:var(--gold);color:#0A0A0A;padding:.05em .3em;line-height:1.25;border-radius:2px}
+.bd-r .rs .rt{font-size:.42em;top:-.3em;right:0}
+.bd-r .recnew{animation:bdrec 1s ease-out 3}
+@keyframes bdrec{0%{box-shadow:0 0 0 0 rgba(212,175,55,.9)}100%{box-shadow:0 0 0 .5em rgba(212,175,55,0)}}
+.bd-r .a.need{display:flex;flex-direction:column;justify-content:center;line-height:1.15;font-family:var(--head);font-size:.52em;font-weight:700;color:var(--gold);white-space:nowrap;overflow:hidden}
+.bd-r .a.need i{font-style:normal}
+.bd-r .a.need.two{font-size:.46em}
+.bd-feed .ft{background:var(--gold);color:#0A0A0A;padding:0 .3em;font-size:.8em;font-family:var(--head)}
+.bd-r .a.bb{font-weight:700;color:#fff}
+.bd-r .a{font-family:var(--mono);font-size:.8em;text-align:center;color:rgba(243,239,230,.82);padding:.1em 0}
+.bd-r .rs{font-family:var(--mono);font-weight:700;text-align:center;font-size:1.02em;color:#fff}
+.bd-r .rs.tie{display:flex;flex-direction:column;align-items:center;line-height:1}
+.bd-r .rs .sg{font-size:.48em;font-weight:400;color:rgba(243,239,230,.6);margin-top:.15em}
+.bd-r .rs.md{color:rgba(243,239,230,.5);font-weight:400;font-size:.9em}
+.bd-r .a.bwc{display:flex;flex-direction:column;line-height:1.1;font-size:.5em;color:rgba(243,239,230,.7)}
+.bd-r .a.bwc i{font-style:normal}
+.bd-r .ch{text-align:center;font-family:var(--head);font-weight:700;font-size:.8em;color:var(--gold)}
+.bd-r .ch.two{display:grid;grid-template-columns:1fr 1fr;gap:.2em}
+.bd-r .ch i{font-style:normal}
+.bd-r .ch .cv{display:flex;flex-direction:column;align-items:center;line-height:1.1;min-width:0}
+.bd-r .ch .ct{display:block;width:85%;height:.16em;margin-top:.14em;background:rgba(255,255,255,.1);border-radius:1px;overflow:hidden}
+.bd-r .ch .ct b{display:block;height:100%;background:currentColor;border-radius:1px;transition:width .6s ease}
+.bd-r .ch.ok,.bd-r .ch .ok{color:var(--adv-fg)} .bd-r .ch.no{color:var(--muted);font-weight:400}
+.bd-r .ch .ok{font-size:.8em;letter-spacing:.05em}
+.bd-r.adv{background-image:linear-gradient(90deg,rgba(76,199,127,.22),rgba(76,199,127,.08))}
+.bd-r.adv .p{color:var(--adv-fg)}
+.bd-r.advq{background-image:linear-gradient(90deg,rgba(212,175,55,.2),rgba(212,175,55,.06))}
+.bd-r.advq .p{color:var(--gold)}
+.bd-r.inprog{box-shadow:inset .22em 0 0 var(--gold);background-image:linear-gradient(90deg,rgba(212,175,55,.09),transparent 60%)}
+.bd-r.wait{opacity:.5}
+.bd-r.hit{z-index:2;animation:bdhit 6s ease-out backwards;animation-delay:var(--hd,0s)}
+.bd-r.hit::after{content:"";position:absolute;inset:.06em .1em;border:.14em solid var(--gold);border-radius:.25em;pointer-events:none;box-shadow:0 0 1.2em .15em rgba(212,175,55,.55);animation:bdring 6s ease-out both;animation-delay:var(--hd,0s)}
+@keyframes bdring{0%{opacity:1}65%{opacity:.75}100%{opacity:0}}
+@keyframes bdhit{0%{background-color:#2e260c}70%{background-color:#16130a}}
+.bd-r .a.nw{animation:bdnew 5s ease-out both}
+@keyframes bdnew{0%{background:var(--gold);color:#0A0A0A}60%{background:rgba(212,175,55,.35);color:#fff}100%{background:transparent}}
+.bd-r.moving{box-shadow:0 6px 20px rgba(0,0,0,.6)}
+.bd-feed{flex:none;display:flex;gap:1.4em;align-items:center;overflow:hidden;white-space:nowrap;border-top:2px solid var(--gold);margin-top:.35em;padding:.35em .2em 0;font-size:.78em;min-height:1.9em}
+.bd-feed .fi{color:rgba(243,239,230,.7)} .bd-feed .fi b{color:#fff}
+.bd-feed .fi small{font-size:.8em;color:var(--muted)}
+.bd-feed .fi.new{color:var(--gold);animation:bdfeed .6s ease-out}
+.bd-feed .fi.dim{color:var(--muted)}
+@keyframes bdfeed{0%{opacity:0;transform:translateX(-1em)}100%{opacity:1;transform:none}}
+.bd-demo{display:flex;gap:.3em;flex:none}
+.bd-demo button{background:var(--gold);color:var(--on-gold);border:0;padding:.1em .6em;font-size:.9em;cursor:pointer}
+.bd-empty{padding:3em 1em;text-align:center;color:var(--muted);font-size:1.1em}
+#slides .bd{height:100%}
+@media (prefers-reduced-motion: reduce){.bd-r.hit,.bd-r .a.nw,.bd-feed .fi.new{animation:none}}
+</style>
+
+<header class="brand">
+  <div class="wrap">
+    <a class="logo" href="#wyniki"><b>CF</b>Live</a>
+    <div class="compname"><select id="compSel" aria-label="Zawody"></select></div>
+    <div class="status">
+      <span id="srcPill"></span>
+      <span class="upd" id="updTxt"></span>
+      <button class="srcbtn" id="srcBtn" type="button"></button>
+    </div>
+  </div>
+</header>
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+<div id="demobar"></div>
+<main class="wrap" id="main"></main>
+<dialog id="dlg"></dialog>
+<div id="slides" hidden></div>
+
+<script type="application/json" id="cfl-data">/*DATA*/</script>
+<script type="application/json" id="cfl-models">/*MODELS*/</script>
+<script>
+"use strict";
+/* =====================================================================
+   CF Live — nakładka na WCA Live dla zawodów Cube Factory.
+   Wyniki pochodzą z publicznego API GraphQL WCA Live (bez własnego backendu).
+   KONFIGURACJA ADMINA: lista obsługiwanych zawodów i ustawienia poniżej.
+   Zmiany zrobione w zakładce Admin zapisują się tylko w tej przeglądarce;
+   aby były widoczne dla wszystkich, skopiuj wygenerowany JSON tutaj.
+   ===================================================================== */
+const CONFIG = {
+  api: "https://live.worldcubeassociation.org/api",
+  refreshSec: 30,
+  // harmonogram rund (gdy WCA Live go nie poda): {"333-r1":"2026-12-13T09:00:00+01:00", ...}
+  schedule: {},
+  competitions: [
+    { wcaId: "CFLFinalStrykow2026", name: "CFL Final Stryków 2026", search: "Stryków 2026", league: true, start: "2026-12-12" },
+    { wcaId: "Cube4funSantaBelchatow2026", name: "Cube4fun Santa Bełchatów 2026 (test)", search: "Bełchatów", league: false, test: true },
+    { wcaId: "CFLKoluszki2026", name: "CFL Koluszki 2026 (test na prawdziwych danych)", search: "Koluszki", league: true, test: true }
+  ],
+  // nazwisko w WCA Live -> nazwisko w klasyfikacji cube-factory.pl (gdy się różnią)
+  aliases: {},
+  // dodatkowi członkowie kategorii (np. debiutantki w kategorii Kobiety)
+  extraMembers: { lodzkie: [], kobiety: [], seniorzy: [] },
+  // Pojedynki: table = "open" | "ev:<konkurencja>" | "cat:<lodzkie|kobiety|seniorzy>", places = walka o te miejsca,
+  // pre = szansa z symulacji przed finałem (23.11), note = komentarz
+  duels: [
+    {group:"Najbardziej wyrównane", table:"cat:lodzkie", places:[1], people:[{name:"Szymon Gabara",pre:"53%"},{name:"Mateusz Szwugier",pre:"48%"}],
+     note:"Jedyny prawdziwy rzut monetą, rozstrzygany w kilku konkurencjach naraz, prawdopodobnie dopiero w niedzielę po BLD, 2x2 i finale 3x3."},
+    {group:"Najbardziej wyrównane", table:"ev:minx", places:[2,3], people:[{name:"Antoni Stojek",pre:"62% srebra"},{name:"Teodor Zajder",pre:"43% srebra, 51% brązu"}]},
+    {group:"Najbardziej wyrównane", table:"ev:333bf", places:[3], people:[{name:"Arkadiusz Żynel",pre:"43%"},{name:"Dominika Warchoł",pre:"35%"},{name:"Mikołaj Morawski",pre:"20%"}],
+     note:"Trzy różne profile: regularny Żynel, Warchoł, u której wszystko zależy od jednej udanej próby, i szybki, ale ryzykowny Morawski. Rozstrzygnie się w niedzielę przed południem."},
+    {group:"Najbardziej wyrównane", table:"ev:clock", places:[3], people:[{name:"Konrad Matyszek",pre:"37%"},{name:"Bartosz Dąbrowski",pre:"21%"},{name:"Joanna Kierznikiewicz",pre:"20%"},{name:"Przemysław Rogalski",pre:"12%"},{name:"Szymon Gabara",pre:"10%"}],
+     note:"Pięć osób o jedno miejsce. Wynik zależy głównie od tego, kto odpadnie w półfinale w sobotę."},
+    {group:"Najbardziej wyrównane", table:"ev:clock", places:[2], people:[{name:"Bartosz Dąbrowski",pre:"62%"},{name:"Konrad Matyszek",pre:"33%"}]},
+    {group:"Najbardziej wyrównane", table:"ev:333", places:[3], people:[{name:"Konrad Matyszek",pre:"65%"},{name:"Antoni Stojek",pre:"30%"},{name:"Stefan Zajder",pre:"9%"}]},
+    {group:"Najbardziej wyrównane", table:"ev:222", places:[2,3], people:[{name:"Stefan Zajder",pre:"73% srebra"},{name:"Oliwier Szubert",pre:"29% srebra, 64% brązu"},{name:"Antoni Stojek",pre:"9% brązu"}]},
+    {group:"Najbardziej wyrównane", table:"ev:333bf", places:[2], people:[{name:"Mikołaj Morawski",pre:"72%"},{name:"Dominika Warchoł",pre:"27%"}]},
+    {group:"Z wyraźnym faworytem", table:"cat:lodzkie", places:[3], people:[{name:"Adam Dojtrowski",pre:"78%"},{name:"Marek Dojtrowski",pre:"23%"}]},
+    {group:"Z wyraźnym faworytem", table:"ev:pyram", places:[1], people:[{name:"Jakub Majchrzak",pre:"81%"},{name:"Adam Romanowski",pre:"21%"}]},
+    {group:"Z wyraźnym faworytem", table:"ev:skewb", places:[3], people:[{name:"Adam Romanowski",pre:"82%"},{name:"Antoni Stojek",pre:"14%"},{name:"Adam Dojtrowski",pre:"4%"}]},
+    {group:"Z wyraźnym faworytem", table:"open", places:[10], people:[{name:"Adam Romanowski",pre:"87%"},{name:"Mateusz Szwugier",pre:"14%"}],
+     note:"Pokrywa się z pojedynkiem w Łódzkiem: dla Szwugiera to dwie walki w jednym weekendzie."}
+  ]
+};
+
+const DATA = JSON.parse(document.getElementById("cfl-data").textContent);
+const BASE = [0,100,95,90,85,80,76,72,68,64,60,57,54,51,49,47].concat(Array.from({length:45},(_,i)=>45-i));
+const CAT = [0,40,30,25,20,18,16,14,13,12,11,10,9,8,7,6,5,4,3,2,1];
+const LEAGUE = ["333","222","444","333bf","333oh","clock","minx","pyram","skewb"];
+const ST_KEY = {"333":"1_1","222":"1_2","444":"1_3","333bf":"1_7","333oh":"1_9",clock:"1_10",minx:"1_11",pyram:"1_12",skewb:"1_13"};
+const CATS = {lodzkie:{name:"Łódzkie",key:"2_0"}, kobiety:{name:"Kobiety",key:"3_0"}, seniorzy:{name:"Seniorzy",key:"4_0"}};
+const PRIZE = {open:[1100,900,800,700,600,550,500,450,400,350], ev:[175,150,120], cat:[325,220,170]};
+const EV_NAME = {"333":"3x3x3","222":"2x2x2","444":"4x4x4","555":"5x5x5","666":"6x6x6","777":"7x7x7","333bf":"3x3x3 BLD","333oh":"3x3x3 OH",clock:"Clock",minx:"Megaminx",pyram:"Pyraminx",skewb:"Skewb",sq1:"Square-1","333fm":"3x3x3 FMC","444bf":"4x4x4 BLD","555bf":"5x5x5 BLD","333mbf":"Multi-BLD"};
+/* kolejność rund wg harmonogramu finału (sobota, potem niedziela) — używana w demo i do wyboru rund na slajdach */
+const SCHEDULE = ["pyram-1","minx-1","clock-1","skewb-1","444-1","pyram-2","minx-2","clock-2","skewb-2","444-2","pyram-3","minx-3","skewb-3","444-3","clock-3",
+                  "333oh-1","333bf-1","333-1","222-1","333oh-2","333bf-2","333-2","222-2","333oh-3","333bf-3","333-3","222-3"];
+
+/* ---------- ustawienia (localStorage tylko jako wygoda) ---------- */
+const LS = {
+  get(k,d){try{const v=localStorage.getItem("cflive:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("cflive:"+k,JSON.stringify(v))}catch(e){}}
+};
+let cfg = Object.assign({}, CONFIG, LS.get("cfg", {}));
+/* tryb punktów LIVE: "prognoza" = stan gdyby zawody skończyły się teraz, "pewne" = tylko punkty już zagwarantowane */
+const SURE = () => LS.get("ptsMode", CONFIG.ptsMode||"prognoza")==="pewne";
+function totCell(r){ const a = r.pre + r.alt; return `${r.total}${r.alt!==r.fin?`<small class="alt" title="${r.sure?"Prognoza":"Pewne minimum"}">${r.sure?"progn.":"min"} ${a}</small>`:""}`; }
+function finCell(r, slide){
+  if(!r.p && !r.fin) return r.atComp && !slide ? "0" : "";
+  const main = r.fin ? `<span class="plus">+${r.fin}</span>` : "0";
+  const alt = r.alt!==r.fin ? `<small class="alt" title="${r.sure?"Prognoza: gdyby zawody skończyły się teraz":"Pewne minimum: punkty już zagwarantowane"}">${r.sure?"progn.":"min"} +${r.alt}</small>` : "";
+  return main + alt;
+}
+const S = {
+  compId: LS.get("comp", cfg.competitions[0].wcaId),
+  source: null,           // "live" | "demo"
+  comp: null,             // znormalizowane zawody
+  cfl: null,              // wynik obliczeń
+  err: null, updated: null, loading: false,
+  demoStep: LS.get("demoStep2", 20), demoPlay: null,
+  prevTotals: {}, roundCache: {}, liveId: {}, timer: null, showAll: {}
+};
+const compCfg = () => cfg.competitions.find(c=>c.wcaId===S.compId) || cfg.competitions[0];
+const FINAL_ID = "CFLFinalStrykow2026";
+const isFinalComp = () => (S.comp && S.comp.demo) || compCfg().wcaId===FINAL_ID;
+/* kolejność rund: w finale stały harmonogram, na innych zawodach godziny z WCA Live (albo kolejność konkurencji) */
+let ROK = {c:null, k:null};
+function roundOrderKeys(){
+  if(isFinalComp() || !S.comp) return SCHEDULE;
+  if(ROK.c===S.comp) return ROK.k;
+  const sch = LS.get("sched:"+compCfg().wcaId, null)||{}, all = [];
+  S.comp.events.forEach((e,ei)=>e.rounds.forEach(r=>{ const t = sch[e.id+"-r"+r.number]; all.push({k:r.key, t:t?Date.parse(t):Infinity, ei, n:r.number}); }));
+  ROK = {c:S.comp, k:all.sort((a,b)=>(a.t-b.t) || (a.ei-b.ei) || (a.n-b.n)).map(x=>x.k)}; return ROK.k;
+}
+function schedIdx(k){ const i = roundOrderKeys().indexOf(k); return i<0 ? 999 : i; }
+
+/* ---------- pomocnicze ---------- */
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cleanName = n => String(n||"").replace(/\s*\(.*\)\s*$/,"").trim();
+const norm = n => cleanName(n).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L").toLowerCase().replace(/\s+/g," ").trim();
+const aliasKey = n => { const c=cleanName(n); return norm(cfg.aliases && cfg.aliases[c] ? cfg.aliases[c] : c); };
+function fmtTime(cs, ev){
+  if(cs===-1) return "DNF"; if(cs===-2) return "DNS"; if(!cs || cs<0) return "";
+  if(ev==="333fm") return String(cs);
+  const t=cs/100, m=Math.floor(t/60), s=t-60*m;
+  return m ? m+":"+s.toFixed(2).padStart(5,"0") : s.toFixed(2);
+}
+/* piktogramy konkurencji: cubing/icons (MIT, © 2015 Devin Corr-Robinett i zespół cubing) */
+function evIcon(id, cls=""){ const p = DATA.icons && DATA.icons[id]; return p ? `<svg class="evi ${cls}" viewBox="0 0 500 500" fill="currentColor" aria-hidden="true">${p}</svg>` : ""; }
+function evLabel(id){ return `<span class="evl">${evIcon(id)}<span>${esc(evName(id))}</span></span>`; }
+function rShort(num, count){ if(num===count) return "F"; if(count===3&&num===2) return "SF"; return "R"+num; }
+const EV_SHORT = {"333":"3x3","222":"2x2","444":"4x4","333bf":"BLD","333oh":"OH","clock":"Clock","minx":"Mega","pyram":"Pyra","skewb":"Skewb"};
+function roundName(num, count){ if(num===count) return "Finał"; if(count===3&&num===2) return "Półfinał"; return "Runda "+num; }
+const evName = (id, fallback) => EV_NAME[id] || fallback || id;
+const plural = (n, a, b, c) => n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
+
+/* ---------- liczenie wyniku i rankingu (tryb demo) ---------- */
+function calcResult(att, fmt){
+  const pos = att.filter(x=>x>0);
+  const best = att.length ? (pos.length?Math.min(...pos):-1) : 0;
+  let average = 0;
+  if(fmt==="a" && att.length===5){
+    const s = att.map(x=>x>0?x:Infinity).sort((a,b)=>a-b);
+    const mid = s.slice(1,4);
+    average = mid.some(x=>x===Infinity) ? -1 : Math.round(mid.reduce((a,b)=>a+b,0)/3);
+  } else if(fmt==="m" && att.length===3){
+    average = att.some(x=>x<=0) ? -1 : Math.round(att.reduce((a,b)=>a+b,0)/3);
+  }
+  return {best, average};
+}
+function rankResults(results, sortBy){
+  const key = r => [ sortBy==="average" ? (r.average>0?r.average:Infinity) : (r.best>0?r.best:Infinity), r.best>0?r.best:Infinity ];
+  const entered = results.filter(r=>r.attempts.length);
+  entered.sort((a,b)=>{const ka=key(a),kb=key(b);return ka[0]-kb[0]||ka[1]-kb[1]||a.name.localeCompare(b.name)});
+  let prev=null;
+  entered.forEach((r,i)=>{ const k=key(r); r.ranking = (prev && prev[0]===k[0] && prev[1]===k[1]) ? entered[i-1].ranking : i+1; prev=k; });
+  results.filter(r=>!r.attempts.length).forEach(r=>r.ranking=null);
+  results.sort((a,b)=>(a.ranking??1e9)-(b.ranking??1e9)||a.name.localeCompare(b.name));
+}
+
+/* =====================================================================
+   MODEL SYMULACJI (port 1:1 z model/sim.py, wariant v1)
+   * KDE gaussowskie na log(czasu) z udanych ułożeń ważonych datą (2026: ∛miesiąca, 2025: 0,5, 2024: 0,25, starsze 0,01),
+     okno lat aż do K udanych ułożeń, pasmo Silvermana ×0,5 w granicach 0,02–0,15,
+   * skuteczność ściągnięta do średniej stawki (v1, 10 wirtualnych prób); brak udanych ułożeń = każda próba DNF,
+   * limit czasu (w BLD łączny, z czasem prób DNF), cutoff w 1. rundzie,
+   * zachowanie po DNF w rundach Ao5: tryb bezpieczny (po 1. DNF, tylko w rundach z awansem i u zawodników
+     wyraźnie lepszych od progu) i tryb ryzyka (po 2+ DNF), parametry z behavior_fit.py,
+   * awans: top X z ważnym wynikiem rundy, maks. 75%.
+   Modele policzone w Pythonie (build_model) są zapisane w pliku jako dane.
+   ===================================================================== */
+const SIMDATA = JSON.parse(document.getElementById("cfl-models").textContent);
+let ROSTER_BY_KEY = null; const MODEL_CACHE = new Map();
+function rosterByKey(){ if(!ROSTER_BY_KEY) ROSTER_BY_KEY = new Map(DATA.roster.map(p=>[aliasKey(p.name), p])); return ROSTER_BY_KEY; }
+function buildModel(raw){
+  let m = {succ:raw.s, n:0};
+  if(raw.g){
+    const ys=[], ws=[]; let pb=Infinity;
+    for(const [w,dv] of raw.g){ let v=0; for(const d of dv){ v+=d; ys.push(Math.log(v)); ws.push(w); if(v<pb) pb=v; } }
+    const tot = ws.reduce((a,b)=>a+b,0); const cw = new Float64Array(ws.length); let c=0;
+    ws.forEach((w,i)=>{ c+=w/tot; cw[i]=c; });
+    m = {succ:raw.s, n:ys.length, y:Float64Array.from(ys), cw, bw:raw.bw, md:raw.md, pb};
+  }
+  return m;
+}
+function getModel(key, ev){
+  const ck = key+"|"+ev; if(MODEL_CACHE.has(ck)) return MODEL_CACHE.get(ck);
+  const p = rosterByKey().get(key), raw = p && SIMDATA.models[p.id] && SIMDATA.models[p.id][ev];
+  let m = raw ? buildModel(raw) : null;
+  if(!m || !m.n) m = fallbackModel(ev);   // brak wyników w konkurencji: poziom ok. 9. decyla zapisanych
+  MODEL_CACHE.set(ck, m); return m;
+}
+/* model zastępczy dla osób bez wyników w konkurencji: zawodnik z 9. decyla (90% zapisanych z wynikami jest szybszych) */
+const FB_CACHE = new Map();
+function fallbackModel(ev){
+  if(FB_CACHE.has(ev)) return FB_CACHE.get(ev);
+  const pool = [];
+  DATA.roster.forEach(p=>{ if(p.events && !p.events.includes(ev)) return; const raw = SIMDATA.models[p.id] && SIMDATA.models[p.id][ev];
+    if(raw && raw.g){ const k = aliasKey(p.name), ck = k+"|"+ev; let m = MODEL_CACHE.get(ck);
+      if(!m){ const raw2 = raw; m = buildModel(raw2); MODEL_CACHE.set(ck, m); }
+      if(m && m.n && m.md>0) pool.push(m); } });
+  let fb = null;
+  if(pool.length){ pool.sort((a,b)=>a.md-b.md); const src = pool[Math.min(pool.length-1, Math.round(0.9*(pool.length-1)))];
+    fb = {...src, pb:Infinity, fb:true}; }
+  FB_CACHE.set(ev, fb); return fb;
+}
+function sampleKDE(m, rnd, gauss){
+  const u = rnd()*m.cw[m.cw.length-1]; let lo=0, hi=m.cw.length-1;
+  while(lo<hi){ const mid=(lo+hi)>>1; if(m.cw[mid]<u) lo=mid+1; else hi=mid; }
+  return Math.round(Math.exp(m.y[lo] + gauss()*m.bw));
+}
+/* próby jednego zawodnika; -1 = DNF; przy niezaliczonym cutoffie zwraca tylko próby przed cutoffem */
+function simAttempts(m, evId, rd, seq, rnd, gauss){
+  const n = rd.format.n;
+  if(!m || !m.n) return Array(rd.cutoff ? rd.cutoff.numberOfAttempts : n).fill(-1);
+  const t = [], u = [];
+  for(let k=0;k<n;k++) t.push(sampleKDE(m, rnd, gauss));
+  for(let k=0;k<n;k++) u.push(rnd());
+  const dnf = Array(n).fill(false), tl = rd.tl;
+  if(seq && !rd.cumulative){
+    const p = 1 - m.succ; let d = 0;
+    for(let k=0;k<n;k++){
+      const safe = seq.safe && d===1;
+      const pk = safe ? p*seq.alpha : (d>=2 ? Math.min(1, p*seq.gamma) : p);
+      if(safe) t[k] = Math.round(t[k]*(1+seq.beta));
+      dnf[k] = u[k] > 1-pk || (tl!=null && t[k]>tl);
+      if(dnf[k]) d++;
+    }
+  } else {
+    let spent = 0;
+    for(let k=0;k<n;k++){
+      dnf[k] = u[k] > m.succ;
+      if(tl!=null){ if(rd.cumulative){ spent += t[k]; if(spent>tl) dnf[k]=true; } else if(t[k]>tl) dnf[k]=true; }
+    }
+  }
+  let att = t.map((x,k)=>dnf[k]?-1:x);
+  if(rd.cutoff){ const nc = rd.cutoff.numberOfAttempts; if(!att.slice(0,nc).some(x=>x>0 && x<rd.cutoff.attemptResult)) att = att.slice(0,nc); }
+  return att;
+}
+function roundInfo(evId, r, ri, count){
+  const cfgR = (DATA.rounds.find(e=>e.id===evId)||{rounds:[]}).rounds[ri] || {};
+  return {format:r.format, cutoff:r.cutoff||null, adv:r.adv||null, tl: cfgR.timeLimit ?? null, cumulative: !!cfgR.cumulative, last: ri===count-1};
+}
+function advCount(adv, n){
+  if(!adv) return 0;
+  let X = adv.type==="percent" ? Math.floor(n*adv.level/100) : adv.type==="ranking" ? adv.level : n;
+  return Math.max(1, Math.min(X, Math.floor(n*0.75)));
+}
+/* symulacja rundy: entered = Map(key -> gotowy wynik) dla osób z wpisanym wynikiem */
+function simRound(evId, rd, people, entered, rnd, gauss){
+  const bp = SIMDATA.behavior[evId];
+  let safeSet = null;
+  if(bp && rd.format.id==="a" && !rd.last && bp.alpha<1 && rd.adv){
+    const typ = people.map(p=>{ const m=getModel(p.key, evId); return m&&m.n ? m.md : Infinity; });
+    const X = advCount(rd.adv, people.length);
+    const srt = typ.slice().sort((a,b)=>a-b);
+    const a = srt[X-1] ?? Infinity, b = srt[X] ?? Infinity;
+    safeSet = typ.map(v=>{ const thr = v<=a ? b : a; return v*(1+bp.beta) < (1-SIMDATA.safeMargin)*thr; });
+  }
+  const res = people.map((p,i)=>{
+    if(entered && entered.has(p.key)) return {...entered.get(p.key)};
+    const m = getModel(p.key, evId);
+    const seq = bp && rd.format.id==="a" ? {safe: safeSet ? safeSet[i] : false, alpha:bp.alpha, beta:bp.beta, gamma:bp.gamma} : null;
+    const att = simAttempts(m, evId, rd, seq, rnd, gauss);
+    const c = calcResult(att, rd.format.id);
+    return {key:p.key, name:p.name, attempts:att, best:c.best, average:c.average, ranking:null};
+  });
+  rankResults(res, rd.format.sortBy);
+  return res;
+}
+function advancers(prev, adv, sortBy){
+  if(!adv) return [];
+  const X = advCount(adv, prev.length);
+  const prim = x => sortBy==="average" ? x.average : x.best;
+  if(adv.type==="attemptResult") return prev.filter(x=>prim(x)>0 && prim(x)<adv.level).slice(0, Math.floor(prev.length*.75));
+  return prev.filter(x=>x.best>0 && x.ranking!=null && x.ranking<=X);   // brak średniej (np. cutoff) nie wyklucza awansu: ranking po singlu
+}
+function simRest(comp, start, rnd, gauss){
+  const events = comp.events.map(ev=>{
+    const out = [];
+    ev.rounds.forEach((r,ri)=>{
+      if(r.finished){ out.push(r.results); return; }
+      const rd = roundInfo(ev.id, r, ri, ev.rounds.length);
+      let people, entered = null;
+      if(r.open && r.results.length){ people = r.results.map(x=>({key:x.key, name:x.name})); entered = new Map(r.results.filter(x=>x.attempts.length).map(x=>[x.key,x])); }
+      else if(ri===0) people = [...(start.ev[ev.id]||[])].map(k=>({key:k, name:k}));
+      else people = advancers(out[ri-1], ev.rounds[ri-1].adv, ev.rounds[ri-1].format.sortBy).map(x=>({key:x.key, name:x.name}));
+      out.push(simRound(ev.id, rd, people, entered, rnd, gauss));
+    });
+    return {id:ev.id, name:ev.name, rounds:ev.rounds.map((r,ri)=>({...r, open:true, finished:true, results:out[ri]}))};
+  });
+  return {...comp, events};
+}
+
+/* ---------- DEMO: symulacja finału na podstawie wyników zawodników z WCA (2025–2026) ---------- */
+function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const DEMO_SEED = 3141;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
+let DEMO_FULL = null;
+function simulateDemo(seed){
+  const rnd = mulberry(seed), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
+  const roster = DATA.roster, pbs = {};
+  return DATA.rounds.map(e=>{
+    const ev = {id:e.id, name:evName(e.id), rounds:[]};
+    let people = roster.filter(p=>p.events.includes(e.id)).map(p=>({key:aliasKey(p.name), name:p.name, id:p.id}));
+    const byKey = new Map(people.map(p=>[p.key,p]));
+    e.rounds.forEach((rc,ri)=>{
+      const fmt = rc.format, nAtt = fmt==="a"?5:fmt==="5"?5:fmt==="3"?3:fmt==="m"?3:1;
+      const format = {id:fmt, n:nAtt, sortBy: fmt==="a"||fmt==="m" ? "average" : "best"};
+      const rd = {format, cutoff:rc.cutoff||null, adv:rc.advancementCondition||null, tl:rc.timeLimit??null, cumulative:!!rc.cumulative, last: ri===e.rounds.length-1};
+      const results = simRound(e.id, rd, people, null, rnd, gauss);
+      results.forEach(r=>{ const p=byKey.get(r.key); r.wcaId = p && !/^NOWY/.test(p.id) ? p.id : null; r.country="PL"; r.advancing=false;
+        const k=e.id+"|"+r.key; if(!(k in pbs)){ const m=getModel(r.key,e.id); pbs[k]= m&&m.n ? m.pb : Infinity; }
+        r.srec = null; if(r.best>0 && r.best<pbs[k]){ r.srec="PR"; pbs[k]=r.best; }
+        const ka="a|"+k; if(!(ka in pbs)){ const pa = p && DATA.pbavg && DATA.pbavg[p.id]; pbs[ka] = pa && pa[e.id] ? pa[e.id] : Infinity; }   // PB średniej z WCA
+        r.arec = null; if(r.average>0 && r.average<pbs[ka]){ r.arec="PR"; pbs[ka]=r.average; } });
+      const round = {id:e.id+"-"+(ri+1), key:e.id+"-"+(ri+1), number:ri+1, count:e.rounds.length, format, cutoff:rd.cutoff, adv:rd.adv, full:results, order:shuffle(results.map(r=>r.key), rnd)};
+      ev.rounds.push(round);
+      if(rd.adv){ const adv = advancers(results, rd.adv, format.sortBy); adv.forEach(r=>r.advancing=true); const ks=new Set(adv.map(r=>r.key)); people = people.filter(p=>ks.has(p.key)); }
+    });
+    return ev;
+  });
+}
+function shuffle(a, rnd){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* kroki demo: R1 = kolejne grupy z planu (G1, G2, …), SF i F wpisywane jednym krokiem */
+const DEMO_GROUPS = (()=>{ const g = {}; for(const e in (DATA.groups||{})){ g[e] = {}; for(const n in DATA.groups[e]) g[e][norm(n)] = DATA.groups[e][n]; } return g; })();
+const nGroups = e => Math.max(1, ...Object.values(DEMO_GROUPS[e]||{}).concat([1]));
+const DEMO_STEPS = SCHEDULE.flatMap((key,idx)=>{ const [e,n] = key.split("-"); const k = n==="1" ? nGroups(e) : 1; return Array.from({length:k},(_,sub)=>({idx, sub, of:k})); });
+const DEMO_MAX = DEMO_STEPS.length;
+function demoGroupOf(e, key){ const g = DEMO_GROUPS[e] && DEMO_GROUPS[e][key]; return g || nGroups(e); }  // spoza planu: ostatnia grupa
+function demoSnapshot(step){
+  if(!DEMO_FULL) DEMO_FULL = simulateDemo(DEMO_SEED);
+  const st = DEMO_STEPS[Math.min(step, DEMO_MAX-1)], cur = step>=DEMO_MAX ? SCHEDULE.length : st.idx;
+  const events = DEMO_FULL.map(ev=>({id:ev.id, name:ev.name, rounds: ev.rounds.map(r=>{
+    const idx = SCHEDULE.indexOf(r.key);
+    let open=false, finished=false, results=[];
+    if(idx<cur){ open=true; finished=true; results=r.full.map(x=>({...x, attempts:x.attempts.slice()})); }
+    else if(idx===cur && step<DEMO_MAX){
+      open=true;
+      // R1: wpisane wszystkie grupy przed bieżącą; SF/F: runda otwarta, jeszcze bez wyników
+      const inSet = new Set(r.number===1 ? r.full.filter(x=>demoGroupOf(ev.id, x.key) <= st.sub).map(x=>x.key) : []);
+      results = r.full.map(x=>inSet.has(x.key) ? {...x, attempts:x.attempts.slice(), advancing:false} : {...x, attempts:[], best:0, average:0, ranking:null, advancing:false});
+      rankResults(results, r.format.sortBy);
+      if(r.adv) results.forEach(x=>{ x.advancing = x.best>0 && x.ranking!=null && x.ranking<=r.adv.level; });
+    }
+    return {id:r.id, key:r.key, number:r.number, count:r.count, name:roundName(r.number,r.count), format:r.format, cutoff:r.cutoff, adv:r.adv,
+            open, finished, results, numEntered:results.filter(x=>x.attempts.length).length};
+  })}));
+  return {wcaId:"CFLFinalStrykow2026", name:"CFL Final Stryków 2026", events, demo:true, competitors:DATA.roster.map(p=>aliasKey(p.name))};
+}
+function demoStageLabel(step){
+  if(step>=DEMO_MAX) return "Zawody zakończone";
+  const st = DEMO_STEPS[step], [e,n] = SCHEDULE[st.idx].split("-"), day = st.idx<15?"Sobota":"Niedziela";
+  const what = n==="1" ? (st.sub ? `wpisane grupy G1${st.sub>1?"–G"+st.sub:""} z ${st.of}` : "start, grupa G1") : "start rundy";
+  return `${day}: ${evName(e)} ${roundName(+n,3)} (${what})`;
+}
+
+/* ---------- WCA Live: GraphQL ---------- */
+async function gql(query, variables){
+  const r = await fetch(cfg.api, {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({query, variables})});
+  if(!r.ok) throw new Error("WCA Live odpowiedziało "+r.status);
+  const j = await r.json();
+  if(j.errors && j.errors.length) throw new Error(j.errors[0].message);
+  return j.data;
+}
+async function findLiveId(cc){
+  if(S.liveId[cc.wcaId]) return S.liveId[cc.wcaId];
+  const q = `query($f:String){competitions(filter:$f,limit:50){id wcaId name}}`;
+  const tries = [cc.search, cc.name, cc.wcaId].filter(Boolean);
+  for(const f of tries){
+    const d = await gql(q,{f});
+    const hit = d.competitions.find(c=>c.wcaId===cc.wcaId);
+    if(hit){ S.liveId[cc.wcaId]=hit.id; return hit.id; }
+  }
+  return null;
+}
+const Q_COMP = `query($id:ID!){competition(id:$id){id wcaId name startDate endDate
+  competitors{name} competitionEvents{id event{id name} rounds{id number name open finished numEnteredResults numResults
+  format{id numberOfAttempts sortBy} cutoff{attemptResult numberOfAttempts} advancementCondition{level type}}}}}`;
+const RESULT_FIELDS = `id results{ranking best average advancing singleRecordTag averageRecordTag attempts{result} person{id name wcaId country{iso2}}}`;
+async function loadSchedule(id, cc){
+  if(S.schedLoaded===cc.wcaId) return;
+  try{
+    const d = await gql(`query($id:ID!){competition(id:$id){venues{rooms{activities{activityCode startTime}}}}}`,{id});
+    const m = {};
+    for(const v of d.competition.venues||[]) for(const ro of v.rooms||[]) for(const a of ro.activities||[]){
+      if(!/^[a-z0-9]+-r\d+$/.test(a.activityCode)) continue;
+      if(!m[a.activityCode] || a.startTime < m[a.activityCode]) m[a.activityCode] = a.startTime;
+    }
+    if(Object.keys(m).length){ LS.set("sched:"+cc.wcaId, m); S.schedLoaded = cc.wcaId; }
+  }catch(e){ /* harmonogram jest opcjonalny */ }
+}
+function roundWhen(evId, num){
+  const code = evId+"-r"+num, cc = compCfg();
+  const t = (LS.get("sched:"+cc.wcaId, null)||{})[code] || (cfg.schedule||{})[code];
+  if(!t) return "";
+  const d = new Date(t); if(isNaN(d)) return "";
+  const day = d.toLocaleDateString("pl-PL",{weekday:"short", timeZone:"Europe/Warsaw"}).replace(".","");
+  return day+" "+d.toLocaleTimeString("pl-PL",{hour:"2-digit", minute:"2-digit", timeZone:"Europe/Warsaw"});
+}
+function mapResults(raw){
+  const results = raw.map(x=>({key:aliasKey(x.person.name), name:cleanName(x.person.name), wcaId:x.person.wcaId, country:x.person.country&&x.person.country.iso2,
+    attempts:x.attempts.map(a=>a.result), best:x.best, average:x.average, ranking:x.ranking, advancing:x.advancing,
+    srec:x.singleRecordTag, arec:x.averageRecordTag}));
+  results.sort((a,b)=>(a.ranking??1e9)-(b.ranking??1e9)||a.name.localeCompare(b.name));
+  return results;
+}
+async function loadLive(full){
+  const cc = compCfg();
+  const id = await findLiveId(cc);
+  if(!id) throw new Error(`Nie znaleziono zawodów ${cc.wcaId} w WCA Live (jeszcze nieopublikowane?)`);
+  await loadSchedule(id, cc);
+  const d = await gql(Q_COMP,{id});
+  const c = d.competition;
+  const need = [];
+  c.competitionEvents.forEach(ce=>ce.rounds.forEach(r=>{
+    const cached = S.roundCache[r.id];
+    if(!r.open) return;
+    if(full || !cached || cached.numEntered!==r.numEnteredResults || !r.finished) need.push(r.id);
+  }));
+  for(let i=0;i<need.length;i+=6){
+    const part = need.slice(i,i+6);
+    const q = "query{"+part.map((rid,k)=>`r${k}:round(id:"${rid}"){${RESULT_FIELDS}}`).join(" ")+"}";
+    const res = await gql(q,{});
+    part.forEach((rid,k)=>{ S.roundCache[rid] = {results:res["r"+k].results}; });
+  }
+  const events = c.competitionEvents.map(ce=>({id:ce.event.id, name:evName(ce.event.id, ce.event.name), rounds: ce.rounds.map(r=>{
+    const raw = (r.open && S.roundCache[r.id]) ? S.roundCache[r.id].results : [];
+    if(S.roundCache[r.id]) S.roundCache[r.id].numEntered = r.numEnteredResults;
+    const results = mapResults(raw);
+    return {id:r.id, key:ce.event.id+"-"+r.number, number:r.number, count:ce.rounds.length, name:roundName(r.number, ce.rounds.length),
+      format:{id:r.format.id, n:r.format.numberOfAttempts, sortBy:r.format.sortBy}, cutoff:r.cutoff, adv:r.advancementCondition,
+      open:r.open, finished:r.finished, results, numEntered:r.numEnteredResults};
+  })}));
+  return {wcaId:c.wcaId, name:c.name, events, demo:false, competitors:(c.competitors||[]).map(p=>aliasKey(p.name))};
+}
+
+/* =====================================================================
+   SILNIK PUNKTACJI CFL (port model/cfl_points.py, wersja „na żywo”)
+   ===================================================================== */
+function computeCFL(comp, light){
+  const st = DATA.standings, nEv = comp.events.length;
+  const P = new Map();
+  const getP = (key,name,wcaId) => { if(!P.has(key)) P.set(key,{key,name,wcaId,ev:{},coef:0,cat:{lodzkie:0,kobiety:0,seniorzy:0},catS:{lodzkie:0,kobiety:0,seniorzy:0},catEv:{},coefS:0}); return P.get(key); };
+  const members = {};
+  for(const c in CATS){ members[c] = new Set((st[CATS[c].key]||[]).map(r=>norm(r[0])).concat((cfg.extraMembers[c]||[]).map(norm))); }
+  for(const ev of comp.events){
+    const R = ev.rounds;
+    const started = R.map(r=>r.results.some(x=>x.attempts.length));
+    const n = R.map(r=>r.results.length);
+    const estN = []; R.forEach((r,i)=>estN.push(n[i] || (i>0 ? advCount(R[i-1].adv, estN[i-1]) : 0)));
+    const idx = R.map(r=>new Map(r.results.map(x=>[x.key,x])));
+    const keys = new Map(); R.forEach(r=>r.results.forEach(x=>{ if(!keys.has(x.key)) keys.set(x.key,x); }));
+    let gmin = Infinity; R.forEach(r=>r.results.forEach(x=>{ if(x.best>0 && x.best<gmin) gmin=x.best; }));
+    const rows = [];
+    for(const [k,x0] of keys){
+      const per = idx.map(m=>m.get(k));
+      const p = getP(k, x0.name, x0.wcaId);
+      let eff=-1, pending=-1;
+      per.forEach((x,i)=>{ if(!x) return; if(x.attempts.length || R[i].finished) eff=i; else pending=i; });
+      const waiting = pending>eff && eff>=0;     // awansował, ale nie ma jeszcze wyniku w nowej rundzie
+      const notYet = eff<0 && pending>=0;          // zapisany, ale jeszcze nie startował w 1. rundzie
+      let place=0, succLast=false, rankLast=null;
+      if(eff>=0 && per[0]){
+        const x = per[eff]; succLast = x.best>0; rankLast = x.ranking;
+        place = succLast ? x.ranking : (eff>0 ? n[eff] : 0);
+      }
+      const base = place>=1 && place<=60 ? BASE[place] : 0;
+      const r1 = per[0] && per[0].best>0 && per[0].ranking<=10 ? 11-per[0].ranking : 0;
+      const myBest = Math.min(...per.filter(x=>x&&x.best>0).map(x=>x.best), Infinity);
+      const single = myBest<Infinity && myBest===gmin ? 5 : 0;
+      let beaten=0, poss=0, anyS=false;
+      R.forEach((r,i)=>{
+        if(!started[i]) return;
+        const x = per[i];
+        if(x){ if(!x.attempts.length && !r.finished) return; poss += n[i]-1; if(x.best>0){ beaten += n[i]-x.ranking; anyS=true; } }
+        else poss += n[i];
+      });
+      const coef = per[0] && anyS && poss>0 ? beaten/poss : 0;
+      // bonus ogólny „pewny”: pokonani tylko w zakończonych rundach, mianownik = wszystkie rundy konkurencji
+      // (rozmiar przyszłej rundy = maksymalna liczba awansujących), więc wartość tylko rośnie
+      let beatenS=0, possAll=0, anySS=false;
+      R.forEach((r,i)=>{ const x=per[i]; possAll += x ? estN[i]-1 : estN[i];
+        if(r.finished && x && x.best>0){ beatenS += n[i]-x.ranking; anySS=true; } });
+      const coefS = per[0] && anySS && possAll>0 ? beatenS/possAll : 0;
+      let L=-1; per.forEach((x,i)=>{ if(x) L=i; });
+      let alive = true;
+      if(L>=0){ const rl=R[L];
+        if(L===R.length-1) alive = !rl.finished;
+        else if(!rl.finished) alive = true;
+        else if(R[L+1].open) alive = false;
+        else alive = !!per[L].advancing; }
+      // punkty pewne: najgorsze miejsce, jakie zawodnik ma już zagwarantowane
+      let bound = 0;
+      if(!alive) bound = place;
+      else if(L>0) bound = (R[L].finished && per[L].advancing && L+1<R.length) ? R[L].results.filter(y=>y.advancing).length : n[L];
+      else if(L===0 && per[0].best>0) bound = (R[0].finished && per[0].advancing && R.length>1) ? R[0].results.filter(y=>y.advancing).length : n[0];
+      const baseS = !alive ? base : (bound>=1 && bound<=60 ? BASE[bound] : 0);
+      const r1S = R[0].finished ? r1 : 0, singleS = R[R.length-1].finished ? single : 0;
+      const e = {place, base, r1, single, coef, pts:base+r1+single, eff, waiting, notYet, succLast, alive,
+                 stageS: eff>=0 ? rShort(eff+1, R.length) : (pending>=0 ? rShort(pending+1, R.length) : ""),
+                 waitFor: waiting ? rShort(pending+1, R.length) : "",
+                 anySucc: per.some(x=>x && x.best>0),
+                 bound, L, baseS, r1S, singleS, coefS, ptsS:baseS+r1S+singleS,
+                 stage: eff>=0 ? R[eff].name : (pending>=0 ? R[pending].name : ""), live: R.some((r,i)=>per[i] && r.open && !r.finished)};
+      p.ev[ev.id] = e; p.coef += coef; p.coefS = (p.coefS||0) + coefS; rows.push([k,e]);
+    }
+    for(const c in CATS){
+      const mem = rows.filter(([k,e])=>members[c].has(k) && e.place>0);
+      const memAll = rows.filter(([k])=>members[c].has(k));
+      mem.forEach(([k,e])=>{
+        const pos = 1 + mem.filter(([,o])=>o.place<e.place).length;
+        // +10 za udaną próbę w konkurencji: awans do kolejnej rundy oznacza udaną próbę, więc bonus należy się od razu
+        const pts = (CAT[pos]||0) + (e.anySucc ? 10 : 0);
+        // pewne: odpadł = wynik ostateczny; gra dalej = najgorsza możliwa pozycja w kategorii, bez bonusu +10
+        let ptsS = 0;
+        if(!e.alive) ptsS = pts;
+        else if(e.bound>0){ const posW = 1 + memAll.filter(([k2,o])=>k2!==k && (o.alive || (o.place>0 && o.place<e.bound))).length; ptsS = (CAT[posW]||0) + (e.anySucc ? 10 : 0); }
+        const p = P.get(k); p.cat[c] += pts; p.catS[c] += ptsS; (p.catEv[c] = p.catEv[c]||{})[ev.id] = {pos, pts, ptsS};
+      });
+    }
+  }
+  for(const p of P.values()){
+    p.general = Math.floor(p.coef/Math.max(nEv,1)*100 + 1e-9);
+    p.base = 0; p.r1 = 0; p.single = 0;
+    for(const id in p.ev){ p.base += p.ev[id].base; p.r1 += p.ev[id].r1; p.single += p.ev[id].single; }
+    p.open = p.base + p.r1 + p.single + p.general;
+    p.generalS = Math.floor(p.coefS/Math.max(nEv,1)*100 + 1e-9);
+    p.baseS = 0; p.r1S = 0; p.singleS = 0;
+    for(const id in p.ev){ p.baseS += p.ev[id].baseS; p.r1S += p.ev[id].r1S; p.singleS += p.ev[id].singleS; }
+    p.openS = p.baseS + p.r1S + p.singleS + p.generalS;
+    p.waiting = Object.values(p.ev).some(e=>e.waiting);
+    p.inPlay = Object.values(p.ev).filter(e=>e.live).length;
+  }
+  if(light) return {P};
+  const leagueEvents = comp.events.map(e=>e.id).filter(id=>LEAGUE.includes(id));
+  const start = buildStart(comp);
+  // maksymalny możliwy przyrost punktów do końca zawodów (górne oszacowanie)
+  const remEv = (key, id) => { const p=P.get(key), e=p&&p.ev[id];
+    if(e) return e.alive ? Math.max(0,115-(SURE()?e.ptsS:e.pts)) : 0;
+    return start.ev[id] && start.ev[id].has(key) ? 115 : 0; };
+  const aliveEv = (key, id) => { const p=P.get(key), e=p&&p.ev[id]; return e ? e.alive : !!(start.ev[id] && start.ev[id].has(key)); };
+  const rem = {
+    open: key => comp.events.reduce((a,ev)=>a+remEv(key,ev.id),0) + Math.floor(100*comp.events.filter(ev=>aliveEv(key,ev.id)).length/Math.max(nEv,1)),
+    ev: (key,id) => remEv(key,id),
+    cat: (key,c) => comp.events.reduce((a,ev)=>{ if(!aliveEv(key,ev.id)) return a; const p=P.get(key); const ce=p&&p.catEv[c]&&p.catEv[c][ev.id]; const got=ce?(SURE()?ce.ptsS:ce.pts):0; return a+Math.max(0,50-got); },0)
+  };
+  const ctx = {start, rem, aliveEv, evIds: comp.events.map(e=>e.id)};
+  const tables = {
+    open: buildTable(st["1_0"], P, (p,s)=>s?p.openS:p.open, null, PRIZE.open, null, null, ctx),
+    ev: {}, cat: {}
+  };
+  for(const id of leagueEvents) tables.ev[id] = buildTable(st[ST_KEY[id]], P, (p,s)=>p.ev[id]?(s?p.ev[id].ptsS:p.ev[id].pts):0, p=>!!p.ev[id], PRIZE.ev, id, null, ctx);
+  for(const c in CATS) tables.cat[c] = buildTable(st[CATS[c].key], P, (p,s)=>s?p.catS[c]:p.cat[c], p=>members[c].has(p.key), PRIZE.cat, null, c, ctx);
+  const out = {P, tables, leagueEvents, members, start, aliveEv};
+  out.comp = comp; out.duels = computeDuels(out);
+  return out;
+}
+function buildStart(comp){
+  const all = new Set(comp.competitors||[]); const ev = {};
+  const isFinal = comp.wcaId==="CFLFinalStrykow2026";
+  for(const e of comp.events){
+    const r1 = e.rounds[0];
+    if(r1 && r1.results.length) ev[e.id] = new Set(r1.results.map(x=>x.key));
+    else if(isFinal) ev[e.id] = new Set(DATA.roster.filter(p=>p.events.includes(e.id)).map(p=>aliasKey(p.name)).filter(k=>all.has(k)));
+    else ev[e.id] = new Set(all);
+  }
+  return {all, ev};
+}
+/* kryteria remisowe: sezon z tiebreak.json (klucz -> konkurencja -> [suma bazowych, [miejsca w ostatniej rundzie]]) + finał */
+function tbVec(key, P, evIds, sure){
+  let base=0; const cnt=[]; const add=pl=>{ if(pl>0) cnt[pl]=(cnt[pl]||0)+1; };
+  const s = DATA.tb && DATA.tb[key], p = P && P.get(key);
+  for(const id of evIds){
+    if(s && s[id]){ base += s[id][0]; s[id][1].forEach(add); }
+    const e = p && p.ev[id]; if(e){ if(sure){ base += e.baseS; if(!e.alive) add(e.place); } else { base += e.base; add(e.place); } }
+  }
+  return {base, cnt};
+}
+function tbCmp(a, b){
+  if(a.base!==b.base) return a.base-b.base;
+  const L = Math.max(a.cnt.length, b.cnt.length);
+  for(let i=1;i<L;i++){ const d=(a.cnt[i]||0)-(b.cnt[i]||0); if(d) return d; }
+  return 0;
+}
+function tbTitle(r){
+  const c=r.tb.cnt, m=[1,2,3].map(i=>c[i]||0);
+  return `Remis punktowy rozstrzygnięty: ${r.tb.base} pkt bazowych, medale ${m.join("/")}`;
+}
+function buildTable(season, P, finFn, includeFn, prizes, evId, cat, ctx){
+  const rows = []; const seen = new Set();
+  (season||[]).forEach(([name, pts])=>{ const key=norm(name); seen.add(key); rows.push({key, name, pre:pts}); });
+  for(const p of P.values()) if(!seen.has(p.key) && (!includeFn || includeFn(p))){ seen.add(p.key); rows.push({key:p.key, name:p.name, pre:0}); }
+  if(!cat) for(const k of (evId ? (ctx.start.ev[evId]||[]) : ctx.start.all)) if(!seen.has(k)){ seen.add(k); const rp=DATA.roster.find(x=>aliasKey(x.name)===k); rows.push({key:k, name:rp?rp.name:k, pre:0}); }
+  rows.forEach(r=>{
+    const p = P.get(r.key);
+    r.p = p || null;
+    r.atComp = evId ? !!(ctx.start.ev[evId] && ctx.start.ev[evId].has(r.key)) : ctx.start.all.has(r.key);
+    r.rem = !r.atComp ? 0 : evId ? ctx.rem.ev(r.key, evId) : cat ? ctx.rem.cat(r.key, cat) : ctx.rem.open(r.key);
+    r.finF = p ? finFn(p,false) : 0; r.finS = p ? finFn(p,true) : 0; r.sure = SURE();
+    r.fin = r.sure ? r.finS : r.finF; r.alt = r.sure ? r.finF : r.finS; r.total = r.pre + r.fin;
+    r.waiting = p ? (evId ? (p.ev[evId] && p.ev[evId].waiting) : p.waiting) : false;
+    r.notYet = !!(p && evId && p.ev[evId] && p.ev[evId].notYet);
+    r.evInfo = p && evId ? p.ev[evId] : null;
+    // koniec startów: odpadł w konkurencji / nie ma już przed sobą żadnej rundy na zawodach
+    r.done = r.atComp && (evId ? !ctx.aliveEv(r.key, evId) : !ctx.evIds.some(id=>ctx.aliveEv(r.key, id)));
+    r.waitList = !p ? [] : evId ? (p.ev[evId] && p.ev[evId].waitFor ? [p.ev[evId].waitFor] : []) : Object.entries(p.ev).filter(([,e])=>e.waiting).map(([id,e])=>(EV_SHORT[id]||evName(id))+" "+e.waitFor);
+    r.catInfo = p && cat ? p.catEv[cat] : null;
+  });
+  // remisy punktowe: punkty bazowe, potem liczba 1., 2., 3., 4.… miejsc (sezon CFL 2026 + finał na żywo)
+  const tbEv = evId ? [evId] : LEAGUE;
+  rows.forEach(r=>{ r.tbPre = tbVec(r.key, null, tbEv); r.tb = tbVec(r.key, P, tbEv, SURE()); });
+  const better = (o,r,f,t) => o[f]>r[f] || (o[f]===r[f] && tbCmp(o[t],r[t])>0);
+  rows.forEach(r=>{ r.preRank = 1 + rows.filter(o=>better(o,r,"pre","tbPre")).length; r.rank = 1 + rows.filter(o=>better(o,r,"total","tb")).length;
+    r.tbUsed = rows.some(o=>o!==r && o.total===r.total && o.rank!==r.rank); });
+  rows.sort((a,b)=>a.rank-b.rank || b.fin-a.fin || a.name.localeCompare(b.name,"pl"));
+  rows.forEach(r=>{
+    const tied = rows.filter(o=>o.rank===r.rank).length;
+    let sum=0; for(let i=r.rank-1;i<r.rank-1+tied;i++) sum += prizes[i]||0;
+    r.prize = sum ? Math.round(sum/tied) : 0; r.tied = tied>1;
+  });
+  return rows;
+}
+
+/* ---------- szanse w aktualnym stanie zawodów: Monte Carlo reszty zawodów ----------
+   Wpisane wyniki zostają, brakujące próby i kolejne rundy losujemy z czasów zawodnika z WCA (2025–2026),
+   tak samo jak w trybie demo. Liczymy, jak często każdy pretendent kończy na danym miejscu. */
+const LIVESIM_N = 400;
+function liveSimSig(){ return S.source+"|"+S.compId+"|"+S.comp.events.map(e=>e.rounds.map(r=>(r.open?1:0)+":"+(r.finished?1:0)+":"+r.numEntered).join(",")).join(";")+"|"+JSON.stringify(cfg.duels||[]); }
+/* wspólny silnik szans: Monte Carlo reszty zawodów od danego stanu, liczy miejsca pretendentów w każdym pojedynku */
+function runChances(comp, start, N, seed, alive, onDone){
+  const duels = S.cfl.duels;
+  const counts = duels.map(d=>d.people.map(()=>d.places.map(()=>0)));
+  const tbl = duels.map(d=>d.T.rows.map(r=>({key:r.key, pre:r.pre})));
+  const tbEvs = d => d.T.kind==="ev" ? [d.T.evIds[0]] : LEAGUE;
+  const fin = (d,p) => !p ? 0 : d.T.kind==="open" ? p.open : d.T.kind==="ev" ? (p.ev[d.T.evIds[0]]?p.ev[d.T.evIds[0]].pts:0) : p.cat[d.T.cat];
+  const rnd = mulberry(seed), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
+  let n = 0;
+  const step = ()=>{
+    if(!alive()) return;
+    const t0 = performance.now();
+    while(n<N && performance.now()-t0<40){
+      const P = computeCFL(simRest(comp, start, rnd, gauss), true).P;
+      duels.forEach((d,di)=>{
+        const tot = tbl[di].map(r=>r.pre + fin(d, P.get(r.key)));
+        d.people.forEach((x,pi)=>{
+          const mine = x.r.pre + fin(d, P.get(x.r.key));
+          let rank = 1, myTb = null;
+          tot.forEach((t,j)=>{ if(t>mine) rank++;
+            else if(t===mine && tbl[di][j].key!==x.r.key){ myTb = myTb || tbVec(x.r.key, P, tbEvs(d)); if(tbCmp(tbVec(tbl[di][j].key, P, tbEvs(d)), myTb)>0) rank++; } });
+          d.places.forEach((pl,k)=>{ if(rank===pl) counts[di][pi][k]++; });
+        });
+      });
+      n++;
+    }
+    if(n<N) setTimeout(step, 0); else onDone(counts, n);
+  };
+  setTimeout(step, 30);
+}
+function startLiveSim(){
+  if(!S.cfl || !S.cfl.duels.length) return;
+  const sig = liveSimSig();
+  if(S.live && S.live.sig===sig){ if(S.liveDone===S.live) startHistory(); return; }
+  const run = {sig, n:0, done:false, counts:null};
+  S.live = run;
+  runChances(S.comp, S.cfl.start, LIVESIM_N, 2026, ()=>S.live===run, (counts, n)=>{
+    run.counts = counts; run.n = n; run.done = true; S.liveDone = run; attachLive(); refreshDuelViews();
+    startHistory();
+  });
+}
+function refreshDuelViews(){ if(route().startsWith("pojedynki")) render(); else if(!$("#slides").hidden) drawSlide(); }
+
+/* ---------- historia szans: stan przed zawodami + po każdej zakończonej rundzie (kolejność harmonogramu) ---------- */
+const HIST_N = 400;
+const chartsOn = () => LS.get("charts", true);
+function strHash(t){ let h=5381; for(let i=0;i<t.length;i++) h=((h<<5)+h+t.charCodeAt(i))|0; return (h>>>0).toString(36); }
+function histStages(comp){
+  const ord = schedIdx;
+  const done = []; comp.events.forEach(e=>e.rounds.forEach(r=>{ if(r.finished) done.push(r.key); }));
+  done.sort((a,b)=>ord(a)-ord(b));
+  const total = comp.events.reduce((a,e)=>a+e.rounds.length,0);
+  return {done, total};
+}
+function stageComp(comp, keys){
+  const ks = new Set(keys);
+  return {...comp, events: comp.events.map(e=>({...e, rounds: e.rounds.map(r=>ks.has(r.key) ? r : {...r, open:false, finished:false, results:[], numEntered:0})}))};
+}
+function histKey(keys){ return "hist:"+S.source+(S.source==="demo"?DEMO_SEED:"")+":"+S.compId+":"+strHash(JSON.stringify(cfg.duels||[]))+":"+strHash(keys.join(",")); }
+function histGet(keys){ return LS.get(histKey(keys), null); }
+function startHistory(){
+  if(!chartsOn()) return;
+  if(!S.cfl || !S.cfl.duels.length || !compCfg().league) return;
+  const {done} = histStages(S.comp);
+  const jobSig = S.source+"|"+S.compId+"|"+done.join(",");
+  if(S.histJob && S.histJob.sig===jobSig) return;
+  const job = {sig: jobSig}; S.histJob = job;
+  const comp = S.comp;
+  const next = ()=>{
+    if(S.histJob!==job) return;
+    // od najnowszego punktu wstecz: najpierw to, co widać na końcu wykresu
+    let k = -1; for(let i=done.length;i>=0;i--) if(!histGet(done.slice(0,i))){ k=i; break; }
+    if(k<0) return;
+    const keys = done.slice(0,k), ck = stageComp(comp, keys);
+    runChances(ck, buildStart(ck), HIST_N, 2026, ()=>S.histJob===job, (counts, n)=>{
+      LS.set(histKey(keys), {n, c:counts}); refreshDuelViews(); setTimeout(next, 50);
+    });
+  };
+  setTimeout(next, 100);
+}
+function duelHistory(d){
+  const {done, total} = histStages(S.comp);
+  const pts = [];
+  let prev = null;
+  for(let k=0;k<=done.length;k++){
+    const label = k ? "po "+roundLabel(done[k-1]) : "przed CFL FINAL";
+    // runda innej konkurencji nie zmienia szans w pojedynku konkurencji: przenosimy poprzednią wartość (bez szumu losowania)
+    if(k>0 && prev && !d.T.evIds.includes(done[k-1].split("-")[0])){ pts.push({x:k, label, v:prev}); continue; }
+    const h = histGet(done.slice(0,k));
+    if(h && h.c[d.i]){ prev = h.c[d.i].map(a=>a.map(c=>c/h.n)); pts.push({x:k, label, v:prev}); } else prev = null;
+  }
+  const live = S.comp.events.some(e=>e.rounds.some(r=>r.open && !r.finished && r.numEntered>0));
+  // bez rundy w toku stan „teraz” = stan po ostatniej rundzie: ostatni punkt bierze wartość z szans „teraz”, żeby się zgadzały
+  if(!live && d.T.kind!=="ev" && pts.length && S.liveDone && S.liveDone.sig===(S.live&&S.live.sig) && S.liveDone.counts && S.liveDone.counts[d.i] && pts[pts.length-1].x===done.length)
+    pts[pts.length-1].v = S.liveDone.counts[d.i].map(a=>a.map(c=>c/S.liveDone.n));
+  if(live && S.liveDone && S.liveDone.counts && S.liveDone.counts[d.i]) pts.push({x:done.length+0.5, now:true, label:"teraz", v:S.liveDone.counts[d.i].map(a=>a.map(c=>c/S.liveDone.n))});
+  return {pts, total, done};
+}
+function roundLabel(key){ const [id,num] = key.split("-"); const ev = S.comp.events.find(e=>e.id===id); return (EV_SHORT[id]||id)+" "+(ev?rShort(+num, ev.rounds.length):num); }
+/* pojedynek konkurencji: oś X = przed CFL FINAL, R1, SF, F tej konkurencji */
+function evDuelHistory(d){
+  const id = d.T.evIds[0], ev = S.comp.events.find(e=>e.id===id); if(!ev) return {pts:[], rounds:[]};
+  const {done} = histStages(S.comp);
+  const pts = []; const h0 = histGet([]);
+  if(h0 && h0.c[d.i]) pts.push({x:0, label:"przed CFL FINAL", v:h0.c[d.i].map(a=>a.map(c=>c/h0.n))});
+  ev.rounds.forEach((r,ri)=>{ const j = done.indexOf(r.key); if(j<0) return; const h = histGet(done.slice(0,j+1));
+    if(h && h.c[d.i]) pts.push({x:ri+1, label:"po "+rShort(ri+1, ev.rounds.length), v:h.c[d.i].map(a=>a.map(c=>c/h.n))}); });
+  const cur = ev.rounds.findIndex(r=>r.open && !r.finished && r.numEntered>0);
+  if(cur>=0 && S.liveDone && S.liveDone.counts && S.liveDone.counts[d.i]) pts.push({x:cur+0.5, now:true, label:"teraz", v:S.liveDone.counts[d.i].map(a=>a.map(c=>c/S.liveDone.n))});
+  return {pts, rounds: ev.rounds};
+}
+function evChanceChart(d, slide){
+  const {pts, rounds} = evDuelHistory(d);
+  if(!pts.length) return "";
+  const big = slide==="big", total = rounds.length;
+  const fs = big ? Math.max(11, Math.round(window.innerHeight*0.017)) : slide ? 15 : 10;
+  const W = big ? Math.round(window.innerWidth*0.93) : slide?1500:600;
+  const H = big ? Math.round(window.innerHeight*0.50) : slide?105:120;
+  const L = big ? fs*3.6 : slide?52:30, R = big ? fs*4 : slide?40:22, T = 8, B = big ? fs*2 : slide?22:16;
+  const X = x => L + (W-L-R) * x / total, Y = v => T + (H-T-B) * (1-v);
+  let g = "";
+  (big ? [0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1] : [0,0.5,1]).forEach(v=>{ g += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-6}" y="${Y(v)+fs*0.35}" class="yl" font-size="${fs}">${Math.round(v*100)}%</text>`; });
+  const labs = ["przed CFL FINAL"].concat(rounds.map((r,ri)=>rShort(ri+1,total)));
+  labs.forEach((t,i)=>{ const x=X(i), on = i===0 || rounds[i-1].finished; g += `<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" class="gl"/><text x="${x}" y="${H-B+fs*1.25}" class="xl${on?" on":""}" font-size="${fs}" text-anchor="${i===0?"start":"middle"}">${esc(t)}</text>`; });
+  g += chartSeries(d, pts, X, Y, big);
+  return chartWrap(d, g, W, H, slide, big);
+}
+function chartSeries(d, pts, X, Y, big){
+  let g = "";
+  d.people.forEach((x,pi)=>{
+    const col = CH_COLORS[pi % CH_COLORS.length];
+    d.places.forEach((pl,k)=>{
+      const ser = pts.filter(p=>p.v[pi] && p.v[pi][k]!=null);
+      if(!ser.length) return;
+      const path = ser.map((p,i)=>(i?"L":"M")+X(p.x).toFixed(1)+","+Y(p.v[pi][k]).toFixed(1)).join("");
+      g += `<path d="${path}" fill="none" stroke="${col}" stroke-width="${(k?1.6:2.4)*(big?2:1)}"${k?(big?' stroke-dasharray="12 8"':' stroke-dasharray="5 4"'):""} stroke-linejoin="round"/>`;
+      ser.forEach(p=>{ g += `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.v[pi][k]).toFixed(1)}" r="${(p.now?3.2:2.2)*(big?2:1)}" fill="${p.now?"#0A0A0A":col}" stroke="${col}" stroke-width="1.4"><title>${esc(x.r.name)} · ${esc(p.label)}${d.places.length>1?" · "+(PL_WORD[pl]||pl+"."):""}: ${Math.round(p.v[pi][k]*100)}%</title></circle>`; });
+    });
+  });
+  return g;
+}
+function chartWrap(d, g, W, H, slide, big){
+  const legend = d.people.map((x,pi)=>`<span><i style="background:${CH_COLORS[pi%CH_COLORS.length]}"></i>${esc(shortName(x.r.name, true, 9))}</span>`).join("") + (d.places.length>1?`<span class="lg2">ciągła: ${PL_WORD[d.places[0]]||d.places[0]+"."} · przerywana: ${PL_WORD[d.places[1]]||d.places[1]+"."}</span>`:"");
+  return `<div class="chch${slide?" sl":""}${big?" big":""}"><div class="chlg">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Szanse w czasie">${g}</svg></div>`;
+}
+const CH_COLORS = ["#D4AF37","#F2F2F2","#8FA3B8","#C8743A","#7C6A3A","#B9B3A6"];
+function chanceChart(d, slide){
+  if(!chartsOn()) return "";
+  if(d.T.kind==="ev") return evChanceChart(d, slide);
+  const {pts, total, done} = duelHistory(d);
+  if(!pts.length) return "";
+  const big = slide==="big";
+  // duży wykres: wymiary w pikselach ekranu, żeby zawsze mieścił się na slajdzie bez zniekształceń
+  const fs = big ? Math.max(11, Math.round(window.innerHeight*0.017)) : 10;
+  const W = big ? Math.round(window.innerWidth*0.93) : slide?1500:600;
+  const H = big ? Math.round(window.innerHeight*0.50) : slide?105:120;
+  const L = big ? fs*3.6 : slide?52:30, R = big ? fs : 8, T = big ? fs*1.6 : 8, B = big ? fs*3 : 18;
+  const X = x => L + (W-L-R) * x / Math.max(total,1), Y = v => T + (H-T-B) * (1-v);
+  let g = "";
+  const yt = big ? [0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1] : [0,0.5,1];
+  yt.forEach(v=>{ g += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-6}" y="${Y(v)+fs*0.35}" class="yl" font-size="${fs}">${Math.round(v*100)}%</text>`; });
+  const isFinal = compCfg().wcaId==="CFLFinalStrykow2026";
+  if(big){
+    // oś X: każda runda w kolejności harmonogramu
+    const ord = schedIdx;
+    const all = []; S.comp.events.forEach(e=>e.rounds.forEach(r=>all.push(r.key)));
+    const order = done.concat(all.filter(k=>!done.includes(k)).sort((a,b)=>ord(a)-ord(b)));
+    g += `<text x="${X(0)}" y="${H-B+fs*1.3}" class="xl" font-size="${fs}" text-anchor="middle">start</text>`;
+    order.forEach((key,i)=>{ const [id,num]=key.split("-"), ev=S.comp.events.find(e=>e.id===id), x=X(i+1), on=i<done.length;
+      g += `<line x1="${x}" x2="${x}" y1="${H-B}" y2="${H-B+4}" class="gl"/><svg x="${x-fs*0.55}" y="${H-B+fs*0.35}" width="${fs*1.1}" height="${fs*1.1}" viewBox="0 0 500 500" class="xi${on?" on":""}"><title>${esc(evName(id))}</title>${(DATA.icons&&DATA.icons[id])||""}</svg><text x="${x}" y="${H-B+fs*2.4}" class="xl${on?" on":""}" font-size="${fs*0.9}" text-anchor="middle">${ev?rShort(+num, ev.rounds.length):num}</text>`; });
+    if(isFinal){ const xd = (X(15)+X(16))/2; g += `<line x1="${xd}" x2="${xd}" y1="${T}" y2="${H-B}" class="dl"/><text x="${X(0)+4}" y="${T-fs*0.5}" class="xl" font-size="${fs}">sobota</text><text x="${xd+6}" y="${T-fs*0.5}" class="xl" font-size="${fs}">niedziela</text>`; }
+  } else if(isFinal){ const xd = X(15);
+    g += `<line x1="${xd}" x2="${xd}" y1="${T}" y2="${H-B}" class="dl"/><text x="${X(0)+2}" y="${H-5}" class="xl">sobota</text><text x="${xd+4}" y="${H-5}" class="xl">niedziela</text>`; }
+  else g += `<text x="${X(0)+2}" y="${H-5}" class="xl">start</text>`;
+  g += chartSeries(d, pts, X, Y, big);
+  return chartWrap(d, g, W, H, slide, big);
+}
+function attachLive(){
+  const run = S.liveDone; if(!run || !S.cfl || run.counts.length!==S.cfl.duels.length) return;
+  S.cfl.duels.forEach((d,di)=>d.people.forEach((x,pi)=>{ x.now = d.places.map((pl,k)=>run.counts[di] && run.counts[di][pi] ? run.counts[di][pi][k]/run.n : null); }));
+}
+/* normalizacja szans: suma po pretendentach dla danego miejsca ≤ 100%, zaokrąglenie metodą największej reszty */
+function lrPct(vals){
+  const idx = vals.map((v,i)=>[v,i]).filter(([v])=>v!=null);
+  const sum = idx.reduce((a,[v])=>a+v,0); if(!idx.length) return vals.map(()=>null);
+  const sc = sum>1 ? 1/sum : 1, total = Math.min(100, Math.round(sum*sc*100));
+  const raw = idx.map(([v,i])=>({i, x:v*sc*100})); raw.forEach(r=>{ r.f=Math.floor(r.x+1e-9); r.r=r.x-r.f; });
+  let left = total - raw.reduce((a,r)=>a+r.f,0);
+  raw.slice().sort((a,b)=>b.r-a.r).forEach(r=>{ if(left>0){ r.f++; left--; } });
+  const out = vals.map(()=>null); raw.forEach(r=>out[r.i]={p:r.f, raw:vals[r.i]}); return out;
+}
+const PL_WORD = {2:"srebra",3:"brązu"};
+function parsePre(str, places){
+  if(!str) return places.map(()=>null);
+  if(places.length===1){ const m=String(str).match(/(\d+(?:[.,]\d+)?)\s*%/); return [m?parseFloat(m[1].replace(",","."))/100:null]; }
+  return places.map(pl=>{ const m=String(str).match(new RegExp("(\\d+(?:[.,]\\d+)?)\\s*%\\s*"+(PL_WORD[pl]||pl+"\\."))); return m?parseFloat(m[1].replace(",","."))/100:null; });
+}
+function duelPcts(d){
+  const now = d.places.map((pl,k)=>lrPct(d.people.map(x=>x.now && x.now[k]!=null ? x.now[k] : null)));
+  const preV = d.people.map(x=>parsePre(x.pre, d.places));
+  const pre = d.places.map((pl,k)=>lrPct(preV.map(v=>v[k])));
+  d.people.forEach((x,pi)=>{ x.nowN = now.map(a=>a[pi]); x.preN = pre.map(a=>a[pi]); });
+}
+function pctFmt(c, decided){
+  if(!c) return "";
+  if(decided) return c.raw>=0.5 ? "100%" : "0%";
+  if(c.p>=100 && c.raw<0.995) return ">99%"; if(c.p===0 && c.raw>0) return "<1%";
+  return c.p+"%";
+}
+function preTxt(d, x){
+  const v = x.preN || [];
+  if(d.places.length===1) return v[0] ? pctFmt(v[0]) : esc(x.pre||"");
+  const parts = d.places.map((pl,k)=>v[k]?`${pctFmt(v[k])} ${PL_WORD[pl]||pl+"."}`:null).filter(Boolean);
+  return parts.length ? parts.join(", ") : esc(x.pre||"");
+}
+function nowTxt(d, x){
+  if(!x.now || x.now[0]==null) return `<b class="calc">…</b>`;
+  const v = x.nowN || [];
+  if(d.places.length===1) return `<b>${pctFmt(v[0], d.decided)}</b>`;
+  return `<span class="pps">${d.places.map((pl,k)=>`<span class="pp"><b>${pctFmt(v[k], d.decided)}</b><i>${PL_WORD[pl]||pl+"."}</i></span>`).join("")}</span>`;
+}
+
+/* ---------- pojedynki: wybrane walki o miejsca nagradzane (lista z CONFIG.duels) ---------- */
+function duelTable(cfl, t){
+  if(t==="open") return {rows:cfl.tables.open, kind:"open", evIds:cfl.comp.events.map(e=>e.id), short:"Generalka OPEN"};
+  const [k,id] = t.split(":");
+  if(k==="ev") return {rows:cfl.tables.ev[id]||[], kind:"ev", evIds:[id], short:evName(id)};
+  if(k==="cat") return {rows:cfl.tables.cat[id]||[], kind:"cat", cat:id, evIds:cfl.comp.events.map(e=>e.id), short:CATS[id]?CATS[id].name:id};
+  return {rows:[], kind:"?", evIds:[], short:t};
+}
+function placesTxt(pl){ const n={2:"srebro",3:"brąz"};
+  if(pl.length===1) return n[pl[0]] || `${pl[0]}. miejsce`;
+  return pl.map(p=>n[p]||p+". miejsce").join(" i "); }
+const duelKey = d => d.table+"|"+d.places.join(",");
+function duelSel(){ return LS.get("duelSlides", {}); }
+function duelOnSlides(d){ if(duelSel()[duelKey(d)]===false) return false; return !(d.decided && LS.get("duelSkipDecided", true)); }
+window.addEventListener("storage", e=>{ if(e.key && (e.key.startsWith("cflive:duel") || e.key==="cflive:charts" || e.key==="cflive:board") && !$("#slides").hidden) drawSlide();
+  if(e.key==="cflive:board" && route()==="tablica") render();
+  if(e.key==="cflive:ptsMode"){ recalcCFL(); if(!$("#slides").hidden) drawSlide(); else if(route()!=="admin") render(); } });
+function ctxAlive(k,e){ return S.cfl && S.cfl.aliveEv ? S.cfl.aliveEv(k,e) : false; }
+function recalcCFL(){ if(!S.comp) return; S.cfl = computeCFL(S.comp); attachLive(); }
+function computeDuels(cfl){
+  return (cfg.duels||[]).map((d,i)=>{
+    const T = duelTable(cfl, d.table);
+    const lo = Math.max(...d.places);
+    const thrRow = T.rows[lo-1];
+    const people = d.people.map(pp=>{
+      const r = T.rows.find(x=>x.key===norm(pp.name)) || {key:norm(pp.name), name:pp.name, rank:null, total:0, pre:0, fin:0, rem:0, atComp:false};
+      return {r, pre:pp.pre};
+    }).sort((a,b)=>(a.r.rank??1e9)-(b.r.rank??1e9));
+    // rozstrzygnięte = kolejność w parze/grupie nie może się już zmienić
+    const decided = people.length>1 && (people.every(x=>x.r.rem===0) || people.every((x,k)=>k===0 || people[k-1].r.total > x.r.total + x.r.rem));
+    const tie = people.some((x,k)=>k>0 && x.r.rank!=null && x.r.rank===people[k-1].r.rank);
+    return {i, ...d, T, lo, thr: thrRow?thrRow.total:0, people, decided, tie};
+  });
+}
+function shortName(n, slide, k){ return slide && k>3 ? n.split(" ").slice(-1)[0] : n; }
+function altSmall(r, v, pre=""){ return r.alt!=null && r.alt!==r.fin ? `<small class="alt">${r.sure?"progn.":"min"} ${pre}${v}</small>` : ""; }
+function plBadge(pl){ return pl ? `<span class="plb${pl<=3?" m"+pl:""}">${pl}</span>` : `<span class="plb none">–</span>`; }
+function duelEvRows(d){
+  if(d.T.kind==="ev"){
+    const id = d.T.evIds[0], ev = S.comp.events.find(e=>e.id===id); if(!ev) return {rows:0, head:"Runda", html:""};
+    const useBest = ev.rounds[0] && ev.rounds[0].format.sortBy==="best";
+    const rows = ev.rounds.map((r,ri)=>`<tr><td class="l rlab">${esc(r.name)}</td>${d.people.map(x=>{
+      const e = x.r.p && x.r.p.ev[id];
+      const res = r.results.find(y=>y.key===x.r.key);
+      if(!res){ const al = S.cfl.aliveEv(x.r.key,id); return `<td class="dc"><span class="dim">${r.open ? (isFem(x.r.key, x.r.name) ? "nie awansowała" : "nie awansował") : (al ? "przed startem" : "–")}</span></td>`; }
+      if(!res.attempts.length) return `<td class="dc"><span class="dim">czeka na start</span></td>`;
+      const val = useBest ? res.best : res.average;
+      const counts = e && e.eff===ri;
+      return `<td class="dc${counts?" cnt":""}"><span class="cell">${plBadge(res.best>0?res.ranking:0)}<span class="mono tm">${esc(fmtTime(val,id)||"DNF")}</span></span></td>`; }).join("")}</tr>`).join("");
+    const tot = `<tr class="sum"><td class="l rlab">Pkt CFL</td>${d.people.map(x=>{ const e=x.r.p&&x.r.p.ev[id];
+      return `<td class="dc"><span class="cell"><span class="ptsb">${x.r.fin}</span>${altSmall(x.r, x.r.alt)}</span></td>`; }).join("")}</tr>`;
+    return {rows:ev.rounds.length+1, head:"Runda", html: rows+tot, foot:`Miejsce i ${useBest?"najlepsza próba":"średnia"} w każdej rundzie. Pogrubiona ramka: runda, która liczy się do punktów.`};
+  }
+  const cat = d.T.kind==="cat" ? d.T.cat : null;
+  const evs = d.T.evIds.filter(id=>d.people.some(x=>S.cfl.aliveEv(x.r.key,id) || (x.r.p && x.r.p.ev[id])));
+  let html = evs.map(id=>`<tr><td class="l rlab">${evLabel(id)}</td>${d.people.map(x=>{
+    const p = x.r.p, e = p && p.ev[id], al = S.cfl.aliveEv(x.r.key,id);
+    if(!e && !al) return `<td class="dc"><span class="dim">nie startuje</span></td>`;
+    if(!e || e.eff<0) return `<td class="dc"><span class="dim">przed startem</span></td>`;
+    const sv = SURE(), ce = cat && p.catEv[cat] && p.catEv[cat][id];
+    const pts = cat ? (ce ? (sv?ce.ptsS:ce.pts) : 0) : (sv?e.ptsS:e.pts);
+    return `<td class="dc${al?" alive":""}"><span class="cell g3">${plBadge(e.place)}<span class="stg" title="${esc(e.stage)}">${esc(e.stageS)}${al?" ●":""}</span><span class="ptsb">${pts}</span></span></td>`; }).join("")}</tr>`).join("");
+  if(!cat) html += `<tr><td class="l rlab">Bonus ogólny</td>${d.people.map(x=>`<td class="dc"><span class="cell"><span class="ptsb">${x.r.p?(SURE()?x.r.p.generalS:x.r.p.general):0}</span></span></td>`).join("")}</tr>`;
+  html += `<tr class="sum"><td class="l rlab">Punkty CFL FINAL</td>${d.people.map(x=>`<td class="dc"><span class="cell"><span class="ptsb big">+${x.r.fin}</span>${altSmall(x.r, x.r.alt, "+")}</span></td>`).join("")}</tr>`;
+  return {rows:evs.length+2, head:"Konkurencja", html, foot:`Miejsce${cat?" (OPEN)":""} w ostatniej rozegranej rundzie (R1, SF, F) i zdobyte punkty${cat?" kategorii":""}. ● = nadal w grze.`};
+}
+function chartFitsSlide(d, rows){ if(rows==null) rows = duelEvRows(d).rows; return rows<=4 && d.people.length<=2; }
+function duelChartSlide(d){
+  { const cv = evDuelCarry(d); if(cv) d.people.forEach((x,pi)=>{ if(cv[pi]) x.now = cv[pi]; }); }
+  duelPcts(d); const started = duelStarted(d);
+  const strip = d.people.map((x,pi)=>`<div class="cs-p"><i style="background:${CH_COLORS[pi%CH_COLORS.length]}"></i><b>${esc(x.r.name)}</b><span class="cs-v">${started?nowTxt(d,x):preTxt(d,x)}</span><span class="cs-l">${started?"szansa teraz":"przed CFL FINAL"}</span></div>`).join("");
+  return `<div class="dchart"><div class="cs-strip" style="--n:${d.people.length}">${strip}</div>${chanceChart(d, "big")}</div>`;
+}
+/* pojedynek konkurencji: dopóki w tej konkurencji nic się nie zmieniło od ostatniej zakończonej rundy, szansa „teraz”
+   = punkt z historii po tej rundzie (te same liczby na wykresie i w karcie, bez szumu losowania) */
+function evDuelCarry(d){
+  if(d.T.kind!=="ev") return null;
+  const id = d.T.evIds[0], ev = S.comp.events.find(e=>e.id===id); if(!ev) return null;
+  if(ev.rounds.some(r=>r.open && !r.finished && r.numEntered>0)) return null;
+  const {done} = histStages(S.comp); let j = -1; done.forEach((k,i)=>{ if(k.split("-")[0]===id) j=i; });
+  const h = histGet(done.slice(0, j+1)); if(!h || !h.c[d.i]) return null;
+  return h.c[d.i].map(a=>a.map(c=>c/h.n));
+}
+/* forma żeńska: członkini kategorii Kobiety albo imię zakończone na „a” (poza wyjątkami) */
+function isFem(key, name){
+  if(S.cfl && S.cfl.members && S.cfl.members.kobiety && S.cfl.members.kobiety.has(key)) return true;
+  const first = String(name||"").trim().split(/\s+/)[0].toLowerCase();
+  return /a$/.test(first) && !["kuba","barnaba","bonawentura","kosma","jarema","boryna","sasza","misza","nikita","ilia","ilja","luca","andrea"].includes(first);
+}
+function duelStarted(d){ return d.T.evIds.some(id=>{ const ev=S.comp.events.find(e=>e.id===id); return ev && ev.rounds.some(r=>r.results.some(x=>x.attempts.length)); }); }
+function duelCard(d, slide){
+  const lead = d.people[0] && d.people[0].r;
+  const started = duelStarted(d); { const cv = evDuelCarry(d); if(cv) d.people.forEach((x,pi)=>{ if(cv[pi]) x.now = cv[pi]; }); } duelPcts(d);
+  const ppl = d.people.map(x=>{
+    const r = x.r, inZone = r.rank!=null && r.rank<=d.lo;
+    const st = r.rank==null ? "brak w klasyfikacji" : inZone ? `${r.rank}. miejsce teraz` : `${r.rank}. miejsce · traci ${d.thr - r.total} pkt do ${d.lo}. miejsca`;
+    return `<div class="side${inZone?" in":""}"><div class="meta">${esc(st)}</div><div class="nm">${esc(r.name)}</div>
+      <div class="chances">${started?`<div class="chance now">${nowTxt(d,x)}<span>szansa teraz</span></div>`:""}${x.pre?`<div class="chance pre">${preTxt(d,x)}<span>przed CFL FINAL</span></div>`:""}</div>
+      <div class="tot">${r.total} <small>pkt</small></div><div class="meta">z CFL FINAL +${r.fin}${r.alt!=null&&r.alt!==r.fin?` (${r.sure?"progn.":"min"} +${r.alt})`:""} · może jeszcze do +${r.rem}</div></div>`; }).join("");
+  const ev = duelEvRows(d);
+  const tbl = ev.rows ? `<div class="tblwrap duel-ev"><table class="dt"><thead><tr><th class="l">${ev.head}</th>${d.people.map(x=>`<th class="dc">${esc(shortName(x.r.name, slide, d.people.length))}</th>`).join("")}</tr></thead><tbody>${ev.html}</tbody></table></div>` : "";
+  const badge = d.decided ? `<span class="tag">rozstrzygnięte${d.tie?" · remis":""}</span>` : `<span class="tag live-t">w grze</span>`;
+  const note = "";
+  const people = `<div class="people" style="--n:${d.people.length}">${ppl}</div>`;
+  const chart = chanceChart(d, slide);
+  if(slide) return `<div class="dslide${ev.rows>4?" dense":""}">${people}${chartFitsSlide(d, ev.rows)?chart:""}${tbl}${note}</div>`;
+  return `<div class="card duel"><div class="duel-h"><h3>${esc(d.T.short)} · ${esc(placesTxt(d.places))}</h3>${badge}</div>${people}${chart}${tbl}${note}</div>`;
+}
+function viewDuels(){
+  const ds = S.cfl.duels;
+  const groups = [...new Set(ds.map(d=>d.group||""))];
+  return `<h1>Pojedynki o miejsca nagradzane</h1>${progressTxt()}
+    ${groups.map(g=>`${g?`<h2>${esc(g)}</h2>`:""}<div class="duels">${ds.filter(d=>(d.group||"")===g).map(d=>duelCard(d)).join("")}</div>`).join('<div style="height:24px"></div>')}
+`;
+}
+
+/* =====================================================================
+   WIDOKI
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const main = $("#main");
+function route(){ return (location.hash||"#wyniki").slice(1); }
+
+function renderChrome(){
+  const cc = compCfg();
+  $("#compSel").innerHTML = cfg.competitions.map(c=>`<option value="${esc(c.wcaId)}"${c.wcaId===S.compId?" selected":""}>${esc(c.name)}</option>`).join("");
+  const r = route(), league = cc.league;
+  const tabs = [["wyniki","Wyniki"]].concat(bdCfg().on?[["tablica","Tablica"]]:[]).concat(league?[["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]]:[]).concat([["admin","Admin"]]);
+  $("#tabs").innerHTML = tabs.map(([h,l])=>`<a href="#${h}" class="${(r===h||r.startsWith(h+"-")||(h==="wyniki"&&r.startsWith("runda-")))?"on":""}">${l}</a>`).join("")
+    + `<a href="#slajdy" class="slides-link">▶ Slajdy</a>`;
+  const pill = S.source==="demo" ? `<span class="pill demo">Demo · symulacja</span>`
+    : S.err ? `<span class="pill err">Brak połączenia</span>` : `<span class="pill live"><i></i>Live</span>`;
+  $("#srcPill").innerHTML = pill;
+  $("#updTxt").textContent = S.updated ? "aktualizacja "+S.updated.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",second:"2-digit"}) : (S.loading?"ładowanie…":"");
+  $("#srcBtn").textContent = S.source==="demo" ? "Przełącz na WCA Live" : "Przełącz na demo";
+  $("#srcBtn").hidden = !(cc.wcaId==="CFLFinalStrykow2026");
+  if(S.source==="demo"){
+    $("#demobar").innerHTML = `<div class="demobar"><div class="wrap">
+      <strong>Tryb demo</strong><span>Wyniki są <b>symulowane</b> modelem z dashboardu symulacji (KDE na czasach z WCA). To nie są prawdziwe wyniki CFL FINAL.</span>
+      <input type="range" id="demoRange" min="0" max="${DEMO_MAX}" value="${S.demoStep}" aria-label="Postęp zawodów w symulacji">
+      <span class="stage" id="demoStage">${esc(demoStageLabel(S.demoStep))}</span>
+      <button type="button" id="demoPlay">${S.demoPlay?"❚❚ Pauza":"▶ Odtwarzaj"}</button></div></div>`;
+    $("#demoRange").oninput = e=>{ S.demoStep=+e.target.value; LS.set("demoStep2",S.demoStep); refresh(); };
+    $("#demoPlay").onclick = ()=>{ if(S.demoPlay){clearInterval(S.demoPlay);S.demoPlay=null;} else { S.demoPlay=setInterval(()=>{ if(S.demoStep>=DEMO_MAX){clearInterval(S.demoPlay);S.demoPlay=null;} else S.demoStep++; LS.set("demoStep2",S.demoStep); refresh(); },2500);} renderChrome(); };
+  } else $("#demobar").innerHTML = "";
+}
+
+/* motyw: czarno-złoty tylko na CFL FINAL; inne zawody = testowy motyw CF (granat + malina). Pole "theme" w konfiguracji zawodów nadpisuje. */
+const THEMES = { cf: [["--m1:#D4AF37","--m1:#E3B341"],["#D4AF37","#E4407A"],["rgba(212,175,55,","rgba(228,64,122,"],["#E6C352","#F06A98"],["#E2C25A","#F06A98"],
+  ["#0A0A0A","#100E28"],["#000000","#0B0A1F"],[/#000(?![0-9A-Fa-f])/g,"#0B0A1F"],["#050505","#0B0A1F"],["#141414","#1B1942"],["#1D1C1A","#24214E"],["#2C2A25","#35325F"],
+  ["#F3EFE6","#F8F6F6"],["#A39E92","#A9A6C8"],["rgba(243,239,230,","rgba(248,246,246,"],["#B9B3A6","#B6B3D2"]] };
+let THEME_CUR = "gold", THEME_CSS0 = null;
+function applyTheme(){
+  const cc = compCfg(), t = cc.theme || (isFinalComp() ? "gold" : "cf");
+  if(t===THEME_CUR) return; const st = document.querySelector("style"); if(!st) return;
+  if(THEME_CSS0==null) THEME_CSS0 = st.textContent;
+  let css = THEME_CSS0; (THEMES[t]||[]).forEach(([a,b])=>{ css = typeof a==="string" ? css.split(a).join(b) : css.replace(a,b); });
+  st.textContent = css; THEME_CUR = t; document.documentElement.dataset.cfTheme = t;
+}
+function render(){
+  applyTheme();
+  renderChrome();
+  const r = route();
+  if(r==="slajdy"){ openSlides(); return; }
+  if(r==="admin"){ renderAdmin(); return; }
+  if(!S.comp){
+    main.innerHTML = S.err ? errorBox() : `<p class="sub">Ładowanie wyników…</p>`; return;
+  }
+  const errTop = S.err ? errorBox() : "";
+  S.viewRound = r.startsWith("runda-") ? r.slice(6) : null;
+  if(r==="tablica"){ const first = bdCapture(); main.innerHTML = errTop + viewBoard(); bdAfter(first);
+    $("#bdFull").onclick = ()=>{ const el=$("#bdPage"); (document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{}); };
+    return; }
+  if(r.startsWith("runda-")) main.innerHTML = errTop + viewRound(r.slice(6));
+  else if(r==="open") main.innerHTML = errTop + viewOpen();
+  else if(r==="liga" || r.startsWith("liga-")) main.innerHTML = errTop + viewLeague(r.slice(5) || S.cfl.leagueEvents[0]);
+  else if(r==="pojedynki" || r.startsWith("pojedynki-")) main.innerHTML = errTop + viewDuels();
+  else if(r==="kat" || r.startsWith("kat-")) main.innerHTML = errTop + viewCat(r.slice(4) || "lodzkie");
+  else main.innerHTML = errTop + viewOverview();
+  bindNames();
+}
+function errorBox(){
+  return `<div class="notice"><b>Nie udało się pobrać wyników z WCA Live.</b> ${esc(S.err)}<br>
+  <span class="small">Jeśli strona jest otwarta jako podgląd w claude.ai, przeglądarka blokuje tam połączenia z zewnętrznymi serwerami. Plik HTML otwarty z dysku lub z cube-factory.pl łączy się z WCA Live bezpośrednio. Do czasu zawodów możesz używać trybu demo.</span></div>`;
+}
+
+function roundStatus(r){
+  if(!r.open) return `<span class="st">nieotwarta</span>`;
+  if(r.finished) return `<span class="st done">zakończona</span>`;
+  return `<span class="st on">trwa ${r.numEntered}/${r.results.length}</span>`;
+}
+function viewOverview(){
+  const c = S.comp;
+  const cc = compCfg();
+  let h = `<h1>${esc(c.name)}</h1>`;
+  if(cc.test && !cc.league) h += `<div class="notice warn">Zawody testowe: prawdziwe wyniki z WCA Live, bez klasyfikacji ligowych. Szanse na Tablicy są orientacyjne (większość zawodników nie ma historii w modelu).</div>`;
+  else if(cc.test) h += `<div class="notice warn">To są prawdziwe wyniki innych zawodów, użyte do testu połączenia z WCA Live. Klasyfikacje LIVE liczą punkty tych zawodów tak, jakby był to finał, i dodają je do obecnej klasyfikacji sezonu, więc ich wartości nie mają znaczenia sportowego.</div>`;
+  h += `<div class="events">`;
+  for(const ev of c.events){
+    h += `<div class="card ev"><h3>${evLabel(ev.id)}</h3>`;
+    for(const r of ev.rounds) h += `<a class="rnd${r.open?"":" closed"}" href="#runda-${r.key}"><span>${esc(r.name)}${(w=>w?`<em class="when">${esc(w)}</em>`:"")(roundWhen(ev.id, r.number))}</span>${roundStatus(r)}</a>`;
+    h += `</div>`;
+  }
+  return h + `</div>`;
+}
+function findRound(key){ for(const ev of S.comp.events) for(const r of ev.rounds) if(r.key===key) return [ev,r]; return [null,null]; }
+
+/* strefy awansu w trwającej rundzie: „sure” = awans pewny nawet jeśli wszyscy niewpisani będą lepsi, „maybe” = jeszcze w grze */
+function advZones(r){
+  const z = new Map(); if(!r.adv) return z;
+  if(r.finished){ r.results.forEach(x=>{ if(x.advancing) z.set(x.key,"sure"); }); return z; }
+  const n = r.format.n, cut = r.cutoff;
+  const complete = x => x.attempts.length>=n || (cut && x.attempts.length>=cut.numberOfAttempts && !x.attempts.slice(0,cut.numberOfAttempts).some(a=>a>0 && a<cut.attemptResult));
+  const N = r.results.length, X = advCount(r.adv, N);
+  const remaining = r.results.filter(x=>!complete(x)).length;
+  r.results.forEach(x=>{
+    if(!complete(x) || !(x.best>0) || x.ranking==null || x.ranking>X) return;
+    z.set(x.key, x.ranking + remaining <= X ? "sure" : "maybe");
+  });
+  return z;
+}
+function roundTable(ev, r, opts={}){
+  const n = r.format.n, avg = r.format.sortBy==="average";
+  const zones = advZones(r);
+  const rows = opts.rows || r.results;
+  const showPts = compCfg().league && LEAGUE.includes(ev.id) && !opts.slide;
+  const aSlot = r.results.some(x=>x.arec), sSlot = r.results.some(x=>x.srec);
+  let h = `<table><thead><tr><th>#</th><th class="l">Zawodnik</th>${Array.from({length:n},(_,i)=>`<th class="hide-s">${i+1}</th>`).join("")}
+    ${avg?`<th class="c">Średnia</th>`:""}<th class="c">Best</th>${showPts?`<th title="Punkty ligowe w tej konkurencji (stan na teraz)">Pkt CFL</th>`:""}</tr></thead><tbody>`;
+  for(const x of rows){
+    const p = S.cfl.P.get(x.key), e = p && p.ev[ev.id];
+    const zn = zones.get(x.key), cls = zn==="sure" ? "adv" : zn==="maybe" ? "advq" : "";
+    const atts = Array.from({length:n},(_,i)=>{ const a=x.attempts[i]; return `<td class="att hide-s${a==null?" x":""}">${a==null?(x.attempts.length?"":""):esc(fmtTime(a,ev.id))}</td>`; }).join("");
+    const rec = (v,t)=> `<span class="rv">${v}${t?`<span class="rslot"><span class="tag rec">${esc(t)}</span></span>`:""}</span>`;
+    h += `<tr class="${cls}"><td class="pos">${x.ranking??""}</td><td class="name">${nameBtn(x)}</td>${atts}
+      ${avg?`<td class="res c${aSlot?" hasrec":""}">${rec(esc(fmtTime(x.average,ev.id)),x.arec)}</td>`:""}<td class="${avg?"att":"res"} c${sSlot?" hasrec":""}">${rec(esc(fmtTime(x.best,ev.id)),x.srec)}</td>
+      ${showPts?`<td class="pts-s">${e&&x.attempts.length?"+"+e.pts:""}</td>`:""}</tr>`;
+  }
+  return h + `</tbody></table>`;
+}
+function viewRound(key){
+  const [ev,r] = findRound(key);
+  if(!r) return `<p>Nie ma takiej rundy.</p>`;
+  const tabs = ev.rounds.map(x=>`<a class="chip${x.key===key?" on":""}" href="#runda-${x.key}">${esc(x.name)}</a>`).join("");
+  let h = `<div class="row" style="justify-content:space-between"><h1>${esc(ev.name)} · ${esc(r.name)}</h1>${r.open?`<a class="btn" href="#slajdy" style="text-decoration:none">▶ Ta runda na slajdach</a>`:""}</div>
+    <p class="sub">${esc(fmtLabel(r))}${r.cutoff?` · cutoff ${esc(fmtTime(r.cutoff.attemptResult,ev.id))} w ${r.cutoff.numberOfAttempts} próbach`:""}${r.adv?` · awans: ${r.adv.type==="ranking"?"top "+r.adv.level:r.adv.type==="percent"?r.adv.level+"%":"wynik lepszy niż "+fmtTime(r.adv.level,ev.id)}`:""} · ${roundStatus(r).replace(/<[^>]+>/g,"")}</p>
+    <div class="chips">${tabs}</div>`;
+  if(!r.open) return h + `<div class="card" style="padding:18px">Runda jeszcze się nie rozpoczęła.</div>`;
+  h += `<div class="card tblwrap">${roundTable(ev,r)}</div>`;
+  return h;
+}
+function fmtLabel(r){ const f={a:"Średnia z 5",m:"Średnia z 3","1":"Best of 1","2":"Best of 2","3":"Best of 3","5":"Best of 5"}; return f[r.format.id]||r.format.id; }
+function nameBtn(x){ return `<button type="button" data-key="${esc(x.key)}">${esc(x.name)}</button>`; }
+
+function mvCell(r){
+  if(!r.atComp && r.rank===r.preRank) return `<span class="mv eq">–</span>`;
+  const d = r.preRank - r.rank;
+  return d>0 ? `<span class="mv up">▲${d}</span>` : d<0 ? `<span class="mv dn">▼${-d}</span>` : `<span class="mv eq">=</span>`;
+}
+function posCell(rank){ return rank<=3 ? `<span class="medal m${rank}">${rank}</span>` : rank; }
+function waitTag(r){ if(r.notYet) return `<span class="tag" title="Jeszcze nie ma wyniku w 1. rundzie tej konkurencji.">przed startem</span>`; return r.waiting ? `<span class="tag wait" title="Awans, ale nie ma jeszcze wyniku w nowej rundzie. Do czasu wpisania wyniku liczymy punkty z poprzedniej rundy.">czeka${r.waitList&&r.waitList.length?": "+esc(r.waitList.join(", ")):""}</span>` : ""; }
+function doneTag(r){ return r.done ? `<span class="tag done" title="Nie ma już przed sobą startów na CFL FINAL">koniec startów</span>` : ""; }
+
+function classTable(id, rows, kind, opts={}){
+  const limit = opts.limit || (S.showAll[id] ? rows.length : 40);
+  const prev = S.prevTotals[id] || {}; const nowT = {};
+  const visible = rows.slice(0, limit);
+  let h = `<table><thead><tr><th>Msc</th><th title="Zmiana względem klasyfikacji przed CFL FINAL">±</th><th class="l">Zawodnik</th><th title="${SURE()?"Tryb: punkty pewne (już zagwarantowane). Mały dopisek = prognoza.":"Tryb: prognoza (gdyby zawody skończyły się teraz). Mały dopisek = pewne minimum."}">CFL FINAL${SURE()?" · pewne":""}</th><th class="tot2">Razem</th><th${kind==="cat"?' class="c"':""}>Przed CFL FINAL</th>`;
+  if(kind==="open") h += `<th class="hide-s" title="Punkty bazowe za miejsca">Baza</th><th class="hide-s" title="Bonus za top 10 w 1. rundzie">R1</th><th class="hide-s" title="Najlepsze ułożenie zawodów">Single</th><th class="hide-s" title="Bonus ogólny (współczynnik pokonanych)">Ogólny</th>`;
+  if(kind==="ev") h += `<th class="hide-s">Etap</th><th class="hide-s">Msc</th><th class="hide-s">Baza</th><th class="hide-s">R1</th><th class="hide-s">Single</th>`;
+  const catEvs = kind==="cat" ? S.cfl.leagueEvents : [];
+  if(kind==="cat") h += catEvs.map((e,k)=>`<th class="hide-s ce${k?"":" sep"}" title="${esc(evName(e))}">${evIcon(e,"th")}</th>`).join("");
+  h += `</tr></thead><tbody>`;
+  rows.forEach(r=>nowT[r.key]=r.total);
+  for(const r of visible){
+    const changed = prev[r.key]!=null && prev[r.key]!==r.total;
+    const cls = [r.atComp?"":"out", r.done?"done":"", changed?"chg":""].join(" ");
+    const p = r.p;
+    h += `<tr class="${cls}"><td class="pos"${r.tbUsed?` title="${esc(tbTitle(r))}"`:""}>${posCell(r.rank)}${r.tbUsed?`<sup class="tbm">R</sup>`:""}</td><td>${mvCell(r)}</td><td class="name">${r.p?nameBtn(r):esc(r.name)}${r.atComp?"":`<span class="tag">nie startuje</span>`}${waitTag(r)}${doneTag(r)}</td><td class="fin em">${finCell(r)}</td><td class="big em tot2">${totCell(r)}</td><td class="pre${kind==="cat"?" c":""}">${r.pre}</td>`;
+    const sv = SURE();
+    if(kind==="open") h += p ? `<td class="hide-s">${sv?p.baseS:p.base}</td><td class="hide-s">${sv?p.r1S:p.r1}</td><td class="hide-s">${sv?p.singleS:p.single}</td><td class="hide-s">${sv?p.generalS:p.general}</td>` : `<td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td>`;
+    if(kind==="ev"){ const e=r.evInfo; h += e ? `<td class="hide-s" title="${esc(e.stage)}">${esc(e.stageS)}${e.live?" ●":""}</td><td class="hide-s">${e.place||"–"}${sv&&e.alive&&e.bound?`<small class="alt" title="Gwarantowane najgorsze miejsce">≤${e.bound}</small>`:""}</td><td class="hide-s">${sv?e.baseS:e.base}</td><td class="hide-s">${sv?e.r1S:e.r1}</td><td class="hide-s">${sv?e.singleS:e.single}</td>` : `<td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td>`; }
+    if(kind==="cat"){ const ce=r.catInfo||{}; h += catEvs.map((e,k)=>{ const v=ce[e], pe=p&&p.ev[e];
+      const al = pe ? pe.alive : (r.atComp && ctxAlive(r.key,e));
+      return `<td class="hide-s ce${k?"":" sep"}${al?" al":""}" title="${esc(evName(e))}${v?` · ${v.pos}. w kategorii`:""}${pe&&pe.place?` · ${pe.place}. OPEN (${esc(pe.stageS)})`:""}">${v?(sv?v.ptsS:v.pts):(al?"·":"")}</td>`; }).join(""); }
+    h += `</tr>`;
+  }
+  h += `</tbody></table>`;
+  S.prevTotals[id] = nowT;
+  if(!opts.limit && rows.length>40) h += `<button type="button" class="more" data-showall="${id}">${S.showAll[id]?"Pokaż mniej":"Pokaż wszystkich ("+rows.length+")"}</button>`;
+  return h;
+}
+const LEGEND = `<p class="legend"><span>± zmiana miejsca względem klasyfikacji przed CFL FINAL</span><span><span class="tag wait">czeka</span> awans bez wyniku w nowej rundzie (punkty z poprzedniej rundy)</span><span><span class="tag done">koniec startów</span> zawodnik nie ma już przed sobą startów</span><span><sup class="tbm">R</sup> remis punktowy rozstrzygnięty kryteriami (punkty bazowe, potem medale i kolejne miejsca)</span></p>`;
+function viewOpen(){
+  const rows = S.cfl.tables.open;
+  return `<h1>Klasyfikacja generalna OPEN</h1>${progressTxt()}
+    <div class="card tblwrap">${classTable("open", rows, "open")}</div>`;
+}
+function viewLeague(id){
+  if(!S.cfl.tables.ev[id]) id = S.cfl.leagueEvents[0];
+  const chips = S.cfl.leagueEvents.map(e=>`<a class="chip${e===id?" on":""}" href="#liga-${e}">${evLabel(e)}</a>`).join("");
+  return `<h1>Klasyfikacja ligowa · ${esc(evName(id))}</h1>${progressTxt(id)}
+    <div class="chips">${chips}</div><div class="card tblwrap">${classTable("ev-"+id, S.cfl.tables.ev[id], "ev")}</div>`;
+}
+function viewCat(c){
+  if(!CATS[c]) c = "lodzkie";
+  const chips = Object.entries(CATS).map(([k,v])=>`<a class="chip${k===c?" on":""}" href="#kat-${k}">${v.name}</a>`).join("");
+  return `<h1>Kategoria · ${CATS[c].name}</h1>${progressTxt()}
+    <div class="chips">${chips}</div><div class="card tblwrap">${classTable("cat-"+c, S.cfl.tables.cat[c], "cat")}</div>`;
+}
+function progressTxt(evId){
+  const evs = S.comp.events.filter(e=>!evId||e.id===evId);
+  const rs = evs.flatMap(e=>e.rounds);
+  const done = rs.filter(r=>r.finished).length, live = rs.filter(r=>r.open&&!r.finished).length;
+  const segs = evs.map(e=>`<span class="pg" title="${esc(e.name)}">${evId?"":`<em>${esc(e.name)}</em>`}<span class="pgs">${e.rounds.map(r=>{
+    const st = r.finished?"done":r.open?"live":"todo"; const f = r.open&&!r.finished&&r.results.length ? Math.round(100*r.numEntered/r.results.length) : 0;
+    return `<i class="${st}" title="${esc(e.name)} · ${esc(r.name)}${st==="live"?` · ${f}%`:""}"${st==="live"?` style="--f:${f}%"`:""}>${evId?`<b>${esc(r.name)}</b>`:""}</i>`; }).join("")}</span></span>`).join("");
+  return `<div class="prog${evId?" one":""}"><div class="pgw">${segs}</div><div class="pgt"><span><b>${done}</b>/${rs.length} ${plural(rs.length,"runda","rundy","rund")} rozegranych</span>${live?`<span class="lv"><b>${live}</b> w toku</span>`:""}</div></div>`;
+}
+function assumptions(){
+  return `<details class="assume"><summary><b>Jak liczymy klasyfikację LIVE (założenia)</b></summary><ul>
+  <li>Punkty przed CFL FINAL: klasyfikacje z cube-factory.pl pobrane 23.11.2026 (po 6 edycjach). Zawodników dopasowujemy po imieniu i nazwisku; różnice pisowni poprawia lista aliasów w konfiguracji.</li>
+  <li>Punktacja jak w modelu sezonu: bazowe za miejsce w ostatniej rozegranej rundzie (100, 95, 90…, 60. miejsce = 1), bonus 11 − miejsce dla top 10 w 1. rundzie, 5 pkt za najlepsze ułożenie zawodów, bonus ogólny = średni współczynnik pokonanych ze wszystkich konkurencji × 100, w dół.</li>
+  <li>Rundy w toku liczymy z tego, co jest wpisane w WCA Live. Kto awansował, ale nie ma jeszcze wyniku w nowej rundzie, zachowuje punkty z poprzedniej rundy (oznaczenie „czeka”). Po zakończeniu rundy obowiązuje regulamin: awans bez udanej próby = ostatnie miejsce tej rundy.</li>
+  <li>Bonus ogólny w trakcie zawodów uwzględnia tylko rundy, które już się zaczęły, więc pod koniec weekendu może się jeszcze zmienić o kilka punktów.</li>
+  <li>Kategorie: członkowie to osoby, które mają w sezonie punkty w danej kategorii (plus lista dodatkowa w konfiguracji, np. debiutantki w kategorii Kobiety, bo płeć z rejestracji nie jest dostępna w WCA Live).</li>
+  <li>Remisy dają wspólne miejsce. Regulaminowe rozstrzyganie remisów medalami z sezonu nie jest jeszcze odtworzone.</li></ul></details>`;
+}
+
+/* ---------- karta zawodnika ---------- */
+function bindNames(){
+  main.querySelectorAll("button[data-key]").forEach(b=>b.onclick=()=>openPerson(b.dataset.key));
+  main.querySelectorAll("button[data-showall]").forEach(b=>b.onclick=()=>{ S.showAll[b.dataset.showall]=!S.showAll[b.dataset.showall]; render(); });
+}
+function openPerson(key){
+  const p = S.cfl.P.get(key); if(!p) return;
+  const o = S.cfl.tables.open.find(r=>r.key===key);
+  const cats = Object.keys(CATS).filter(c=>S.cfl.members[c].has(key));
+  let h = `<div class="dlg-h"><h3>${esc(p.name)}</h3><button type="button" id="dlgClose">Zamknij</button></div><div class="dlg-b">
+    <div class="kpis"><div class="kpi"><span>OPEN teraz</span><b>${o?o.rank+".":"–"}</b></div><div class="kpi"><span>Przed CFL FINAL</span><b>${o?o.preRank+".":"–"}</b></div>
+    <div class="kpi"><span>Pkt z CFL FINAL</span><b>+${p.open}</b></div><div class="kpi"><span>Bonus ogólny</span><b>${p.general}</b></div></div>
+    <div class="tblwrap"><table><thead><tr><th class="l">Konkurencja</th><th class="l">Etap</th><th>Msc</th><th>Baza</th><th>R1</th><th>Single</th><th>Wsp.</th><th>Pkt</th>${cats.map(c=>`<th>${CATS[c].name}</th>`).join("")}</tr></thead><tbody>`;
+  for(const ev of S.comp.events){
+    const e = p.ev[ev.id]; if(!e) continue;
+    h += `<tr><td class="l"><a href="#liga-${ev.id}">${esc(ev.name)}</a></td><td class="l">${esc(e.stage)}${e.waiting?' <span class="tag wait">czeka</span>':""}</td><td>${e.place||"–"}</td><td>${e.base}</td><td>${e.r1}</td><td>${e.single}</td><td>${e.coef.toFixed(3)}</td><td class="big">${e.pts}</td>
+      ${cats.map(c=>`<td>${p.catEv[c]&&p.catEv[c][ev.id]?p.catEv[c][ev.id].pts:0}</td>`).join("")}</tr>`;
+  }
+  h += `</tbody></table></div>${p.wcaId?`<p class="small"><a href="https://www.worldcubeassociation.org/persons/${esc(p.wcaId)}" target="_blank" rel="noopener">Profil WCA ${esc(p.wcaId)}</a></p>`:""}</div>`;
+  const d = $("#dlg"); d.innerHTML = h; d.showModal(); $("#dlgClose").onclick=()=>d.close();
+  d.querySelectorAll("a[href^='#']").forEach(a=>a.onclick=()=>d.close());
+}
+
+/* =====================================================================
+   TABLICA NA ŻYWO (SF i F): wszyscy zawodnicy rundy, próba po próbie
+   ===================================================================== */
+const BD_DEF = {on:true, round:"auto", sec:5, slides:"pin", cols16:2, chances:true, need:true};
+const bdCfg = () => Object.assign({}, BD_DEF, CONFIG.board||{}, LS.get("board",{}));
+const BD = {key:null, sig:null, prev:new Map(), hit:new Map(), moved:new Map(), feed:[], ch:{sig:null, res:null}, timer:null, fs:18,
+            demo:{key:null, n:0, seq:null, play:false}};
+function bdRounds(){ if(!S.comp) return []; return S.comp.events.flatMap(ev=>ev.rounds.map(r=>[ev,r])); }
+function bdPick(){
+  const c = bdCfg(); let all = bdRounds(); if(!all.length) return [null,null];
+  if(c.round!=="auto"){ const h = all.find(([,r])=>r.key===c.round); if(h) return h; }
+  all = all.filter(([,r])=>r.number>=2 || r.count===1);   // automatycznie SF i F (także finał jedynej rundy)
+  const ord = schedIdx;
+  const live = all.filter(([,r])=>r.open && !r.finished).sort((a,b)=>ord(a[1].key)-ord(b[1].key));
+  if(live.length) return live[0];
+  const done = all.filter(([,r])=>r.finished).sort((a,b)=>ord(b[1].key)-ord(a[1].key));
+  return done[0] || [null,null];
+}
+function bdLive(){ if(!bdCfg().on) return false; const [,r]=bdPick(); if(!r) return false;
+  if(S.source==="demo" && BD.demo.key===r.key && BD.demo.seq && BD.demo.n<BD.demo.seq.length) return true;   // demo: odtwarzanie rundy na tablicy
+  return !!(r.open && !r.finished); }
+function bdVisible(){ return route()==="tablica" || (!$("#slides").hidden && !!(SL.cur && SL.cur.board)); }
+function bdComplete(r, x){ const n=r.format.n, cut=r.cutoff; return x.attempts.length>=n || !!(cut && x.attempts.length>=cut.numberOfAttempts && !x.attempts.slice(0,cut.numberOfAttempts).some(a=>a>0 && a<cut.attemptResult)); }
+
+/* demo: kolejność wpisywania prób (6 stanowisk naraz, po jednej próbie na zmianę) */
+/* demo: jedna grupa, wszyscy układają równolegle; każdy ma własne tempo, więc próby lekko się rozjeżdżają */
+/* grupy rundy wg miejsca w poprzedniej rundzie: 3x3 SF = G1: miejsca 31–60 z R1, potem G2: miejsca 1–30 */
+const BD_GROUPS = {"333-2": [[31,60],[1,30]]};
+function bdGroups(ev, r){
+  const cc = compCfg(), g = (cc.boardGroups || (isFinalComp() ? (CONFIG.boardGroups||BD_GROUPS) : {}))[r.key], prevR = ev && ev.rounds[r.number-2]; if(!g || !prevR) return null;
+  const rk = new Map(prevR.results.map(x=>[x.key, x.ranking]));
+  return {n:g.length, ranges:g, of:k=>{ const v = rk.get(k); const i = g.findIndex(([a,b])=>v!=null && v>=a && v<=b); return i<0 ? g.length-1 : i; }};
+}
+const bdShort = n => { const p = String(n).trim().split(/\s+/); return p.length<2 ? n : p[0][0]+". "+p[p.length-1]; };
+function bdSeq(fr, grp){
+  if(fr.number===1){ // R1: cała średnia naraz, zawodnik po zawodniku (grupami)
+    const order = fr.order.slice().sort((a,b)=>demoGroupOf(fr.id.split("-")[0],a)-demoGroupOf(fr.id.split("-")[0],b));
+    const att = new Map(fr.full.map(x=>[x.key,x.attempts.length]));
+    return order.flatMap(k=>Array(att.get(k)||0).fill(k));
+  }
+  const rnd = mulberry(fr.key.split("").reduce((a,c)=>a*31+c.charCodeAt(0)|0, 7)), ev = [];
+  for(const x of fr.full){
+    const pace = 0.8 + rnd()*0.45, off = rnd()*0.7;
+    const g0 = grp ? grp.of(x.key)*8 : 0;
+    for(let k=0;k<x.attempts.length;k++) ev.push({k:x.key, t: g0 + off + k*pace + rnd()*0.35});
+  }
+  return ev.sort((a,b)=>a.t-b.t).map(e=>e.k);
+}
+function bdDemoRound(ev, r){
+  const full = DEMO_FULL && DEMO_FULL.find(e=>e.id===ev.id), fr = full && full.rounds.find(x=>x.key===r.key);
+  if(!fr) return r;
+  const D = BD.demo;
+  if(D.key!==r.key){ D.key=r.key; D.seq=bdSeq(fr, bdGroups(ev, r)); D.n = r.finished ? D.seq.length : 0; D.play = !r.finished; }
+  if(D.n>=D.seq.length) return {...r, open:true, finished:true, results:fr.full.map(x=>({...x, attempts:x.attempts.slice()}))};
+  const cnt = new Map(); for(let i=0;i<D.n;i++){ const k=D.seq[i]; cnt.set(k,(cnt.get(k)||0)+1); }
+  const results = fr.full.map(x=>{ const m = cnt.get(x.key)||0;
+    if(m>=x.attempts.length) return {...x, attempts:x.attempts.slice(), advancing:false};
+    const a = x.attempts.slice(0,m), c = calcResult(a, r.format.id);
+    return {...x, attempts:a, best:a.length?c.best:0, average:0, ranking:null, advancing:false, srec: x.srec && a.includes(x.best) ? x.srec : null, arec:null}; });
+  return {...r, open:true, finished:false, results, numEntered:results.filter(x=>x.attempts.length).length};
+}
+function bdData(ev, r){ return S.source==="demo" ? bdDemoRound(ev, r) : r; }
+setInterval(()=>{ const D=BD.demo; if(S.source!=="demo" || !D.play || !D.seq || !bdVisible()) return; const k0=D.seq[D.n]; D.n++; if(D.key && D.key.endsWith("-1")) while(D.n<D.seq.length && D.seq[D.n]===k0) D.n++; if(D.n>=D.seq.length) D.play=false; bdUpdate(); }, 1500);
+
+/* kolejność na tablicy: komplet wyników wg rankingu, potem zawodnicy w trakcie (wg najlepszej próby), potem czekający (wg poprzedniej rundy) */
+/* mediana dotychczasowych prób (DNF = najgorszy czas); przy parzystej liczbie średnia z dwóch środkowych */
+/* wartość do rankingu rund ze średnią: średnia, a bez średniej (cutoff, DNF) za wszystkimi średnimi według singla */
+const avV = (average, best) => average>0 ? average : best>0 ? 1e9+best : Infinity;
+function bdMedian(att){
+  const v = att.map(a=>a>0?a:Infinity).sort((a,b)=>a-b), m = v.length; if(!m) return Infinity;
+  return m%2 ? v[(m-1)/2] : (v[m/2-1]===Infinity||v[m/2]===Infinity ? Infinity : (v[m/2-1]+v[m/2])/2);
+}
+/* kolejność na tablicy: każdy z co najmniej jedną próbą ma miejsce (AVG, a przed kompletem mediana prób; remis = lepszy single), potem czekający (wg poprzedniej rundy) */
+function bdOrder(ev, r){
+  const avg = r.format.sortBy==="average", inf = v=>v>0?v:Infinity;
+  const ranked = r.results.filter(x=>x.attempts.length), med = new Map();
+  const key = x => { if(!avg) return [inf(x.best), 0];
+    if(bdComplete(r,x)) return [avV(x.average, x.best), inf(x.best)];
+    const m = bdMedian(x.attempts); med.set(x.key, m); return [m, inf(x.best)]; };
+  const K = new Map(ranked.map(x=>[x.key, key(x)]));
+  ranked.sort((a,b)=>{ const ka=K.get(a.key), kb=K.get(b.key); return ka[0]-kb[0] || ka[1]-kb[1] || a.name.localeCompare(b.name); });
+  const rank = new Map();
+  ranked.forEach((x,i)=>{ const p=ranked[i-1]; rank.set(x.key, p && K.get(p.key)[0]===K.get(x.key)[0] && K.get(p.key)[1]===K.get(x.key)[1] ? rank.get(p.key) : i+1); });
+  const prevR = ev.rounds[r.number-2], seed = new Map(prevR ? prevR.results.map(x=>[x.key, x.ranking??999]) : []);
+  const wait = r.results.filter(x=>!x.attempts.length).sort((a,b)=>(seed.get(a.key)??999)-(seed.get(b.key)??999) || a.name.localeCompare(b.name));
+  return {rows:[...ranked, ...wait], rank, med, K};
+}
+function bpaWpa(r, x){
+  if(r.format.id!=="a" || x.attempts.length!==4) return null;
+  const s = x.attempts.map(a=>a>0?a:Infinity).sort((a,b)=>a-b);
+  const m = arr => arr.some(v=>v===Infinity) ? -1 : Math.round(arr.reduce((a,b)=>a+b,0)/3);
+  return {bpa:m(s.slice(0,3)), wpa:m(s.slice(1,4))};
+}
+/* pewność: "in" = miejsce ≤ X nawet w najgorszym scenariuszu, "out" = już co najmniej X osób na pewno lepszych.
+   Najlepszy/najgorszy możliwy wynik: komplet = wynik, 4 z 5 prób = BPA/WPA, mniej prób = dowolny (Best: najgorszy = obecny best) */
+function bdCert(r, X, rank){
+  const avg = r.format.sortBy==="average", inf=v=>v>0?v:Infinity, out = new Map();
+  const bw = r.results.map(x=>{
+    if(bdComplete(r,x)) { const v = avg ? avV(x.average, x.best) : inf(x.best); return [v,v]; }
+    if(!avg) return [0, inf(x.best)];
+    const q = bpaWpa(r,x); return q ? [inf(q.bpa), inf(q.wpa)] : [0, Infinity];
+  });
+  r.results.forEach((x,i)=>{
+    const [B,W] = bw[i];
+    if(B===Infinity){ out.set(x.key,"out"); return; }
+    let canBeat = 0, sureBeat = 0;
+    bw.forEach(([b,w],j)=>{ if(j===i) return; if(b<=W) canBeat++; if(w<B) sureBeat++; });
+    if(W<Infinity && canBeat < X) out.set(x.key,"in");
+    else if(sureBeat >= X) out.set(x.key,"out");
+  });
+  return out;
+}
+/* Monte Carlo reszty rundy: znane próby zostają, brakujące losuje model zawodnika */
+function bdChances(ev, r){
+  const sig = r.key+"|"+r.results.map(x=>x.key+":"+x.attempts.join(",")).join(";");
+  if(BD.ch.sig===sig) return BD.ch.res;
+  const last = r.number===r.count, rd = {...roundInfo(ev.id, r, r.number-1, r.count), cutoff:null};
+  const P = r.results, n = P.length, avg = r.format.sortBy==="average", inf=v=>v>0?v:Infinity, cut = r.cutoff;
+  const X = last ? 3 : advCount(r.adv, n), N = n>40 ? 600 : 1000;
+  const rnd = mulberry(4242), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
+  const models = P.map(x=>getModel(x.key, ev.id)), done = P.map(x=>bdComplete(r,x));
+  const fixed = P.map((x,i)=>{ if(!done[i]) return null; const c = calcResult(x.attempts, r.format.id); return [avg ? avV(c.average, c.best) : inf(c.best), inf(c.best)]; });
+  const c1 = new Float64Array(n), cX = new Float64Array(n), pr = new Float64Array(n), se = new Float64Array(n);
+  for(let it=0; it<N; it++){
+    for(let i=0;i<n;i++){
+      if(fixed[i]){ pr[i]=fixed[i][0]; se[i]=fixed[i][1]; continue; }
+      const sim = simAttempts(models[i], ev.id, rd, null, rnd, gauss);
+      let att = P[i].attempts.concat(sim.slice(P[i].attempts.length));
+      if(cut){ const nc=cut.numberOfAttempts; if(att.length>nc && !att.slice(0,nc).some(a=>a>0 && a<cut.attemptResult)) att = att.slice(0,nc); }
+      const c = calcResult(att, r.format.id); pr[i] = avg ? avV(c.average, c.best) : inf(c.best); se[i] = inf(c.best);
+    }
+    for(let i=0;i<n;i++){
+      if(pr[i]===Infinity) continue;
+      let b = 0; for(let j=0;j<n;j++) if(pr[j]<pr[i] || (pr[j]===pr[i] && se[j]<se[i])) b++;
+      if(b<X) cX[i]++; if(b===0) c1[i]++;
+    }
+  }
+  const res = new Map(P.map((x,i)=>[x.key, {x:cX[i]/N, g:c1[i]/N}]));
+  BD.ch = {sig, res}; return res;
+}
+function bdPct(p, cert){
+  if(cert==="in") return "100%"; if(cert==="out") return "0%";
+  if(p>=0.995) return ">99%"; if(p<0.005) return "<1%"; return Math.round(p*100)+"%";
+}
+/* zmiany od ostatniego stanu: świeże próby (poświata + pasek), przesunięcia (strzałki) */
+/* rekordy: znaczniki WCA Live (PR → PB, NR, CR → ER, WR) i rekord CFL (najlepszy wynik sezonu ligowego 2026, pobijany na żywo) */
+const REC_LBL = {PR:"PB", NR:"NR", CR:"ER", WR:"WR"};
+const BD_CFL_REC = false;   // znacznik rekordu CFL: na razie wyłączony (decyzja Krzysztofa 27.11)
+function bdCflRec(ev, r){
+  const rec = BD_CFL_REC && (DATA.cflrec||{})[ev.id]; if(!rec) return {};
+  let bs = rec.s||Infinity, ba = rec.a||Infinity, sK = null, aK = null;
+  for(const rr of ev.rounds.map(x=>x.key===r.key ? r : x)) for(const x of rr.results){
+    if(x.best>0 && x.best<bs){ bs=x.best; sK=rr.key+"|"+x.key; }
+    if(x.average>0 && x.average<ba){ ba=x.average; aK=rr.key+"|"+x.key; } }
+  return {s:sK, a:aK};
+}
+function bdTags(r, x, cfl, kind){
+  const t = [], w = kind==="s" ? x.srec : x.arec;
+  if(w && REC_LBL[w]) t.push(REC_LBL[w]);
+  if(cfl && cfl[kind]===r.key+"|"+x.key) t.push("CFL");
+  return t;
+}
+/* „czego potrzebuje”: najwolniejsza ostatnia próba (Ao5) albo kolejna próba (Best of), która daje miejsce ≤ k względem obecnych kompletnych wyników */
+function bdNeed(r, x, X, last, K){
+  const avg = r.format.sortBy==="average", n = r.format.n;
+  if(avg ? (r.format.id!=="a" || x.attempts.length!==n-1) : (!x.attempts.length || bdComplete(r,x))) return null;
+  // gwarancja 100%: próg = najlepszy wynik, jaki rywal może jeszcze osiągnąć (komplet: wynik, 4 próby: BPA, mniej: dowolnie dobry)
+  const others = r.results.filter(y=>y.key!==x.key).map(y=>{
+    if(bdComplete(r,y)) return avg ? avV(y.average, y.best) : (y.best>0 ? y.best : Infinity);
+    if(avg && y.attempts.length===n-1){ const q = bpaWpa(r,y); return q && q.bpa>0 ? q.bpa : 1e9; }
+    return -Infinity;
+  }).sort((a,b)=>a-b);
+  const f = t => { const c = calcResult(x.attempts.concat([t]), "a"); return avV(c.average, c.best); };
+  return (last ? [["złoto",1],["podium",3]] : [["awans",X]]).map(([lbl,k])=>{
+    if(others.length<k || others[k-1]===-Infinity) return null;   // gwarancji nie da się jeszcze policzyć → BPA/WPA
+    if(others[k-1]===Infinity) return {lbl, any:true};
+    const V = others[k-1];
+    if(!avg){ if(x.best>0 && x.best<V) return null; return {lbl, t:V-1}; }
+    if(f(-1) < V) return {lbl, any:true};
+    if(!(f(1) < V)) return {lbl, none:true};
+    let lo = 1, hi = Math.min(V, 1e9)*3+100; while(lo<hi){ const m=(lo+hi+1)>>1; if(f(m)<V) lo=m; else hi=m-1; }
+    return {lbl, t:lo};
+  }).filter(Boolean);
+}
+function bdDiff(ev, r, ord, cfl){
+  const sig = r.key+"|"+r.results.map(x=>x.key+":"+x.attempts.length).join(";");
+  if(BD.sig===sig) return; const now = Date.now();
+  const fresh = BD.key!==r.key; BD.key = r.key; BD.sig = sig;
+  if(fresh){ BD.prev = new Map(); BD.hit = new Map(); BD.moved = new Map(); BD.feed = []; }
+  const nxt = new Map();
+  for(const x of r.results){
+    const rk = ord.rank.get(x.key) ?? null, p = BD.prev.get(x.key);
+    nxt.set(x.key, {n:x.attempts.length, rk});
+    if(fresh || !p) continue;
+    if(x.attempts.length>p.n){
+      BD.hit.set(x.key, {t:now, from:p.n});
+      if(x.attempts.length-p.n>1 && bdComplete(r,x)) BD.feed.unshift({name:x.name, v:null, fin:true, avg:r.format.sortBy==="average" ? x.average : null, best:x.best, rk, t:now, tg:bdTags(r,x,cfl,"s").concat(bdTags(r,x,cfl,"a"))});
+      else for(let k=p.n;k<x.attempts.length;k++){
+        const fin = k===x.attempts.length-1 && bdComplete(r,x);
+        BD.feed.unshift({name:x.name, v:x.attempts[k], k:k+1, n:r.format.n, fin, avg:r.format.sortBy==="average" ? x.average : null, rk, t:now,
+          tg:(x.attempts[k]===x.best ? bdTags(r,x,cfl,"s") : []).concat(fin ? bdTags(r,x,cfl,"a") : [])});
+      }
+    }
+    if(x.attempts.length>p.n && p.rk!=null && rk!=null && p.rk!==rk) BD.moved.set(x.key, {d:p.rk-rk, t:now});
+  }
+  BD.feed = BD.feed.slice(0,5); BD.prev = nxt;
+}
+function bdBuild(slide){
+  const c = bdCfg(), [ev, r0] = bdPick();
+  if(!r0) return {title:"Tablica na żywo", sub:"", inner:`<div class="bd-empty">Tablica pokazuje SF i F. Pojawi się, gdy ruszy pierwszy półfinał.</div>`};
+  const r = bdData(ev, r0), last = r.number===r.count, avg = r.format.sortBy==="average", n = r.format.n;
+  const ord = bdOrder(ev, r), cfl = bdCflRec(ev, r); bdDiff(ev, r, ord, cfl);
+  const N = r.results.length, X = last ? 3 : advCount(r.adv, N), now = Date.now();
+  const cert = r.finished ? new Map() : bdCert(r, X, ord.rank), certG = last && !r.finished ? bdCert(r, 1, ord.rank) : new Map();
+  const showCh = c.chances && !r.finished && N>0;
+  const ch = showCh ? bdChances(ev, r) : null;
+  if(ch){ // czekający (bez próby) według szans: F = złoto, potem podium; SF/R1 = awans
+    const sk = x => { const q = ch.get(x.key)||{x:0,g:0}; return last ? q.g*1e3+q.x : q.x; };
+    ord.rows = ord.rows.filter(x=>x.attempts.length).concat(ord.rows.filter(x=>!x.attempts.length).sort((a,b)=>sk(b)-sk(a) || a.name.localeCompare(b.name))); }
+  // rundy w grupach (3x3 SF): tablica pokazuje grupę, która właśnie układa; po rundzie czołówkę. Miejsca i szanse liczone dla całej rundy.
+  const grp = bdGroups(ev, r); let rows = ord.rows, gTxt = "";
+  if(grp){
+    if(r.finished){ rows = ord.rows.slice(0, grp.ranges[grp.ranges.length-1][1]-grp.ranges[grp.ranges.length-1][0]+1); }
+    else { let a = 0; r.results.forEach(x=>{ if(x.attempts.length) a = Math.max(a, grp.of(x.key)); });
+      const cap = grp.ranges[a][1]-grp.ranges[a][0]+1;
+      if(a===0) rows = ord.rows.filter(x=>grp.of(x.key)===0);
+      else { // kolejna grupa dokłada wyniki do kompletnych wyników wcześniejszych; widać każdego, kto już układa
+        const started = ord.rows.filter(x=>x.attempts.length), mine = new Set(started.filter(x=>grp.of(x.key)===a).map(x=>x.key));
+        // ciągła czołówka; zawodnicy bieżącej grupy spoza niej trafiają na dół zamiast ostatnich
+        const extra = started.slice(cap).filter(x=>mine.has(x.key)).slice(0, cap);
+        rows = started.slice(0, cap - extra.length).concat(extra); } }
+  } else if(r.number===1){ // R1: TOP30 wspólnego rankingu; świeżo wpisani spoza TOP30 na chwilę na dole
+    const cap = 30, started = ord.rows.filter(x=>x.attempts.length), pos = new Map(started.map((x,i)=>[x.key,i]));
+    const recent = r.finished ? [] : [...BD.hit.entries()].filter(([k,h])=>now-h.t<20000 && (pos.get(k)??-1)>=cap).sort((a,b)=>a[1].t-b[1].t).slice(-3).map(([k])=>k);
+    const extra = started.filter(x=>recent.includes(x.key));
+    rows = started.slice(0, cap - extra.length).concat(extra);
+  }
+  const doneN = rows.filter(x=>bdComplete(r,x)).length, NV = rows.length, LN = (grp || r.number===1) ? Math.max(NV, 30) : NV;
+  const tieN = new Map(); ord.K.forEach(k=>tieN.set(k[0], (tieN.get(k[0])||0)+1));
+  const narrow = !slide && window.innerWidth<760;
+  const cols = narrow ? 1 : LN<=16 ? (c.cols16===1 ? 1 : 2) : LN<=32 ? 2 : 3, per = Math.max(1, Math.ceil(LN/cols));
+  const chw = !showCh && !(r.finished && !last) ? "0" : last && showCh ? "6.2em" : "4.4em";
+  const hd = `<div class="bd-hd"><span class="p">#</span><span class="l">Zawodnik</span>${Array.from({length:n},(_,i)=>`<span class="an">${i+1}</span>`).join("")}<span>${avg?"AVG":"Best"}</span>${chw!=="0"?(last&&showCh?`<span class="ch two"><i>Złoto</i><i>Podium</i></span>`:`<span>${last?"":"Awans"}</span>`):""}</div>`;
+  // finał: miejsce z SF = numer stanowiska (mały kwadracik przed nazwiskiem)
+  const prevR = last && r.number>1 ? ev.rounds[r.number-2] : null, stn = new Map();
+  if(prevR) (prevR.results||[]).forEach(p=>{ if(p.ranking!=null) stn.set(p.key, p.ranking); });
+  const row = x => {
+    const rk = ord.rank.get(x.key), comp = bdComplete(r,x), started = x.attempts.length>0;
+    let zone = "";
+    if(r.finished){ if(!last && x.advancing) zone="adv"; }
+    else if(cert.get(x.key)==="in") zone = "adv";
+    else if(comp && rk!=null && rk<=X && cert.get(x.key)!=="out") zone = "advq";
+    const h = BD.hit.get(x.key), hitAge = h ? now-h.t : 1e9, hot = hitAge<6000;
+    const mv = BD.moved.get(x.key), mvOn = mv && now-mv.t<8000 && mv.d;
+    const bw = !comp ? bpaWpa(r,x) : null;
+    const sTags = bdTags(r, x, cfl, "s"), aTags = comp ? bdTags(r, x, cfl, "a") : [];
+    const nd = c.need && !r.finished && !(cert.get(x.key)==="in" && !last) ? bdNeed(r, x, X, last, ord.K) : null, ndL = nd ? nd.filter(q=>!q.none) : [];
+    const needH = ndL.length ? `<span class="a need${last?" two":""}" title="Ten czas w następnej próbie gwarantuje cel bez względu na wyniki pozostałych (porównanie z BPA rywali; ✓ = wystarczy dowolny wynik, także DNF)">${ndL.length===1 && !last ? `<i>${esc(ndL[0].lbl)}</i><i>${ndL[0].any?"✓":"≤ "+esc(fmtTime(ndL[0].t,ev.id))}</i>` : ndL.map(q=>`<i>${esc(q.lbl)} ${q.any?"✓":"≤"+esc(fmtTime(q.t,ev.id))}</i>`).join("")}</span>` : "";
+    const pos0 = x.attempts.filter(a=>a>0), bi = pos0.length ? x.attempts.indexOf(Math.min(...pos0)) : -1;   // najlepsza próba = pogrubiona
+    const atts = Array.from({length:n},(_,i)=>{ const a=x.attempts[i]; const nw = hot && i>=h.from && a!=null;
+      if(a==null && needH && i===x.attempts.length) return needH;
+      if(a==null && bw && i===4) return `<span class="a bwc"><i>BPA ${esc(fmtTime(bw.bpa,ev.id))}</i><i>WPA ${esc(fmtTime(bw.wpa,ev.id))}</i></span>`;
+      const tg = i===bi ? sTags : [], rn = tg.length && hot && i>=h.from;
+      return `<span class="a${a==null?" x":""}${nw?" nw":""}${a>=6000?" lng":""}${i===bi?" bb":""}${rn?" recnew":""}"${nw?` style="animation-delay:-${hitAge}ms"`:""}>${a==null?"":esc(fmtTime(a,ev.id))}${tg.length?`<b class="rt">${tg.join("·")}</b>`:""}</span>`; }).join("");
+    const resv = avg ? (comp ? (x.average>0 ? fmtTime(x.average,ev.id) : x.average===-1 ? "DNF" : "") : "") : (started ? fmtTime(x.best,ev.id) : "");
+    const md = ord.med.get(x.key);
+    const kk = ord.K.get(x.key), tie = avg && kk && kk[0]<1e9 && (tieN.get(kk[0])||0)>1;
+    const sg = tie ? `<small class="sg">single ${esc(fmtTime(x.best,ev.id))}</small>` : "";
+    const resCell = avg && !comp && started ? `<span class="rs md${tie?" tie":""}" title="Mediana dotychczasowych prób">${esc(md===Infinity?"DNF":fmtTime(Math.round(md),ev.id))}${sg}</span>` : `<span class="rs${tie?" tie":""}${aTags.length&&hot?" recnew":""}">${esc(resv)}${aTags.length?`<b class="rt">${aTags.join("·")}</b>`:""}${sg}</span>`;
+    let chc = "";
+    if(chw!=="0"){
+      if(r.finished) chc = `<span class="ch">${x.advancing?`<b class="ok">AWANS</b>`:""}</span>`;
+      else { const q = ch.get(x.key)||{x:0,g:0};
+        // procent + pasek o szerokości szansy (w kolorze tekstu)
+        const pb = (p, ce) => { const w = ce==="in" ? 100 : ce==="out" ? 0 : Math.round(p*100); return `<i class="cv">${bdPct(p, ce)}<i class="ct"><b style="width:${w}%"></b></i></i>`; };
+        chc = last ? `<span class="ch two">${pb(q.g, certG.get(x.key))}${pb(q.x, cert.get(x.key))}</span>` : `<span class="ch${cert.get(x.key)==="in"?" ok":cert.get(x.key)==="out"?" no":""}">${pb(q.x, cert.get(x.key))}</span>`; }
+    }
+    const pos = rk!=null ? (last && rk<=3 && r.finished ? `<span class="medal m${rk}">${rk}</span>` : rk) : "";
+    const cls = ["bd-r", zone, comp?"":started?"inprog":"wait", hot?"hit":""].filter(Boolean).join(" ");
+    return `<div class="${cls}" data-k="${esc(x.key)}"${hot?` style="--hd:-${hitAge}ms"`:""}><span class="p">${pos}</span><span class="nm">${stn.has(x.key)?`<span class="st" title="Miejsce w SF = stanowisko">${stn.get(x.key)}</span>`:""}<b title="${esc(x.name)}">${esc(cols===1 ? x.name : bdShort(x.name))}</b>${mvOn?`<em class="mv ${mv.d>0?"up":"dn"}">${mv.d>0?"▲"+mv.d:"▼"+(-mv.d)}</em>`:""}</span>${atts}${resCell}${chc}</div>`;
+  };
+  let colsH = "";
+  for(let k=0;k<cols;k++){ const rs = rows.slice(k*per,(k+1)*per); colsH += `<div class="bd-col" style="grid-template-rows:auto repeat(${per},1fr)">${hd}${rs.map(row).join("")}</div>`; }
+  const surn = n => String(n).trim().split(/\s+/).slice(-1)[0], sc = {}; r.results.forEach(x=>{ const k=surn(x.name); sc[k]=(sc[k]||0)+1; });
+  const fName = n => sc[surn(n)]>1 ? bdShort(n) : surn(n);
+  const feed = BD.feed.length ? BD.feed.map((f,i)=>`<span class="fi${i===0&&now-f.t<5000?" new":""}"><b>${esc(fName(f.name))}</b> ${f.v==null ? (f.avg==null?esc(fmtTime(f.best,ev.id)):"") : `${esc(fmtTime(f.v,ev.id))} <small>(${f.k}/${f.n})</small>`}${f.fin&&f.avg!=null?(f.avg>0||f.avg===-1?`${f.v==null?"":" ·"} AVG ${esc(f.avg>0?fmtTime(f.avg,ev.id):"DNF")}`:f.v==null?(f.best>0?` single ${esc(fmtTime(f.best,ev.id))}`:" DNF"):""):""}${f.tg&&f.tg.length?` <b class="ft">${esc(f.tg.join(" · "))}</b>`:""}${f.rk!=null?` → ${f.rk}.`:""}</span>`).join("")
+    : `<span class="fi dim">${esc(fmtLabel(r))}${r.adv&&!last?` · awans: top ${X}`:""}</span>`;
+  const demoCtl = S.source==="demo" && !slide ? `<span class="bd-demo"><button type="button" id="bdPlay">${BD.demo.play?"❚❚":"▶"}</button><button type="button" id="bdRestart" title="Od początku">⟲</button><button type="button" id="bdEnd" title="Do końca">⏭</button></span>` : "";
+  const inner = `${narrow?'<i class="bd-narrow"></i>':""}<div class="bd-cols" style="--cols:${cols};--n:${n};--chw:${chw}">${colsH}</div><div class="bd-feed">${demoCtl}${feed}</div>`;
+  const sub = r.finished ? "wyniki" : `na żywo · ukończone ${grp||r.number===1 ? r.results.filter(x=>bdComplete(r,x)).length : doneN}/${grp||r.number===1 ? N : NV}`;
+  return {title:`${evName(ev.id)} · ${rShort(r.number, r.count)}`, sub, inner, ev, r};
+}
+function bdCapture(){ const m=new Map(); document.querySelectorAll("#bd .bd-r[data-k]").forEach(e=>m.set(e.dataset.k, e.getBoundingClientRect())); return m; }
+function bdFit(host){
+  const nar = !!host.querySelector(".bd-narrow"); host.classList.toggle("narrow", nar);
+  if(nar){ host.style.height="auto"; host.style.setProperty("--fs","15px"); BD.fs=15; return; }
+  if(!host.dataset.slide || host.dataset.slide==="0"){ const top = host.getBoundingClientRect().top + window.scrollY; host.style.height = Math.max(420, window.innerHeight - top - 12)+"px"; }
+  const col = host.querySelector(".bd-col"); if(!col) return;
+  const rows = col.querySelectorAll(".bd-r").length || 1, cols = host.querySelectorAll(".bd-col").length;
+  const feedH = 2.2; // em
+  const rowH = host.clientHeight / (rows + 1 + feedH*0.9);
+  const n = +getComputedStyle(host.querySelector(".bd-cols")).getPropertyValue("--n") || 5;
+  const colW = (host.clientWidth - (cols-1)*16) / cols, emW = 2.6 + 11 + n*3.4 + 4.6 + (parseFloat(getComputedStyle(host.querySelector(".bd-cols")).getPropertyValue("--chw"))||0);   // szerokość wiersza w em
+  BD.fs = Math.max(10, Math.min(rowH*0.5, colW/emW, 40));
+  host.style.setProperty("--fs", BD.fs.toFixed(1)+"px");
+}
+function bdAfter(first){
+  const host = $("#bd"); if(!host) return;
+  bdFit(host); bdBind();
+  if(!first || !first.size || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  host.querySelectorAll(".bd-r[data-k]").forEach(e=>{ const a = first.get(e.dataset.k); if(!a) return; const b = e.getBoundingClientRect();
+    const dx = a.left-b.left, dy = a.top-b.top; if(Math.abs(dx)+Math.abs(dy)<1) return;
+    e.style.transition="none"; e.style.transform=`translate(${dx}px,${dy}px)`; e.style.zIndex="3"; e.classList.add("moving");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ e.style.transition="transform .8s cubic-bezier(.2,.8,.2,1)"; e.style.transform="";
+      setTimeout(()=>{ e.style.zIndex=""; e.style.transition=""; e.classList.remove("moving"); }, 850); })); });
+}
+function bdBind(){
+  const D = BD.demo;
+  if($("#bdPlay")) $("#bdPlay").onclick = ()=>{ if(D.n>=(D.seq||[]).length) D.n=0; D.play=!D.play; bdUpdate(); };
+  if($("#bdRestart")) $("#bdRestart").onclick = ()=>{ D.n=0; D.play=true; BD.sig=null; BD.key=null; bdUpdate(); };
+  if($("#bdEnd")) $("#bdEnd").onclick = ()=>{ D.n=(D.seq||[]).length; D.play=false; bdUpdate(); };
+}
+function bdUpdate(){
+  const host = $("#bd"); if(!host) return;
+  const first = bdCapture(), v = bdBuild(host.dataset.slide==="1");
+  host.innerHTML = v.inner;
+  if($("#bdTitle")) $("#bdTitle").textContent = v.title;
+  if($("#bdSub")) $("#bdSub").textContent = v.sub;
+  if(!$("#slides").hidden && SL.cur && SL.cur.board){ const t=$("#slides .s-title h1"), s=$("#slides .s-sub"); if(t) t.textContent=v.title; if(s) s.textContent=v.sub; }
+  bdAfter(first);
+}
+function viewBoard(){
+  const v = bdBuild(false);
+  return `<div class="bd-page" id="bdPage"><div class="bd-top"><h1 id="bdTitle">${esc(v.title)}</h1><span class="bd-sub" id="bdSub">${esc(v.sub)}</span>
+    <button type="button" class="btn ghost" id="bdFull" style="margin-left:auto">Pełny ekran</button></div>
+    <div id="bd" class="bd" data-slide="0" style="--fs:${BD.fs}px">${v.inner}</div></div>`;
+}
+/* szybkie odświeżanie jednej rundy z WCA Live, gdy tablica jest na ekranie */
+async function bdPoll(){
+  clearTimeout(BD.timer); const c = bdCfg();
+  try{
+    if(c.on && S.source==="live" && S.comp && bdVisible()){
+      const [,r] = bdPick();
+      if(r && r.open && !r.finished && r.id){
+        const d = await gql(`query{round(id:"${r.id}"){${RESULT_FIELDS}}}`,{});
+        r.results = mapResults(d.round.results); r.numEntered = r.results.filter(x=>x.attempts.length).length;
+        S.roundCache[r.id] = {results:d.round.results, numEntered:r.numEntered};
+        bdUpdate();
+      }
+    }
+  }catch(e){ /* pełne odświeżanie i tak pokaże błąd */ }
+  BD.timer = setTimeout(bdPoll, Math.max(2, +c.sec||5)*1000);
+}
+
+/* ---------- admin ---------- */
+function renderAdmin(){
+  main.innerHTML = `<h1>Panel admina</h1><p class="sub">Wybór obsługiwanych zawodów i ustawienia. Zmiany działają od razu w tej przeglądarce. Żeby zobaczyli je wszyscy, skopiuj JSON poniżej do sekcji CONFIG w pliku HTML.</p>
+  <div class="form">
+    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Punkty LIVE w klasyfikacjach</h3>
+      <p class="small" style="margin:0 0 10px">Decyduje o liczeniu i sortowaniu tabel LIVE, pojedynków i slajdów. Druga wartość jest zawsze widoczna małym dopiskiem w kolumnach „CFL FINAL” i „Razem”.</p>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="radio" name="ptsMode" value="prognoza"${SURE()?"":" checked"} style="width:auto;margin-top:3px"> <span><b>Prognoza</b>: punkty tak, jakby zawody skończyły się teraz. Tabela żyje po każdej rundzie, ale punkty mogą też spadać.</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:6px"><input type="radio" name="ptsMode" value="pewne"${SURE()?" checked":""} style="width:auto;margin-top:3px"> <span><b>Pewne</b>: tylko punkty już zagwarantowane, rosną wyłącznie w górę. Bazowe za najgorsze możliwe miejsce (ostatnie miejsce rundy, do której zawodnik wszedł), bonus R1 po zakończeniu R1, single po zakończeniu konkurencji, bonus ogólny po każdej zakończonej rundzie.</span></label>
+    </div>
+    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Tablica na żywo (SF i F)</h3>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-bottom:8px"><input type="checkbox" id="bOn"${bdCfg().on?" checked":""} style="width:auto"> Włączona (zakładka „Tablica” i slajd)</label>
+      <div class="row" style="gap:14px;flex-wrap:wrap">
+        <label>Runda <select id="bRound"><option value="auto">Automatycznie (trwający SF/F)</option>${roundOrderKeys().map(k=>{ const [e,n]=k.split("-"); const ev = S.comp && S.comp.events.find(x=>x.id===e), cnt = ev ? ev.rounds.length : 3; return `<option value="${k}"${bdCfg().round===k?" selected":""}>${esc(evName(e))} · ${rShort(+n,cnt)}</option>`; }).join("")}</select></label>
+        <label>Odświeżanie co (s)<input id="bSec" type="number" min="2" max="60" value="${bdCfg().sec}" style="width:80px"></label>
+        <label>Na slajdach w trakcie SF/F <select id="bSlides"><option value="pin"${bdCfg().slides==="pin"?" selected":""}>tylko tablica</option><option value="alt"${bdCfg().slides==="alt"?" selected":""}>tablica co drugi slajd</option><option value="normal"${bdCfg().slides==="normal"?" selected":""}>tablica jako zwykły slajd</option></select></label>
+        <label>Finał (16 osób) <select id="bCols"><option value="2"${bdCfg().cols16!==1?" selected":""}>2 kolumny po 8</option><option value="1"${bdCfg().cols16===1?" selected":""}>1 kolumna</option></select></label>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i podium (F)</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bNeed"${bdCfg().need?" checked":""} style="width:auto"> „Czego potrzebuje”: czas na ostatnią próbę (awans / złoto / podium)</label>
+    </div>
+    <label>Obsługiwane zawody (JSON: wcaId, name, search = fragment nazwy do wyszukania w WCA Live, league = liczyć klasyfikacje CFL)
+      <textarea id="aComps" rows="8">${esc(JSON.stringify(cfg.competitions,null,2))}</textarea></label>
+    <label>Aliasy nazwisk: „nazwisko w WCA Live”: „nazwisko w klasyfikacji CF”
+      <textarea id="aAliases">${esc(JSON.stringify(cfg.aliases,null,2))}</textarea></label>
+    <label>Dodatkowi członkowie kategorii
+      <textarea id="aExtra">${esc(JSON.stringify(cfg.extraMembers,null,2))}</textarea></label>
+    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Pojedynki na slajdach</h3>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-bottom:10px"><input type="checkbox" id="aCharts"${chartsOn()?" checked":""} style="width:auto"> Wykresy szans w czasie (w kartach pojedynków i na slajdach)</label>
+      <p class="small" style="margin:0 0 10px">Zaznaczone pojedynki trafiają do pokazu slajdów od razu, także gdy slajdy są otwarte w innej karcie tej przeglądarki.</p>
+      <div style="display:grid;gap:6px">${(S.cfl?S.cfl.duels:[]).map(d=>`<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" data-duel="${esc(duelKey(d))}"${duelSel()[duelKey(d)]!==false?" checked":""} style="width:auto"> ${d.i+1}. ${esc(d.T.short)} · ${esc(placesTxt(d.places))} <span class="small">(${d.people.map(x=>esc(x.r.name.split(" ").slice(-1)[0])).join(", ")})${d.decided?" · rozstrzygnięte":""}</span></label>`).join("")||`<span class="small">Pojedynki pojawią się po wczytaniu wyników.</span>`}</div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px"><input type="checkbox" id="aSkipDec"${LS.get("duelSkipDecided",true)?" checked":""} style="width:auto"> Pomijaj rozstrzygnięte pojedynki</label>
+    </div>
+    <label>Harmonogram rund (JSON, używany gdy WCA Live nie poda godzin), np. {"333-r1":"2026-12-13T09:00:00+01:00"}
+      <textarea id="aSched" rows="4">${esc(JSON.stringify(cfg.schedule||{},null,2))}</textarea></label>
+    <label>Pojedynki (JSON)
+      <textarea id="aDuels" rows="10">${esc(JSON.stringify(cfg.duels,null,2))}</textarea></label>
+    <label>Odświeżanie wyników co (sekundy)<input id="aRefresh" type="number" min="10" value="${cfg.refreshSec}"></label>
+    <label>Adres API WCA Live<input id="aApi" value="${esc(cfg.api)}"></label>
+    <div class="row"><button class="btn" id="aSave" type="button">Zapisz w tej przeglądarce</button><button class="btn ghost" id="aReset" type="button">Przywróć ustawienia z pliku</button><button class="btn ghost" id="aTest" type="button">Test połączenia z WCA Live</button><button class="btn ghost" id="aCopy" type="button">Kopiuj JSON konfiguracji</button></div>
+    <pre class="out" id="aOut">Gotowe.</pre>
+  </div>`;
+  const out = t => $("#aOut").textContent = t;
+  main.querySelectorAll("input[data-duel]").forEach(c=>c.onchange=()=>{ const s=duelSel(); s[c.dataset.duel]=c.checked; LS.set("duelSlides",s); });
+  const bSave = ()=>{ LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, chances:$("#bCh").checked, need:$("#bNeed").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
+  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bCh","#bNeed"].forEach(id=>$(id).onchange=bSave);
+  $("#aSkipDec").onchange=e=>LS.set("duelSkipDecided", e.target.checked);
+  $("#aCharts").onchange=e=>{ LS.set("charts", e.target.checked); if(e.target.checked) startHistory(); };
+  main.querySelectorAll("input[name=ptsMode]").forEach(c=>c.onchange=()=>{ LS.set("ptsMode", c.value); recalcCFL(); out("Tryb punktów: "+(c.value==="pewne"?"pewne":"prognoza")+"."); });
+  $("#aSave").onclick = ()=>{ try{
+      const n = {competitions:JSON.parse($("#aComps").value), aliases:JSON.parse($("#aAliases").value||"{}"), extraMembers:JSON.parse($("#aExtra").value||"{}"), duels:JSON.parse($("#aDuels").value||"[]"), schedule:JSON.parse($("#aSched").value||"{}"), refreshSec:Math.max(10,+$("#aRefresh").value||30), api:$("#aApi").value.trim()};
+      if(!Array.isArray(n.competitions)||!n.competitions.length) throw new Error("Lista zawodów musi mieć co najmniej jedne zawody.");
+      LS.set("cfg", n); cfg = Object.assign({}, CONFIG, n); S.liveId={}; S.roundCache={}; out("Zapisano. Wyniki zostaną przeliczone."); refresh(true);
+    }catch(e){ out("Błąd w JSON: "+e.message); } };
+  $("#aReset").onclick = ()=>{ LS.set("cfg",{}); cfg = Object.assign({}, CONFIG); renderAdmin(); out("Przywrócono ustawienia z pliku."); };
+  $("#aTest").onclick = async ()=>{ out("Łączę z "+cfg.api+" …"); try{
+      const t0=performance.now(); const d = await gql(`query{competitions(limit:5){id wcaId name startDate}}`,{});
+      out(`OK (${Math.round(performance.now()-t0)} ms). Najnowsze zawody w WCA Live:\n`+d.competitions.map(c=>`${c.startDate}  ${c.wcaId}  ${c.name}`).join("\n"));
+    }catch(e){ out("Błąd: "+e.message+"\nW podglądzie claude.ai połączenia zewnętrzne są zablokowane. Sprawdź plik otwarty lokalnie lub na cube-factory.pl."); } };
+  $("#aCopy").onclick = async ()=>{ const txt = JSON.stringify({api:cfg.api,refreshSec:cfg.refreshSec,competitions:cfg.competitions,aliases:cfg.aliases,extraMembers:cfg.extraMembers,duels:cfg.duels,schedule:cfg.schedule},null,2);
+    try{ await navigator.clipboard.writeText(txt); out("Skopiowano do schowka.\n\n"+txt); }catch(e){ out(txt); } };
+}
+
+/* =====================================================================
+   TRYB SLAJDÓW (rzutnik)
+   ===================================================================== */
+const SL = { pin:null, i:0, timer:null, t0:0, paused:false, interval:LS.get("slInt",12), types:Object.assign({round:true,open:true,league:true,cat:true,duels:true,board:true},LS.get("slTypes",{})), smooth:LS.get("slSmooth",false), duelsN:6, lastI:-1, idleT:null, raf:null };
+function focusRounds(){
+  const all = S.comp.events.flatMap(ev=>ev.rounds.map(r=>[ev,r]));
+  if(SL.pin){ const hit = all.find(([,r])=>r.key===SL.pin); if(hit) return [hit]; }
+  const order = schedIdx;
+  const live = all.filter(([,r])=>r.open && !r.finished).sort((a,b)=>order(a[1].key)-order(b[1].key));
+  if(live.length) return live;
+  const done = all.filter(([,r])=>r.finished).sort((a,b)=>order(b[1].key)-order(a[1].key));
+  return done.slice(0,1);
+}
+function rowsPerSlide(){ return 8; }
+function buildSlides(){
+  const out = []; if(!S.comp) return out;
+  const per = rowsPerSlide(), cc = compCfg();
+  let fr = focusRounds();
+  // tablica na żywo w trakcie SF/F: tylko ona, co drugi slajd albo jako zwykły slajd (panel Admin)
+  const bdOn = SL.types.board && bdLive() && !SL.pin, bdMode = bdCfg().slides;
+  const bdSlide = {board:true, title:"Tablica na żywo", sub:"", html:()=>{ const v=bdBuild(true); bdSlide.title=v.title; bdSlide.sub=v.sub; return `<div id="bd" class="bd" data-slide="1" style="--fs:${BD.fs}px">${v.inner}</div>`; }};
+  if(bdOn){ const v = bdBuild(true); bdSlide.title=v.title; bdSlide.sub=v.sub;
+    if(bdMode==="pin") return [bdSlide];
+    const bk = bdPick()[1].key; fr = fr.filter(([,r])=>r.key!==bk); }
+  if(SL.types.round) for(const [ev,r] of fr){
+    const rows = r.results.filter(x=>x.attempts.length);
+    const pages = Math.max(1, SL.pin ? Math.ceil(rows.length/per) : Math.min(3, Math.ceil(rows.length/per)));
+    for(let k=0;k<pages;k++) out.push({title:`${ev.name} · ${r.name}`, sub:r.finished?"wyniki":"na żywo · "+r.numEntered+"/"+r.results.length+" wyników", html:()=>{
+      const [ev2,r2] = findRound(r.key); if(!r2) return "";
+      const rr = r2.results.filter(x=>x.attempts.length);
+      return rr.length ? roundTable(ev2,r2,{rows:rr.slice(k*per,(k+1)*per),slide:true}) : `<p class="s-empty">Czekamy na pierwsze wyniki…</p>`; }});
+  }
+  if(cc.league){
+    if(SL.types.open){
+      for(const [a,b] of [[0,8],[8,16],[16,24]]) out.push({title:"Generalka OPEN", sub:`miejsca ${a+1}–${b} · LIVE`, html:()=>slideClass("open", S.cfl.tables.open, b, a)});
+    }
+    if(SL.types.league){
+      const evs = [...new Set(fr.map(([ev])=>ev.id).filter(id=>S.cfl.tables.ev[id]))];
+      for(const id of evs) out.push({title:`Liga · ${evName(id)}`, sub:"klasyfikacja LIVE", html:()=>slideClass("ev", S.cfl.tables.ev[id], 8)});
+    }
+    if(SL.types.cat) for(const c in CATS) out.push({title:`Kategoria · ${CATS[c].name}`, sub:"klasyfikacja LIVE", html:()=>slideClass("cat", S.cfl.tables.cat[c], 8)});
+    if(SL.types.duels) S.cfl.duels.forEach((d0,k)=>{ if(!duelOnSlides(d0)) return;
+      out.push({title:`Pojedynek · ${d0.T.short}`, sub:placesTxt(d0.places)+(d0.decided?" · rozstrzygnięte":""), html:()=>{ const d=S.cfl.duels[k]; return d?duelCard(d,true):""; }});
+      // gdy wykres nie mieści się na slajdzie pojedynku, dostaje własny slajd
+      if(chartsOn() && !chartFitsSlide(d0) && (d0.T.kind==="ev" || duelHistory(d0).pts.length)) out.push({title:`Pojedynek · ${d0.T.short}`, sub:placesTxt(d0.places)+" · szanse w czasie", html:()=>{ const d=S.cfl.duels[k]; return d?duelChartSlide(d):""; }});
+    });
+  }
+  if(bdOn){ if(bdMode==="alt"){ const o2=[]; out.forEach(x=>{ o2.push(bdSlide); o2.push(x); }); return o2.length?o2:[bdSlide]; } out.unshift(bdSlide); }
+  return out;
+}
+function slideClass(kind, rows, n, from=0){
+  let h = `<table><thead><tr><th>Msc</th><th>±</th><th class="l">Zawodnik</th><th>CFL FINAL${SURE()?" · pewne":""}</th><th>Razem</th><th>Przed</th></tr></thead><tbody>`;
+  for(const r of rows.slice(from,n)) h += `<tr class="${r.atComp?"":"out"}${r.done?" done":""}"><td class="pos">${posCell(r.rank)}</td><td>${mvCell(r)}</td><td class="name">${esc(r.name)}${waitTag(r)}</td><td class="fin">${finCell(r,true)}</td><td class="res">${totCell(r)}</td><td class="pre">${r.pre}</td></tr>`;
+  return h + `</tbody></table>`;
+}
+function openSlides(){
+  const el = $("#slides"); if(el.hidden) SL.pin = S.viewRound || null;
+  el.hidden = false; document.body.style.overflow="hidden";
+  SL.i = 0; drawSlide(); armSlide();
+  el.onmousemove = ()=>{ el.classList.remove("idle"); clearTimeout(SL.idleT); SL.idleT=setTimeout(()=>el.classList.add("idle"),3000); };
+  el.onmousemove();
+  try{ navigator.wakeLock && navigator.wakeLock.request("screen").catch(()=>{}); }catch(e){}
+}
+function closeSlides(){
+  const el = $("#slides"); el.hidden = true; document.body.style.overflow="";
+  clearTimeout(SL.timer); cancelAnimationFrame(SL.raf);
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+}
+function goSlide(d){
+  clearTimeout(SL.timer);
+  const st = $("#slides .s-stage");
+  if(SL.smooth && st && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    st.classList.remove("enter"); st.classList.add("leave");
+    setTimeout(()=>{ SL.i+=d; drawSlide(); armSlide(); }, 400);
+  } else { SL.i+=d; drawSlide(); armSlide(); }
+}
+function armSlide(){
+  clearTimeout(SL.timer); cancelAnimationFrame(SL.raf); SL.t0 = performance.now();
+  const dur = SL.interval * (SL.cur && SL.cur.board ? 2 : 1);
+  if(!SL.paused) SL.timer = setTimeout(()=>goSlide(1), dur*1000);
+  const bar = ()=>{ const b=$("#slides .s-bar i"); if(b) b.style.width = SL.paused?"0":Math.min(100,(performance.now()-SL.t0)/(dur*10))+"%"; SL.raf=requestAnimationFrame(bar); };
+  bar();
+}
+function drawSlide(){
+  const el = $("#slides"); if(el.hidden) return;
+  const slides = buildSlides();
+  if(slides.length) SL.i = ((SL.i % slides.length)+slides.length)%slides.length;
+  const s = slides[SL.i]; SL.cur = s || null;
+  const cc = compCfg(), bdFirst = bdCapture();
+  const sBody = s ? s.html() : null;
+  el.innerHTML = `<div class="s-top"><div class="s-logo"><b>CF</b>LIVE</div><div class="s-comp">${esc(S.comp?S.comp.name:cc.name)}</div>
+      <div class="s-right">${S.source==="demo"?`<span class="s-demo">DEMO · SYMULACJA</span>`:`<span class="pill live"><i></i>Live</span>`}<span>${new Date().toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})}</span></div></div>
+    <div class="s-stage${SL.smooth && SL.lastI!==SL.i ? " enter" : ""}"><div class="s-title"><h1>${s?esc(s.title):"Brak danych"}</h1><span class="s-sub">${s?esc(s.sub):""}</span></div>
+    <div class="s-body">${s?sBody:`<p class="s-empty">${S.err?esc(S.err):"Czekamy na wyniki…"}</p>`}</div></div>
+    <div class="s-foot"><div class="s-dots">${slides.map((_,k)=>`<i class="${k===SL.i?"on":""}"></i>`).join("")}</div><span>${SL.i+1}/${slides.length||1}</span><span style="margin-left:auto">← → przełącz · spacja pauza · F pełny ekran · Esc wyjście</span></div>
+    <div class="s-bar"><i></i></div>
+    ${SL.ctrlHidden?`<button type="button" class="s-gear" id="slGear">⚙ Sterowanie</button>`:""}<div class="s-ctrl"${SL.ctrlHidden?" hidden":""}><button type="button" class="s-x" id="slX" title="Schowaj panel" aria-label="Schowaj panel sterowania">×</button>
+      <div class="row"><button type="button" id="slPrev">←</button><button type="button" id="slPause">${SL.paused?"▶ Wznów":"❚❚ Pauza"}</button><button type="button" id="slNext">→</button><button type="button" id="slFull">Pełny ekran</button><button type="button" id="slExit">Wyjdź</button></div>
+      <label>Runda <select id="slRound" style="background:#0A0A0A;color:#fff;border:1px solid rgba(255,255,255,.3);padding:3px;max-width:220px">
+        <option value="">Automatycznie (trwające rundy)</option>${S.comp?S.comp.events.flatMap(ev=>ev.rounds.filter(r=>r.open).map(r=>`<option value="${r.key}"${SL.pin===r.key?" selected":""}>${esc(ev.name)} · ${esc(r.name)}</option>`)).join(""):""}</select></label>
+      <label>Zmiana slajdu co <input type="number" id="slInt" min="4" max="120" value="${SL.interval}"> s</label>
+      <label><input type="checkbox" data-t="board"${SL.types.board?" checked":""}> Tablica na żywo (SF/F)</label>
+      <label><input type="checkbox" data-t="round"${SL.types.round?" checked":""}> Wyniki bieżących rund</label>
+      <label><input type="checkbox" data-t="open"${SL.types.open?" checked":""}> Generalka OPEN</label>
+      <label><input type="checkbox" data-t="league"${SL.types.league?" checked":""}> Liga: konkurencja bieżącej rundy</label>
+      <label><input type="checkbox" data-t="cat"${SL.types.cat?" checked":""}> Kategorie</label>
+      <label><input type="checkbox" data-t="duels"${SL.types.duels?" checked":""}> Pojedynki (wybór w panelu Admin)</label>
+      <label><input type="checkbox" id="slSmooth"${SL.smooth?" checked":""}> Płynne przejścia między slajdami</label>
+    </div>`;
+  SL.lastI = SL.i;
+  if(s && s.board) bdAfter(bdFirst);
+  $("#slPrev").onclick=()=>goSlide(-1);
+  $("#slNext").onclick=()=>goSlide(1);
+  $("#slSmooth").onchange=e=>{ SL.smooth=e.target.checked; LS.set("slSmooth",SL.smooth); };
+  $("#slPause").onclick=()=>{SL.paused=!SL.paused;drawSlide();armSlide();};
+  $("#slFull").onclick=()=>{ (document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{}); };
+  $("#slExit").onclick=()=>{ location.hash = "#wyniki"; };
+  $("#slX").onclick=()=>{ SL.ctrlHidden=true; drawSlide(); };
+  if($("#slGear")) $("#slGear").onclick=()=>{ SL.ctrlHidden=false; drawSlide(); };
+  $("#slRound").onchange=e=>{ SL.pin = e.target.value||null; SL.i=0; drawSlide(); armSlide(); };
+  $("#slInt").onchange=e=>{ SL.interval=Math.max(4,+e.target.value||12); LS.set("slInt",SL.interval); armSlide(); };
+  el.querySelectorAll("input[data-t]").forEach(c=>c.onchange=()=>{ SL.types[c.dataset.t]=c.checked; LS.set("slTypes",SL.types); drawSlide(); });
+}
+document.addEventListener("keydown", e=>{
+  if($("#slides").hidden || e.target.tagName==="INPUT" || e.target.tagName==="SELECT") return;
+  if(e.key==="ArrowRight") goSlide(1);
+  else if(e.key==="ArrowLeft") goSlide(-1);
+  else if(e.key===" "){e.preventDefault();SL.paused=!SL.paused;drawSlide();armSlide();}
+  else if(e.key==="f"||e.key==="F"){ const el=$("#slides"); (document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{}); }
+  else if(e.key==="Escape" && !document.fullscreenElement){ location.hash="#wyniki"; }
+});
+
+/* =====================================================================
+   PĘTLA DANYCH
+   ===================================================================== */
+async function refresh(full){
+  const cc = compCfg();
+  clearTimeout(S.timer);
+  if(S.source==="demo"){
+    S.comp = demoSnapshot(S.demoStep); S.err=null; S.updated=new Date();
+  } else {
+    S.loading = true; renderChrome();
+    try{ S.comp = await loadLive(full); S.err=null; S.updated=new Date(); }
+    catch(e){ S.err = e.message || String(e); }
+    S.loading = false;
+    S.timer = setTimeout(()=>refresh(false), cfg.refreshSec*1000);
+  }
+  if(S.comp){ S.cfl = computeCFL(S.comp); attachLive(); startLiveSim(); }
+  if(route()==="slajdy" && !$("#slides").hidden){ renderChrome(); drawSlide(); }
+  else if(route()!=="admin") render(); else renderChrome();
+}
+function chooseSource(){
+  const cc = compCfg();
+  if(cc.wcaId!=="CFLFinalStrykow2026") return "live";
+  const saved = LS.get("src:"+cc.wcaId, null);
+  if(saved) return saved;
+  return (cc.start && new Date() < new Date(cc.start+"T00:00:00")) ? "demo" : "live";
+}
+$("#srcBtn").onclick = ()=>{ S.source = S.source==="demo"?"live":"demo"; LS.set("src:"+S.compId, S.source); S.comp=null; refresh(true); };
+$("#compSel").onchange = e=>{ S.compId = e.target.value; LS.set("comp",S.compId); S.source = chooseSource(); S.comp=null; S.roundCache={}; S.prevTotals={}; location.hash="#wyniki"; refresh(true); };
+window.addEventListener("hashchange", ()=>{ if(route()!=="slajdy" && !$("#slides").hidden) closeSlides(); render(); window.scrollTo(0,0); });
+setInterval(()=>{ if(S.source==="live") refresh(true); }, 5*60*1000); // pełne odświeżenie co 5 min (korekty wyników)
+if(!cfg.competitions.some(c=>c.wcaId===S.compId)) S.compId = cfg.competitions[0].wcaId;
+S.source = chooseSource();
+render(); refresh(true); bdPoll();
+window.addEventListener("resize", ()=>{ const h=$("#bd"); if(h) bdFit(h); });
+</script>

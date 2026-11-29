@@ -1506,7 +1506,10 @@ function render(){
   }
   const errTop = S.err ? errorBox() : "";
   S.viewRound = r.startsWith("runda-") ? r.slice(6) : null;
-  if(r==="tablica"){ const first = bdCapture(); main.innerHTML = errTop + viewBoard(); bdAfter(first);
+  if(r==="tablica"){
+    // tablica już na ekranie: tylko aktualizacja w miejscu (nie gubi pełnego ekranu ani animacji przesuwania)
+    if($("#bdPage") && $("#bdErrTop")){ $("#bdErrTop").innerHTML = errTop; bdUpdate(); return; }
+    const first = bdCapture(); main.innerHTML = `<div id="bdErrTop">${errTop}</div>` + viewBoard(); bdAfter(first);
     $("#bdFull").onclick = ()=>{ const el=$("#bdPage"); (document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{}); };
     return; }
   if(r.startsWith("runda-")) main.innerHTML = errTop + viewRound(r.slice(6));

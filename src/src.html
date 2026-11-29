@@ -1704,7 +1704,7 @@ function bdRounds(){ if(!S.comp) return []; return S.comp.events.flatMap(ev=>ev.
 function bdPick(){
   const c = bdCfg(); let all = bdRounds(); if(!all.length) return [null,null];
   if(c.round!=="auto"){ const h = all.find(([,r])=>r.key===c.round); if(h) return h; }
-  all = all.filter(([,r])=>r.number>=2 || r.count===1);   // automatycznie SF i F (także finał jedynej rundy)
+  // automatycznie: dowolna faktycznie trwająca runda (R1, SF, F)
   const ord = schedIdx;
   const nk = nextRoundKey(), live = all.filter(([,r])=>roundActive(r, nk)).sort((a,b)=>((a[1].numEntered>0?0:1)-(b[1].numEntered>0?0:1)) || ord(a[1].key)-ord(b[1].key));   // najpierw rundy z wpisywanymi wynikami
   if(live.length) return live[0];
@@ -1902,7 +1902,7 @@ function bdDiff(ev, r, ord, cfl){
 }
 function bdBuild(slide){
   const c = bdCfg(), [ev, r0] = bdPick();
-  if(!r0) return {title:"Tablica na żywo", sub:"", inner:`<div class="bd-empty">Tablica pokazuje SF i F. Pojawi się, gdy ruszy pierwszy półfinał.</div>`};
+  if(!r0) return {title:"Tablica na żywo", sub:"", inner:`<div class="bd-empty">Tablica pokaże trwającą rundę, gdy tylko ruszy.</div>`};
   const r = bdData(ev, r0), last = r.number===r.count, avg = r.format.sortBy==="average", n = r.format.n;
   const ord = bdOrder(ev, r), cfl = bdCflRec(ev, r); bdDiff(ev, r, ord, cfl);
   const N = r.results.length, X = last ? 3 : advCount(r.adv, N), now = Date.now();
@@ -2056,12 +2056,12 @@ function renderAdmin(){
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="radio" name="ptsMode" value="prognoza"${SURE()?"":" checked"} style="width:auto;margin-top:3px"> <span><b>Prognoza</b>: punkty tak, jakby zawody skończyły się teraz. Tabela żyje po każdej rundzie, ale punkty mogą też spadać.</span></label>
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:6px"><input type="radio" name="ptsMode" value="pewne"${SURE()?" checked":""} style="width:auto;margin-top:3px"> <span><b>Pewne</b>: tylko punkty już zagwarantowane, rosną wyłącznie w górę. Bazowe za najgorsze możliwe miejsce (ostatnie miejsce rundy, do której zawodnik wszedł), bonus R1 po zakończeniu R1, single po zakończeniu konkurencji, bonus ogólny po każdej zakończonej rundzie.</span></label>
     </div>
-    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Tablica na żywo (SF i F)</h3>
+    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Tablica na żywo</h3>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-bottom:8px"><input type="checkbox" id="bOn"${bdCfg().on?" checked":""} style="width:auto"> Włączona (zakładka „Tablica” i slajd)</label>
       <div class="row" style="gap:14px;flex-wrap:wrap">
-        <label>Runda <select id="bRound"><option value="auto">Automatycznie (trwający SF/F)</option>${roundOrderKeys().map(k=>{ const [e,n]=k.split("-"); const ev = S.comp && S.comp.events.find(x=>x.id===e), cnt = ev ? ev.rounds.length : 3; return `<option value="${k}"${bdCfg().round===k?" selected":""}>${esc(evName(e))} · ${rShort(+n,cnt)}</option>`; }).join("")}</select></label>
+        <label>Runda <select id="bRound"><option value="auto">Automatycznie (trwająca runda)</option>${roundOrderKeys().map(k=>{ const [e,n]=k.split("-"); const ev = S.comp && S.comp.events.find(x=>x.id===e), cnt = ev ? ev.rounds.length : 3; return `<option value="${k}"${bdCfg().round===k?" selected":""}>${esc(evName(e))} · ${rShort(+n,cnt)}</option>`; }).join("")}</select></label>
         <label>Odświeżanie co (s)<input id="bSec" type="number" min="2" max="60" value="${bdCfg().sec}" style="width:80px"></label>
-        <label>Na slajdach w trakcie SF/F <select id="bSlides"><option value="pin"${bdCfg().slides==="pin"?" selected":""}>tylko tablica</option><option value="alt"${bdCfg().slides==="alt"?" selected":""}>tablica co drugi slajd</option><option value="normal"${bdCfg().slides==="normal"?" selected":""}>tablica jako zwykły slajd</option></select></label>
+        <label>Na slajdach w trakcie rundy <select id="bSlides"><option value="pin"${bdCfg().slides==="pin"?" selected":""}>tylko tablica</option><option value="alt"${bdCfg().slides==="alt"?" selected":""}>tablica co drugi slajd</option><option value="normal"${bdCfg().slides==="normal"?" selected":""}>tablica jako zwykły slajd</option></select></label>
         <label>Finał (16 osób) <select id="bCols"><option value="2"${bdCfg().cols16!==1?" selected":""}>2 kolumny po 8</option><option value="1"${bdCfg().cols16===1?" selected":""}>1 kolumna</option></select></label>
       </div>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i podium (F)</label>
@@ -2225,7 +2225,7 @@ function drawSlide(){
       <label>Runda <select id="slRound" style="background:#0A0A0A;color:#fff;border:1px solid rgba(255,255,255,.3);padding:3px;max-width:220px">
         <option value="">Automatycznie (trwające rundy)</option>${S.comp?S.comp.events.flatMap(ev=>ev.rounds.filter(r=>r.open).map(r=>`<option value="${r.key}"${SL.pin===r.key?" selected":""}>${esc(ev.name)} · ${esc(r.name)}</option>`)).join(""):""}</select></label>
       <label>Zmiana slajdu co <input type="number" id="slInt" min="4" max="120" value="${SL.interval}"> s</label>
-      <label><input type="checkbox" data-t="board"${SL.types.board?" checked":""}> Tablica na żywo (SF/F)</label>
+      <label><input type="checkbox" data-t="board"${SL.types.board?" checked":""}> Tablica na żywo</label>
       <label><input type="checkbox" data-t="round"${SL.types.round?" checked":""}> Wyniki bieżących rund</label>
       <label><input type="checkbox" data-t="open"${SL.types.open?" checked":""}> Generalka OPEN</label>
       <label><input type="checkbox" data-t="league"${SL.types.league?" checked":""}> Liga: konkurencja bieżącej rundy</label>

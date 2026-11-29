@@ -591,6 +591,15 @@ function roundOrderKeys(){
   S.comp.events.forEach((e,ei)=>e.rounds.forEach(r=>{ const t = sch[e.id+"-r"+r.number]; all.push({k:r.key, t:t?Date.parse(t):Infinity, ei, n:r.number}); }));
   ROK = {c:S.comp, k:all.sort((a,b)=>(a.t-b.t) || (a.ei-b.ei) || (a.n-b.n)).map(x=>x.k)}; return ROK.k;
 }
+/* runda faktycznie trwająca: otwarta, niezakończona i (są wpisane wyniki albo jest pierwszą niezakończoną w harmonogramie po ostatniej zakończonej) */
+function nextRoundKey(){
+  if(!S.comp) return null;
+  const all = S.comp.events.flatMap(e=>e.rounds).sort((a,b)=>schedIdx(a.key)-schedIdx(b.key));
+  let last = -1; all.forEach((r,i)=>{ if(r.finished) last = i; });
+  const nx = all.slice(last+1).find(r=>!r.finished);
+  return nx && nx.open ? nx.key : null;
+}
+function roundActive(r, nk){ return !!(r && r.open && !r.finished && (r.numEntered>0 || r.key===(nk!==undefined ? nk : nextRoundKey()))); }
 function schedIdx(k){ const i = roundOrderKeys().indexOf(k); return i<0 ? 999 : i; }
 
 /* ---------- pomocnicze ---------- */
@@ -1516,6 +1525,7 @@ function errorBox(){
 function roundStatus(r){
   if(!r.open) return `<span class="st">nieotwarta</span>`;
   if(r.finished) return `<span class="st done">zakończona</span>`;
+  if(!roundActive(r)) return `<span class="st">otwarta</span>`;
   return `<span class="st on">trwa ${r.numEntered}/${r.results.length}</span>`;
 }
 function viewOverview(){
@@ -1640,9 +1650,10 @@ function viewCat(c){
 function progressTxt(evId){
   const evs = S.comp.events.filter(e=>!evId||e.id===evId);
   const rs = evs.flatMap(e=>e.rounds);
-  const done = rs.filter(r=>r.finished).length, live = rs.filter(r=>r.open&&!r.finished).length;
+  const nk = nextRoundKey(), act = r => roundActive(r, nk);
+  const done = rs.filter(r=>r.finished).length, live = rs.filter(act).length;
   const segs = evs.map(e=>`<span class="pg" title="${esc(e.name)}">${evId?"":`<em>${esc(e.name)}</em>`}<span class="pgs">${e.rounds.map(r=>{
-    const st = r.finished?"done":r.open?"live":"todo"; const f = r.open&&!r.finished&&r.results.length ? Math.round(100*r.numEntered/r.results.length) : 0;
+    const st = r.finished?"done":act(r)?"live":"todo"; const f = act(r)&&r.results.length ? Math.round(100*r.numEntered/r.results.length) : 0;
     return `<i class="${st}" title="${esc(e.name)} · ${esc(r.name)}${st==="live"?` · ${f}%`:""}"${st==="live"?` style="--f:${f}%"`:""}>${evId?`<b>${esc(r.name)}</b>`:""}</i>`; }).join("")}</span></span>`).join("");
   return `<div class="prog${evId?" one":""}"><div class="pgw">${segs}</div><div class="pgt"><span><b>${done}</b>/${rs.length} ${plural(rs.length,"runda","rundy","rund")} rozegranych</span>${live?`<span class="lv"><b>${live}</b> w toku</span>`:""}</div></div>`;
 }
@@ -1692,14 +1703,14 @@ function bdPick(){
   if(c.round!=="auto"){ const h = all.find(([,r])=>r.key===c.round); if(h) return h; }
   all = all.filter(([,r])=>r.number>=2 || r.count===1);   // automatycznie SF i F (także finał jedynej rundy)
   const ord = schedIdx;
-  const live = all.filter(([,r])=>r.open && !r.finished).sort((a,b)=>ord(a[1].key)-ord(b[1].key));
+  const nk = nextRoundKey(), live = all.filter(([,r])=>roundActive(r, nk)).sort((a,b)=>((a[1].numEntered>0?0:1)-(b[1].numEntered>0?0:1)) || ord(a[1].key)-ord(b[1].key));   // najpierw rundy z wpisywanymi wynikami
   if(live.length) return live[0];
   const done = all.filter(([,r])=>r.finished).sort((a,b)=>ord(b[1].key)-ord(a[1].key));
   return done[0] || [null,null];
 }
 function bdLive(){ if(!bdCfg().on) return false; const [,r]=bdPick(); if(!r) return false;
   if(S.source==="demo" && BD.demo.key===r.key && BD.demo.seq && BD.demo.n<BD.demo.seq.length) return true;   // demo: odtwarzanie rundy na tablicy
-  return !!(r.open && !r.finished); }
+  return roundActive(r); }
 function bdVisible(){ return route()==="tablica" || (!$("#slides").hidden && !!(SL.cur && SL.cur.board)); }
 function bdComplete(r, x){ const n=r.format.n, cut=r.cutoff; return x.attempts.length>=n || !!(cut && x.attempts.length>=cut.numberOfAttempts && !x.attempts.slice(0,cut.numberOfAttempts).some(a=>a>0 && a<cut.attemptResult)); }
 
@@ -2117,7 +2128,7 @@ function focusRounds(){
   const all = S.comp.events.flatMap(ev=>ev.rounds.map(r=>[ev,r]));
   if(SL.pin){ const hit = all.find(([,r])=>r.key===SL.pin); if(hit) return [hit]; }
   const order = schedIdx;
-  const live = all.filter(([,r])=>r.open && !r.finished).sort((a,b)=>order(a[1].key)-order(b[1].key));
+  const nk = nextRoundKey(), live = all.filter(([,r])=>roundActive(r, nk)).sort((a,b)=>order(a[1].key)-order(b[1].key));
   if(live.length) return live;
   const done = all.filter(([,r])=>r.finished).sort((a,b)=>order(b[1].key)-order(a[1].key));
   return done.slice(0,1);

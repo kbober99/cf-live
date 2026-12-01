@@ -7,3 +7,9 @@ Nakładka na WCA Live w stylu Cube Factory: wyniki rund, klasyfikacje CFL na ży
 - `src/` to źródła: `src.html` + pliki JSON, składane skryptem `build.py` w `cf-live.html` (kopiowany tutaj jako `index.html`).
 
 Strona: https://kbober99.github.io/cf-live/
+
+## GLS Final 2026 (Gdańska Liga Speedcubingu)
+
+- `gls/index.html` to ta sama aplikacja z profilem ligi GLS (punktacja GLS 2026, OPEN + Seniorzy z 3x3, motyw GLS). Strona: https://kbober99.github.io/cf-live/gls/
+- `gls/predykcje.html` to dashboard symulacji GLS Gdańsk Final 2026 (10 000 przebiegów).
+- Budowanie: `python3 src/build_gls.py` (dane w `src/gls/`: klasyfikacje przed finałem z gls.pawelduraj.dev, lista zgłoszeń, rundy, modele KDE). Skrypty symulacji i punktacji GLS w `src/gls/model/`.

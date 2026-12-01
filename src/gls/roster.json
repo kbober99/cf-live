@@ -1,0 +1,1652 @@
+[
+{
+"id": "2021ZAJD01",
+"name": "Ada Zajder",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444"
+],
+"reserve": false
+},
+{
+"id": "2019KEDZ01",
+"name": "Adam Kędziorski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2007POLK01",
+"name": "Adam Polkowski",
+"country": "Poland",
+"events": [
+"333",
+"444",
+"555"
+],
+"reserve": false
+},
+{
+"id": "2025POTR01",
+"name": "Adam Potrykus",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2022ROIK01",
+"name": "Adam Roik",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024BADU02",
+"name": "Agata Badura",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2019KOGU01",
+"name": "Anna Kogut",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444"
+],
+"reserve": false
+},
+{
+"id": "2024CHAW03",
+"name": "Antoni Chawrilski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026DORO02",
+"name": "Antoni Dorobek",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2023DZIW01",
+"name": "Antoni Dziwulski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2023DUBI01",
+"name": "Arkadiusz Dubicki",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2023GIZA01",
+"name": "Artur Giża",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2025MURA01",
+"name": "Bartosz Murawski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026WALC02",
+"name": "Bartosz Walczak",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2025HIBS01",
+"name": "Beata Hibszer",
+"country": "Poland",
+"events": [
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2024CICH01",
+"name": "Bruno Cichocki",
+"country": "Poland",
+"events": [
+"444",
+"555",
+"333oh",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "NOID_Cezary_Ludwichowski",
+"name": "Cezary Ludwichowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2025SOBO02",
+"name": "Cyprian Sobolewski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "NOID_Danuta_Grabkowska",
+"name": "Danuta Grabkowska",
+"country": "Poland",
+"events": [
+"333"
+],
+"reserve": false
+},
+{
+"id": "2023SZAJ01",
+"name": "Dominik Szajek",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026SZES01",
+"name": "Dominik Szeszkowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "NOID_Edin_Spiegel",
+"name": "Edin Spiegel",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2026BILD01",
+"name": "Eryk Biłda",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"333oh",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2025WAND02",
+"name": "Filip Wandachowicz",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2023DOMA03",
+"name": "Franciszek Domański",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2025JESI01",
+"name": "Franciszek Jesionowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2026POLE02",
+"name": "Franciszek Połeć",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024FRAN51",
+"name": "Franciszek Frankowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026RAKO02",
+"name": "Gabriel Krajewski Rakowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026SARA05",
+"name": "Gleb Saratov",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"333oh"
+],
+"reserve": false
+},
+{
+"id": "2014PACE01",
+"name": "Grzegorz Pacewicz",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2026RIZU01",
+"name": "Hlib Rizun",
+"country": "Poland",
+"events": [
+"333"
+],
+"reserve": false
+},
+{
+"id": "2023DARL03",
+"name": "Hubert Darłak",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2023SEEL02",
+"name": "Hubert Seelieb",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2023MAKO02",
+"name": "Ignacy Makowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2025ROGO02",
+"name": "Ignacy Rogowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026GLOD01",
+"name": "Igor Głód",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026JAKO05",
+"name": "Igor Jakoniuk",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2022MARC07",
+"name": "Igor Marczak",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2014OMIA01",
+"name": "Igor Ośmiałowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "NOID_Iwo_Idzikowski",
+"name": "Iwo Idzikowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"333oh",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2025DYBE01",
+"name": "Jakub Dybek",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2026GRAB01",
+"name": "Jakub Grabkowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2018HIBS01",
+"name": "Jakub Hibszer",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2026GRAB02",
+"name": "Jan Grabkowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"333oh"
+],
+"reserve": false
+},
+{
+"id": "2022KASP03",
+"name": "Jan Jędrzej Kasprzak",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024MILE01",
+"name": "Jan Milewski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2025URBA01",
+"name": "Jan Urbański",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2023WOJC03",
+"name": "Jan Wojcieszkiewicz",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2025ZAKR01",
+"name": "Jan Zakrzewski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2022KOGU01",
+"name": "Jarosław Kogut",
+"country": "Poland",
+"events": [
+"333",
+"444"
+],
+"reserve": false
+},
+{
+"id": "2023KASZ02",
+"name": "Jan Kaszczuk",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2018DUBI04",
+"name": "Joanna Dubicka",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555"
+],
+"reserve": false
+},
+{
+"id": "2022KIER01",
+"name": "Joanna Kierznikiewicz",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2025CHEL02",
+"name": "Jonasz Chełmikowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026BRZE01",
+"name": "Julian Brzeziński",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2023HELO01",
+"name": "Julian Helowicz",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026SERK01",
+"name": "Julian Serkowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"333oh"
+],
+"reserve": false
+},
+{
+"id": "2023GRYG01",
+"name": "Kacper Grygorewicz",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2017GRZE01",
+"name": "Kacper Grzelakowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024PIAT01",
+"name": "Kacper Piątek",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2020DWOR01",
+"name": "Kacper Paweł Dworak",
+"country": "Poland",
+"events": [
+"444",
+"555",
+"333oh",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2006PAWL01",
+"name": "Kamil Pawlak",
+"country": "Poland",
+"events": [
+"333",
+"444",
+"555"
+],
+"reserve": false
+},
+{
+"id": "2025ANTC02",
+"name": "Karolina Antczak",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2022MILE05",
+"name": "Klaudia Milewczyk",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024BAJO01",
+"name": "Krzysztof Bajor",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2013BOBE01",
+"name": "Krzysztof Bober",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2022MICH01",
+"name": "Krzysztof Michałek",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "NOID_Laila_Gajos",
+"name": "Laila Gajos",
+"country": "Poland",
+"events": [
+"333"
+],
+"reserve": false
+},
+{
+"id": "2026KIEL02",
+"name": "Leon Kiełkowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "NOID_Leon_Kosakowski",
+"name": "Leon Kosakowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2024MARS09",
+"name": "Leon Marszal",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024MANK02",
+"name": "Leon Mańkowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024KURL02",
+"name": "Leonard Kur",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026SPIE02",
+"name": "Liam Spiegel",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"333oh",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2026BUKO01",
+"name": "Maciej Bukowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024KOWA11",
+"name": "Maciej Kowalik",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2022TOMA05",
+"name": "Majk Tomas",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2023NOSK01",
+"name": "Maks Noska",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026BAJO01",
+"name": "Marcin Bajor",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2023WAWI01",
+"name": "Marcin Wawiórko",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024ZUPR01",
+"name": "Marcin Żuprański",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2008PEPK01",
+"name": "Marek Pepke",
+"country": "Poland",
+"events": [
+"333",
+"333oh"
+],
+"reserve": false
+},
+{
+"id": "2021CHWA02",
+"name": "Marta Chwarścianek",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026WALC04",
+"name": "Martyna Walczak",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2026BIZO01",
+"name": "Mateusz Bizoń",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2017KANA04",
+"name": "Mateusz Kanarski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026MATY01",
+"name": "Mateusz Matylla",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2026ROGO01",
+"name": "Mateusz Rogowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2014SZWU01",
+"name": "Mateusz Szwugier",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024ZAJD01",
+"name": "Mateusz Zajder",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2025ZAKR02",
+"name": "Małgorzata Zakrzewska",
+"country": "Poland",
+"events": [
+"333",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2025ANTC01",
+"name": "Michał Antczak",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024BADU01",
+"name": "Michał Badura",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024GRYG02",
+"name": "Michał Grygorewicz",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "NOID_Michał_Reszka",
+"name": "Michał Reszka",
+"country": "Poland",
+"events": [
+"333"
+],
+"reserve": false
+},
+{
+"id": "2025SUSK01",
+"name": "Michał Suski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024DYBE01",
+"name": "Mikołaj Dybek",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2023SEEL04",
+"name": "Mikołaj Seelieb",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2023SWIA01",
+"name": "Mikołaj Świątek",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "NOID_Miron_Chmara",
+"name": "Miron Chmara",
+"country": "Poland",
+"events": [
+"333",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2026NOWA06",
+"name": "Nikodem Nowak",
+"country": "Poland",
+"events": [
+"444",
+"555",
+"333oh",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2018KUZM02",
+"name": "Olaf Kuźmiński",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2013KACZ01",
+"name": "Oskar Kaczmarek",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2014MILE01",
+"name": "Patryk Milewczyk",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2023DOMI21",
+"name": "Paweł Dominiczak",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2025SZCZ07",
+"name": "Paweł Szczur",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2026SUSK01",
+"name": "Piotr Suski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2025CHAW01",
+"name": "Przemysław Chawrilski",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2019KANA04",
+"name": "Przemysław Kanarski",
+"country": "Poland",
+"events": [
+"333"
+],
+"reserve": false
+},
+{
+"id": "2013ROGA02",
+"name": "Przemysław Rogalski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024GAWO01",
+"name": "Rafał Gawor",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2026SWIA02",
+"name": "Róża Świątek",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2023KIER02",
+"name": "Sebastian Kierznikiewicz",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2013KOWA01",
+"name": "Sebastian Kowalewski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2025DUTK01",
+"name": "Stefan Dutkowski",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2021ZAJD02",
+"name": "Stefan Zajder",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2024TRAB03",
+"name": "Szymon Trąbka",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"333oh",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "2021ZAJD03",
+"name": "Teodor Zajder",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "NOID_Tymon_Chmara",
+"name": "Tymon Chmara",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2024CZER02",
+"name": "Tymon Czerwiec",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2026DAWI01",
+"name": "Tymon Dawidowski",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2026GAJO01",
+"name": "Tymoteusz Gajos",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2026PELC01",
+"name": "Tymoteusz Pelcer",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "NOID_Tymoteusz_Pyka",
+"name": "Tymoteusz Pyka",
+"country": "Poland",
+"events": [
+"333"
+],
+"reserve": false
+},
+{
+"id": "2026LUKA03",
+"name": "Wojciech Łukasik",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "NOID_Zoja_Kukla",
+"name": "Zoja Kukla",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+},
+{
+"id": "2024WEGR01",
+"name": "Zofia Węgrzynowska",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"pyram"
+],
+"reserve": false
+},
+{
+"id": "2018DUBI01",
+"name": "Łukasz Dubicki",
+"country": "Poland",
+"events": [
+"333",
+"222",
+"444",
+"555",
+"333oh",
+"pyram",
+"skewb"
+],
+"reserve": false
+},
+{
+"id": "NOID_Łukasz_Grabowy",
+"name": "Łukasz Grabowy",
+"country": "Poland",
+"events": [
+"333",
+"222"
+],
+"reserve": false
+}
+]

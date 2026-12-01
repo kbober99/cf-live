@@ -8,6 +8,8 @@ Nakładka na WCA Live w stylu Cube Factory: wyniki rund, klasyfikacje CFL na ży
 
 Strona: https://kbober99.github.io/cf-live/
 
+Predykcje CFL Final Stryków 2026 (dashboard symulacji): https://kbober99.github.io/cf-live/predykcje.html
+
 ## GLS Final 2026 (Gdańska Liga Speedcubingu)
 
 - `gls/index.html` to ta sama aplikacja z profilem ligi GLS (punktacja GLS 2026, OPEN + Seniorzy z 3x3, motyw GLS). Strona: https://kbober99.github.io/cf-live/gls/

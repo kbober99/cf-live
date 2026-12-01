@@ -954,7 +954,8 @@ async function loadLive(full){
    SILNIK PUNKTACJI CFL (port model/cfl_points.py, wersja „na żywo”)
    ===================================================================== */
 /* GLS (profil "gls"): za każdą konkurencję punkty wg miejsca końcowego (GLS_PTS), bez bonusów;
-   bez udanej próby 0 pkt; awans bez udanej próby w kolejnej rundzie = miejsce WCA w tej rundzie (jak liczy gls.pawelduraj.dev);
+   0 pkt tylko gdy najlepszy wynik w R1 to DNF (oblany cutoff z ważnym singlem liczy się normalnie, Krzysztof 1.12);
+   awans bez udanej próby w kolejnej rundzie = miejsce WCA w tej rundzie (jak liczy gls.pawelduraj.dev);
    Seniorzy: tylko 3x3, miejsce wśród seniorów → GLS_PTS. Remisy: wspólne miejsce. */
 function computeCFL(comp, light){
   const st = DATA.standings, nEv = comp.events.length;

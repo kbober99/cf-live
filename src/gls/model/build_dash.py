@@ -96,7 +96,7 @@ s = s[:a] + """<main class="main" id="home-gc" style="padding-top:0" hidden>
     <section class="panel" style="margin-top:20px">
       <div class="ph"><span class="pt">Założenia</span></div>
       <div class="pb"><div class="method">
-        <div><b>Punktacja</b>Punktacja GLS 2026: za każdą konkurencję punkty wg miejsca końcowego (miejsce w ostatniej rundzie, do której zawodnik wszedł): 200, 185, 170, 160, 150, 140, 130, 120, 110, 100, potem 98, 96… do 81 za 20. miejsce i dalej co 1 pkt (100. miejsce = 1 pkt). Bez udanej próby 0 pkt. Finał liczony jak zwykłe zawody, bez mnożników.</div>
+        <div><b>Punktacja</b>Punktacja GLS 2026: za każdą konkurencję punkty wg miejsca końcowego (miejsce w ostatniej rundzie, do której zawodnik wszedł): 200, 185, 170, 160, 150, 140, 130, 120, 110, 100, potem 98, 96… do 81 za 20. miejsce i dalej co 1 pkt (100. miejsce = 1 pkt). 0 pkt tylko wtedy, gdy najlepszy wynik zawodnika w 1. rundzie to DNF (oblany cutoff z ważnym wynikiem liczy się normalnie). Finał liczony jak zwykłe zawody, bez mnożników.</div>
         <div><b>Stan przed finałem</b>Oficjalna klasyfikacja z gls.pawelduraj.dev/series/GLS2026 (1.12.2026, po 7 edycjach). Zawodnicy spoza listy finału zachowują swoje punkty.</div>
         <div><b>Seniorzy</b>Osoby z oficjalnej klasyfikacji Seniorów. Liczy się tylko 3x3x3, miejsce wśród seniorów.</div>
         <div><b>Remisy</b>Przy równej liczbie punktów zawodnicy dzielą miejsce.</div>

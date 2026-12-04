@@ -26,15 +26,18 @@ for e in profile['league']:
     k = max(1, round(len(ppl) / 30)); groups[e] = {n: 1 + i * k // len(ppl) for i, n in enumerate(ppl)}
 data = dict(standings={'1_0': tsv('standings_open.tsv'), '4_0': tsv('standings_seniorzy.tsv')},
             roster=[{k: r[k] for k in ('id', 'name', 'events', 'reserve')} for r in json.load(open(os.path.join(G, 'roster.json')))],
-            rounds=rounds, profile=profile, icons=json.load(open(os.path.join(H, 'icons.json'))), groups=groups, cflrec={}, pbavg={})
+            rounds=rounds, profile=profile, icons=json.load(open(os.path.join(H, 'icons.json'))), groups=groups, cflrec={}, pbavg=json.load(open(os.path.join(G, 'pbavg.json'))))
 dj = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 mj = open(os.path.join(G, 'models.json')).read().replace('</', '<\\/')
 out = open(os.path.join(H, 'src.html'), encoding='utf-8').read().replace('/*DATA*/', dj).replace('/*MODELS*/', mj)
 seed = int(os.environ.get('SEED') or random.randint(1000, 999999))
 out, n = re.subn(r'const DEMO_SEED = \d+;', 'const DEMO_SEED = %d;' % seed, out); assert n == 1
+# logo GLS (wycięte z grafiki punktacji, webp 160 px) zamiast napisu
+import base64
+LOGO = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(G, 'logo.webp'), 'rb').read()).decode()
 # etykiety: nazwa finału i ligi
 for a, b in [('CFL FINAL', 'GLS FINAL'), ('Pkt CFL', 'Pkt GLS'), ('<title>CF Live</title>', '<title>GLS Live</title>'),
-             ('liczyć klasyfikacje CFL', 'liczyć klasyfikacje GLS'), ('CF Live · ekran', 'GLS Live · ekran'), ('<a class="logo" href="#wyniki"><b>CF</b>Live</a>', '<a class="logo" href="#wyniki"><b>GLS</b>Live</a>'), ('<div class="s-logo"><b>CF</b>LIVE</div>', '<div class="s-logo"><b>GLS</b>LIVE</div>')]:
+             ('liczyć klasyfikacje CFL', 'liczyć klasyfikacje GLS'), ('CF Live · ekran', 'GLS Live · ekran'), ('<a class="logo" href="#wyniki"><b>CF</b>Live</a>', '<a class="logo" href="#wyniki" title="GLS Live"><img src="%s" alt="GLS"></a>' % LOGO), ('<div class="s-logo"><b>CF</b>LIVE</div>', '<div class="s-logo"><img src="%s" alt="GLS"></div>' % LOGO)]:
     out = out.replace(a, b)
 os.makedirs(os.path.join(H, '..', 'gls'), exist_ok=True)
 open(os.path.join(H, '..', 'gls', 'index.html'), 'w', encoding='utf-8').write(out)

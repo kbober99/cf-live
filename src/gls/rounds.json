@@ -1,0 +1,182 @@
+[
+ {
+  "id": "555",
+  "rounds": [
+   {
+    "id": "555-r1",
+    "format": "a",
+    "timeLimit": 30000,
+    "cumulative": false,
+    "advancementCondition": {
+     "type": "ranking",
+     "level": 14
+    },
+    "cutoff": {
+     "numberOfAttempts": 2,
+     "attemptResult": 12000
+    }
+   },
+   {
+    "id": "555-r2",
+    "format": "a",
+    "timeLimit": 12000,
+    "cumulative": false,
+    "advancementCondition": null
+   }
+  ]
+ },
+ {
+  "id": "333oh",
+  "rounds": [
+   {
+    "id": "333oh-r1",
+    "format": "a",
+    "timeLimit": 18000,
+    "cumulative": false,
+    "advancementCondition": {
+     "type": "ranking",
+     "level": 14
+    },
+    "cutoff": {
+     "numberOfAttempts": 2,
+     "attemptResult": 3000
+    }
+   },
+   {
+    "id": "333oh-r2",
+    "format": "a",
+    "timeLimit": 6000,
+    "cumulative": false,
+    "advancementCondition": null
+   }
+  ]
+ },
+ {
+  "id": "444",
+  "rounds": [
+   {
+    "id": "444-r1",
+    "format": "a",
+    "timeLimit": 24000,
+    "cumulative": false,
+    "advancementCondition": {
+     "type": "ranking",
+     "level": 14
+    },
+    "cutoff": {
+     "numberOfAttempts": 2,
+     "attemptResult": 6000
+    }
+   },
+   {
+    "id": "444-r2",
+    "format": "a",
+    "timeLimit": 12000,
+    "cumulative": false,
+    "advancementCondition": null
+   }
+  ]
+ },
+ {
+  "id": "skewb",
+  "rounds": [
+   {
+    "id": "skewb-r1",
+    "format": "a",
+    "timeLimit": 6000,
+    "cumulative": false,
+    "advancementCondition": {
+     "type": "ranking",
+     "level": 14
+    },
+    "cutoff": {
+     "numberOfAttempts": 2,
+     "attemptResult": 1200
+    }
+   },
+   {
+    "id": "skewb-r2",
+    "format": "a",
+    "timeLimit": 6000,
+    "cumulative": false,
+    "advancementCondition": null
+   }
+  ]
+ },
+ {
+  "id": "222",
+  "rounds": [
+   {
+    "id": "222-r1",
+    "format": "a",
+    "timeLimit": 6000,
+    "cumulative": false,
+    "advancementCondition": {
+     "type": "ranking",
+     "level": 14
+    }
+   },
+   {
+    "id": "222-r2",
+    "format": "a",
+    "timeLimit": 6000,
+    "cumulative": false,
+    "advancementCondition": null
+   }
+  ]
+ },
+ {
+  "id": "pyram",
+  "rounds": [
+   {
+    "id": "pyram-r1",
+    "format": "a",
+    "timeLimit": 6000,
+    "cumulative": false,
+    "advancementCondition": {
+     "type": "ranking",
+     "level": 14
+    }
+   },
+   {
+    "id": "pyram-r2",
+    "format": "a",
+    "timeLimit": 6000,
+    "cumulative": false,
+    "advancementCondition": null
+   }
+  ]
+ },
+ {
+  "id": "333",
+  "rounds": [
+   {
+    "id": "333-r1",
+    "format": "a",
+    "timeLimit": 18000,
+    "cumulative": false,
+    "advancementCondition": {
+     "type": "percent",
+     "level": 75
+    }
+   },
+   {
+    "id": "333-r2",
+    "format": "a",
+    "timeLimit": 6000,
+    "cumulative": false,
+    "advancementCondition": {
+     "type": "ranking",
+     "level": 14
+    }
+   },
+   {
+    "id": "333-r3",
+    "format": "a",
+    "timeLimit": 6000,
+    "cumulative": false,
+    "advancementCondition": null
+   }
+  ]
+ }
+]

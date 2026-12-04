@@ -537,20 +537,29 @@ const CONFIG = {
 };
 
 const DATA = JSON.parse(document.getElementById("cfl-data").textContent);
+/* profil ligi: domyślnie CFL; build innej ligi (np. build_gls.py) wstawia DATA.profile z własną konfiguracją,
+   tabelą punktów, kategoriami i harmonogramem finału. Ten sam kod obsługuje obie ligi. */
+const LG = Object.assign({id:"cfl", short:"CFL", finalId:"CFLFinalStrykow2026", finalName:"CFL Final Stryków 2026", theme:"gold", dayBreak:15}, DATA.profile||{});
+if(LG.config) Object.assign(CONFIG, LG.config);
+const IS_GLS = LG.id==="gls";
 const BASE = [0,100,95,90,85,80,76,72,68,64,60,57,54,51,49,47].concat(Array.from({length:45},(_,i)=>45-i));
 const CAT = [0,40,30,25,20,18,16,14,13,12,11,10,9,8,7,6,5,4,3,2,1];
-const LEAGUE = ["333","222","444","333bf","333oh","clock","minx","pyram","skewb"];
+const LEAGUE = LG.league || ["333","222","444","333bf","333oh","clock","minx","pyram","skewb"];
 const ST_KEY = {"333":"1_1","222":"1_2","444":"1_3","333bf":"1_7","333oh":"1_9",clock:"1_10",minx:"1_11",pyram:"1_12",skewb:"1_13"};
-const CATS = {lodzkie:{name:"Łódzkie",key:"2_0"}, kobiety:{name:"Kobiety",key:"3_0"}, seniorzy:{name:"Seniorzy",key:"4_0"}};
+const CATS = LG.cats || {lodzkie:{name:"Łódzkie",key:"2_0"}, kobiety:{name:"Kobiety",key:"3_0"}, seniorzy:{name:"Seniorzy",key:"4_0"}};
+const CAT0 = Object.keys(CATS)[0];
+/* punktacja GLS 2026: miejsce → punkty (1:200 … 20:81, potem co 1, 100. = 1) */
+const GLS_PTS = [0,200,185,170,160,150,140,130,120,110,100,98,96,94,92,90,88,86,84,82,81].concat(Array.from({length:80},(_,i)=>80-i));
+const glsPts = pl => pl>=1 && pl<GLS_PTS.length ? GLS_PTS[pl] : 0;
 const PRIZE = {open:[1100,900,800,700,600,550,500,450,400,350], ev:[175,150,120], cat:[325,220,170]};
 const EV_NAME = {"333":"3x3x3","222":"2x2x2","444":"4x4x4","555":"5x5x5","666":"6x6x6","777":"7x7x7","333bf":"3x3x3 BLD","333oh":"3x3x3 OH",clock:"Clock",minx:"Megaminx",pyram:"Pyraminx",skewb:"Skewb",sq1:"Square-1","333fm":"3x3x3 FMC","444bf":"4x4x4 BLD","555bf":"5x5x5 BLD","333mbf":"Multi-BLD"};
 /* kolejność rund wg harmonogramu finału (sobota, potem niedziela) — używana w demo i do wyboru rund na slajdach */
-const SCHEDULE = ["pyram-1","minx-1","clock-1","skewb-1","444-1","pyram-2","minx-2","clock-2","skewb-2","444-2","pyram-3","minx-3","skewb-3","444-3","clock-3",
+const SCHEDULE = LG.schedule || ["pyram-1","minx-1","clock-1","skewb-1","444-1","pyram-2","minx-2","clock-2","skewb-2","444-2","pyram-3","minx-3","skewb-3","444-3","clock-3",
                   "333oh-1","333bf-1","333-1","222-1","333oh-2","333bf-2","333-2","222-2","333oh-3","333bf-3","333-3","222-3"];
 
 /* ---------- ustawienia (localStorage tylko jako wygoda) ---------- */
 /* link z ustawieniami: ?u=<base64url(JSON)> — ustawienia z linku mają pierwszeństwo nad localStorage tej przeglądarki */
-const PUBLIC_URL = "https://kbober99.github.io/cf-live/";
+const PUBLIC_URL = LG.publicUrl || "https://kbober99.github.io/cf-live/";
 const LINK = (()=>{ try{
   const m = location.search.match(/[?&]u=([^&#]+)/); if(!m) return null;
   const b = atob(decodeURIComponent(m[1]).replace(/-/g,"+").replace(/_/g,"/"));
@@ -598,7 +607,7 @@ const S = {
   prevTotals: {}, roundCache: {}, liveId: {}, timer: null, showAll: {}
 };
 const compCfg = () => cfg.competitions.find(c=>c.wcaId===S.compId) || cfg.competitions[0];
-const FINAL_ID = "CFLFinalStrykow2026";
+const FINAL_ID = LG.finalId;
 const isFinalComp = () => (S.comp && S.comp.demo) || compCfg().wcaId===FINAL_ID;
 /* kolejność rund: w finale stały harmonogram, na innych zawodach godziny z WCA Live (albo kolejność konkurencji) */
 let ROK = {c:null, k:null};
@@ -814,7 +823,7 @@ function simulateDemo(seed){
       const format = {id:fmt, n:nAtt, sortBy: fmt==="a"||fmt==="m" ? "average" : "best"};
       const rd = {format, cutoff:rc.cutoff||null, adv:rc.advancementCondition||null, tl:rc.timeLimit??null, cumulative:!!rc.cumulative, last: ri===e.rounds.length-1};
       const results = simRound(e.id, rd, people, null, rnd, gauss);
-      results.forEach(r=>{ const p=byKey.get(r.key); r.wcaId = p && !/^NOWY/.test(p.id) ? p.id : null; r.country="PL"; r.advancing=false;
+      results.forEach(r=>{ const p=byKey.get(r.key); r.wcaId = p && !/^(NOWY|NOID_)/.test(p.id) ? p.id : null; r.country="PL"; r.advancing=false;
         const k=e.id+"|"+r.key; if(!(k in pbs)){ const m=getModel(r.key,e.id); pbs[k]= m&&m.n ? m.pb : Infinity; }
         r.srec = null; if(r.best>0 && r.best<pbs[k]){ r.srec="PR"; pbs[k]=r.best; }
         const ka="a|"+k; if(!(ka in pbs)){ const pa = p && DATA.pbavg && DATA.pbavg[p.id]; pbs[ka] = pa && pa[e.id] ? pa[e.id] : Infinity; }   // PB średniej z WCA
@@ -851,13 +860,14 @@ function demoSnapshot(step){
     return {id:r.id, key:r.key, number:r.number, count:r.count, name:roundName(r.number,r.count), format:r.format, cutoff:r.cutoff, adv:r.adv,
             open, finished, results, numEntered:results.filter(x=>x.attempts.length).length};
   })}));
-  return {wcaId:"CFLFinalStrykow2026", name:"CFL Final Stryków 2026", events, demo:true, competitors:DATA.roster.map(p=>aliasKey(p.name))};
+  return {wcaId:FINAL_ID, name:LG.finalName, events, demo:true, competitors:DATA.roster.map(p=>aliasKey(p.name))};
 }
 function demoStageLabel(step){
   if(step>=DEMO_MAX) return "Zawody zakończone";
-  const st = DEMO_STEPS[step], [e,n] = SCHEDULE[st.idx].split("-"), day = st.idx<15?"Sobota":"Niedziela";
+  const st = DEMO_STEPS[step], [e,n] = SCHEDULE[st.idx].split("-"), day = st.idx<LG.dayBreak?"Sobota":"Niedziela";
   const what = n==="1" ? (st.sub ? `wpisane grupy G1${st.sub>1?"–G"+st.sub:""} z ${st.of}` : "start, grupa G1") : "start rundy";
-  return `${day}: ${evName(e)} ${roundName(+n,3)} (${what})`;
+  const rc = (DATA.rounds.find(x=>x.id===e)||{rounds:[0,0,0]}).rounds.length;
+  return `${day}: ${evName(e)} ${roundName(+n,rc)} (${what})`;
 }
 
 /* ---------- WCA Live: GraphQL ---------- */
@@ -943,10 +953,14 @@ async function loadLive(full){
 /* =====================================================================
    SILNIK PUNKTACJI CFL (port model/cfl_points.py, wersja „na żywo”)
    ===================================================================== */
+/* GLS (profil "gls"): za każdą konkurencję punkty wg miejsca końcowego (GLS_PTS), bez bonusów;
+   0 pkt tylko gdy najlepszy wynik w R1 to DNF (oblany cutoff z ważnym singlem liczy się normalnie, Krzysztof 1.12);
+   awans bez udanej próby w kolejnej rundzie = miejsce WCA w tej rundzie (jak liczy gls.pawelduraj.dev);
+   Seniorzy: tylko 3x3, miejsce wśród seniorów → GLS_PTS. Remisy: wspólne miejsce. */
 function computeCFL(comp, light){
   const st = DATA.standings, nEv = comp.events.length;
   const P = new Map();
-  const getP = (key,name,wcaId) => { if(!P.has(key)) P.set(key,{key,name,wcaId,ev:{},coef:0,cat:{lodzkie:0,kobiety:0,seniorzy:0},catS:{lodzkie:0,kobiety:0,seniorzy:0},catEv:{},coefS:0}); return P.get(key); };
+  const getP = (key,name,wcaId) => { if(!P.has(key)) P.set(key,{key,name,wcaId,ev:{},coef:0,cat:Object.fromEntries(Object.keys(CATS).map(c=>[c,0])),catS:Object.fromEntries(Object.keys(CATS).map(c=>[c,0])),catEv:{},coefS:0}); return P.get(key); };
   const members = {};
   for(const c in CATS){ members[c] = new Set((st[CATS[c].key]||[]).map(r=>norm(r[0])).concat((cfg.extraMembers[c]||[]).map(norm))); }
   for(const ev of comp.events){
@@ -968,12 +982,13 @@ function computeCFL(comp, light){
       let place=0, succLast=false, rankLast=null;
       if(eff>=0 && per[0]){
         const x = per[eff]; succLast = x.best>0; rankLast = x.ranking;
-        place = succLast ? x.ranking : (eff>0 ? n[eff] : 0);
+        if(IS_GLS) place = per.slice(0,eff+1).some(y=>y && y.best>0) ? (x.ranking || n[eff]) : 0;
+        else place = succLast ? x.ranking : (eff>0 ? n[eff] : 0);
       }
-      const base = place>=1 && place<=60 ? BASE[place] : 0;
-      const r1 = per[0] && per[0].best>0 && per[0].ranking<=10 ? 11-per[0].ranking : 0;
+      const base = IS_GLS ? glsPts(place) : place>=1 && place<=60 ? BASE[place] : 0;
+      const r1 = !IS_GLS && per[0] && per[0].best>0 && per[0].ranking<=10 ? 11-per[0].ranking : 0;
       const myBest = Math.min(...per.filter(x=>x&&x.best>0).map(x=>x.best), Infinity);
-      const single = myBest<Infinity && myBest===gmin ? 5 : 0;
+      const single = !IS_GLS && myBest<Infinity && myBest===gmin ? 5 : 0;
       let beaten=0, poss=0, anyS=false;
       R.forEach((r,i)=>{
         if(!started[i]) return;
@@ -981,13 +996,13 @@ function computeCFL(comp, light){
         if(x){ if(!x.attempts.length && !r.finished) return; poss += n[i]-1; if(x.best>0){ beaten += n[i]-x.ranking; anyS=true; } }
         else poss += n[i];
       });
-      const coef = per[0] && anyS && poss>0 ? beaten/poss : 0;
+      const coef = !IS_GLS && per[0] && anyS && poss>0 ? beaten/poss : 0;
       // bonus ogólny „pewny”: pokonani tylko w zakończonych rundach, mianownik = wszystkie rundy konkurencji
       // (rozmiar przyszłej rundy = maksymalna liczba awansujących), więc wartość tylko rośnie
       let beatenS=0, possAll=0, anySS=false;
       R.forEach((r,i)=>{ const x=per[i]; possAll += x ? estN[i]-1 : estN[i];
         if(r.finished && x && x.best>0){ beatenS += n[i]-x.ranking; anySS=true; } });
-      const coefS = per[0] && anySS && possAll>0 ? beatenS/possAll : 0;
+      const coefS = !IS_GLS && per[0] && anySS && possAll>0 ? beatenS/possAll : 0;
       let L=-1; per.forEach((x,i)=>{ if(x) L=i; });
       let alive = true;
       if(L>=0){ const rl=R[L];
@@ -1000,7 +1015,7 @@ function computeCFL(comp, light){
       if(!alive) bound = place;
       else if(L>0) bound = (R[L].finished && per[L].advancing && L+1<R.length) ? R[L].results.filter(y=>y.advancing).length : n[L];
       else if(L===0 && per[0].best>0) bound = (R[0].finished && per[0].advancing && R.length>1) ? R[0].results.filter(y=>y.advancing).length : n[0];
-      const baseS = !alive ? base : (bound>=1 && bound<=60 ? BASE[bound] : 0);
+      const baseS = !alive ? base : IS_GLS ? glsPts(bound) : (bound>=1 && bound<=60 ? BASE[bound] : 0);
       const r1S = R[0].finished ? r1 : 0, singleS = R[R.length-1].finished ? single : 0;
       const e = {place, base, r1, single, coef, pts:base+r1+single, eff, waiting, notYet, succLast, alive,
                  stageS: eff>=0 ? rShort(eff+1, R.length) : (pending>=0 ? rShort(pending+1, R.length) : ""),
@@ -1011,16 +1026,17 @@ function computeCFL(comp, light){
       p.ev[ev.id] = e; p.coef += coef; p.coefS = (p.coefS||0) + coefS; rows.push([k,e]);
     }
     for(const c in CATS){
+      if(CATS[c].events && !CATS[c].events.includes(ev.id)) continue;   // GLS Seniorzy: tylko 3x3
       const mem = rows.filter(([k,e])=>members[c].has(k) && e.place>0);
       const memAll = rows.filter(([k])=>members[c].has(k));
       mem.forEach(([k,e])=>{
         const pos = 1 + mem.filter(([,o])=>o.place<e.place).length;
         // +10 za udaną próbę w konkurencji: awans do kolejnej rundy oznacza udaną próbę, więc bonus należy się od razu
-        const pts = (CAT[pos]||0) + (e.anySucc ? 10 : 0);
+        const pts = IS_GLS ? glsPts(pos) : (CAT[pos]||0) + (e.anySucc ? 10 : 0);
         // pewne: odpadł = wynik ostateczny; gra dalej = najgorsza możliwa pozycja w kategorii, bez bonusu +10
         let ptsS = 0;
         if(!e.alive) ptsS = pts;
-        else if(e.bound>0){ const posW = 1 + memAll.filter(([k2,o])=>k2!==k && (o.alive || (o.place>0 && o.place<e.bound))).length; ptsS = (CAT[posW]||0) + (e.anySucc ? 10 : 0); }
+        else if(e.bound>0){ const posW = 1 + memAll.filter(([k2,o])=>k2!==k && (o.alive || (o.place>0 && o.place<e.bound))).length; ptsS = IS_GLS ? glsPts(posW) : (CAT[posW]||0) + (e.anySucc ? 10 : 0); }
         const p = P.get(k); p.cat[c] += pts; p.catS[c] += ptsS; (p.catEv[c] = p.catEv[c]||{})[ev.id] = {pos, pts, ptsS};
       });
     }
@@ -1042,13 +1058,14 @@ function computeCFL(comp, light){
   const start = buildStart(comp);
   // maksymalny możliwy przyrost punktów do końca zawodów (górne oszacowanie)
   const remEv = (key, id) => { const p=P.get(key), e=p&&p.ev[id];
-    if(e) return e.alive ? Math.max(0,115-(SURE()?e.ptsS:e.pts)) : 0;
-    return start.ev[id] && start.ev[id].has(key) ? 115 : 0; };
+    const MX = IS_GLS ? 200 : 115;
+    if(e) return e.alive ? Math.max(0,MX-(SURE()?e.ptsS:e.pts)) : 0;
+    return start.ev[id] && start.ev[id].has(key) ? MX : 0; };
   const aliveEv = (key, id) => { const p=P.get(key), e=p&&p.ev[id]; return e ? e.alive : !!(start.ev[id] && start.ev[id].has(key)); };
   const rem = {
-    open: key => comp.events.reduce((a,ev)=>a+remEv(key,ev.id),0) + Math.floor(100*comp.events.filter(ev=>aliveEv(key,ev.id)).length/Math.max(nEv,1)),
+    open: key => comp.events.reduce((a,ev)=>a+remEv(key,ev.id),0) + (IS_GLS ? 0 : Math.floor(100*comp.events.filter(ev=>aliveEv(key,ev.id)).length/Math.max(nEv,1))),
     ev: (key,id) => remEv(key,id),
-    cat: (key,c) => comp.events.reduce((a,ev)=>{ if(!aliveEv(key,ev.id)) return a; const p=P.get(key); const ce=p&&p.catEv[c]&&p.catEv[c][ev.id]; const got=ce?(SURE()?ce.ptsS:ce.pts):0; return a+Math.max(0,50-got); },0)
+    cat: (key,c) => comp.events.reduce((a,ev)=>{ if(!aliveEv(key,ev.id) || (CATS[c].events && !CATS[c].events.includes(ev.id))) return a; const p=P.get(key); const ce=p&&p.catEv[c]&&p.catEv[c][ev.id]; const got=ce?(SURE()?ce.ptsS:ce.pts):0; return a+Math.max(0,(IS_GLS?200:50)-got); },0)
   };
   const ctx = {start, rem, aliveEv, evIds: comp.events.map(e=>e.id)};
   const tables = {
@@ -1063,7 +1080,7 @@ function computeCFL(comp, light){
 }
 function buildStart(comp){
   const all = new Set(comp.competitors||[]); const ev = {};
-  const isFinal = comp.wcaId==="CFLFinalStrykow2026";
+  const isFinal = comp.wcaId===FINAL_ID;
   for(const e of comp.events){
     const r1 = e.rounds[0];
     if(r1 && r1.results.length) ev[e.id] = new Set(r1.results.map(x=>x.key));
@@ -1115,9 +1132,9 @@ function buildTable(season, P, finFn, includeFn, prizes, evId, cat, ctx){
   // remisy punktowe: punkty bazowe, potem liczba 1., 2., 3., 4.… miejsc (sezon CFL 2026 + finał na żywo)
   const tbEv = evId ? [evId] : LEAGUE;
   rows.forEach(r=>{ r.tbPre = tbVec(r.key, null, tbEv); r.tb = tbVec(r.key, P, tbEv, SURE()); });
-  const better = (o,r,f,t) => o[f]>r[f] || (o[f]===r[f] && tbCmp(o[t],r[t])>0);
+  const better = (o,r,f,t) => o[f]>r[f] || (!IS_GLS && o[f]===r[f] && tbCmp(o[t],r[t])>0);
   rows.forEach(r=>{ r.preRank = 1 + rows.filter(o=>better(o,r,"pre","tbPre")).length; r.rank = 1 + rows.filter(o=>better(o,r,"total","tb")).length;
-    r.tbUsed = rows.some(o=>o!==r && o.total===r.total && o.rank!==r.rank); });
+    r.tbUsed = !IS_GLS && rows.some(o=>o!==r && o.total===r.total && o.rank!==r.rank); });
   rows.sort((a,b)=>a.rank-b.rank || b.fin-a.fin || a.name.localeCompare(b.name,"pl"));
   rows.forEach(r=>{
     const tied = rows.filter(o=>o.rank===r.rank).length;
@@ -1293,7 +1310,7 @@ function chanceChart(d, slide){
   let g = "";
   const yt = big ? [0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1] : [0,0.5,1];
   yt.forEach(v=>{ g += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-6}" y="${Y(v)+fs*0.35}" class="yl" font-size="${fs}">${Math.round(v*100)}%</text>`; });
-  const isFinal = compCfg().wcaId==="CFLFinalStrykow2026";
+  const isFinal = compCfg().wcaId===FINAL_ID;
   if(big){
     // oś X: każda runda w kolejności harmonogramu
     const ord = schedIdx;
@@ -1481,7 +1498,7 @@ function renderChrome(){
   const cc = compCfg();
   $("#compSel").innerHTML = cfg.competitions.map(c=>`<option value="${esc(c.wcaId)}"${c.wcaId===S.compId?" selected":""}>${esc(c.name)}</option>`).join("");
   const r = route(), league = cc.league;
-  const tabs = [["wyniki","Wyniki"]].concat(bdCfg().on?[["tablica","Tablica"]]:[]).concat(league?[["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]]:[]).concat(LINK && LINK.na ? [] : [["admin","Admin"]]);
+  const tabs = [["wyniki","Wyniki"]].concat(bdCfg().on?[["tablica","Tablica"]]:[]).concat(league?(IS_GLS?[["open","Generalka OPEN"],["kat",Object.keys(CATS).length===1?CATS[CAT0].name:"Kategorie"]].concat((cfg.duels||[]).length?[["pojedynki","Pojedynki"]]:[]):[["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]]):[]).concat(LINK && LINK.na ? [] : [["admin","Admin"]]);
   $("#tabs").innerHTML = tabs.map(([h,l])=>`<a href="#${h}" class="${(r===h||r.startsWith(h+"-")||(h==="wyniki"&&r.startsWith("runda-")))?"on":""}">${l}</a>`).join("")
     + `<a href="#slajdy" class="slides-link">▶ Slajdy</a>`;
   const pill = S.source==="demo" ? `<span class="pill demo">Demo · symulacja</span>`
@@ -1489,7 +1506,7 @@ function renderChrome(){
   $("#srcPill").innerHTML = pill;
   $("#updTxt").textContent = S.updated ? "aktualizacja "+S.updated.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",second:"2-digit"}) : (S.loading?"ładowanie…":"");
   $("#srcBtn").textContent = S.source==="demo" ? "Przełącz na WCA Live" : "Przełącz na demo";
-  $("#srcBtn").hidden = !(cc.wcaId==="CFLFinalStrykow2026");
+  $("#srcBtn").hidden = !(cc.wcaId===FINAL_ID);
   if(S.source==="demo"){
     $("#demobar").innerHTML = `<div class="demobar"><div class="wrap">
       <strong>Tryb demo</strong><span>Wyniki są <b>symulowane</b> modelem z dashboardu symulacji (KDE na czasach z WCA). To nie są prawdziwe wyniki CFL FINAL.</span>
@@ -1505,9 +1522,13 @@ function renderChrome(){
 const THEMES = { cf: [["--m1:#D4AF37","--m1:#E3B341"],["#D4AF37","#E4407A"],["rgba(212,175,55,","rgba(228,64,122,"],["#E6C352","#F06A98"],["#E2C25A","#F06A98"],
   ["#0A0A0A","#100E28"],["#000000","#0B0A1F"],[/#000(?![0-9A-Fa-f])/g,"#0B0A1F"],["#050505","#0B0A1F"],["#141414","#1B1942"],["#1D1C1A","#24214E"],["#2C2A25","#35325F"],
   ["#F3EFE6","#F8F6F6"],["#A39E92","#A9A6C8"],["rgba(243,239,230,","rgba(248,246,246,"],["#B9B3A6","#B6B3D2"]] };
+/* GLS: głęboki morski granat (fala z logo) + pomarańcz słońca jako akcent */
+THEMES.gls = [["--m1:#D4AF37","--m1:#F5922F"],["#D4AF37","#F5922F"],["rgba(212,175,55,","rgba(245,146,47,"],["#E6C352","#F7B24A"],["#E2C25A","#F7B24A"],
+  ["#0A0A0A","#0A2030"],["#000000","#071824"],[/#000(?![0-9A-Fa-f])/g,"#071824"],["#050505","#071824"],["#141414","#11303F"],["#1D1C1A","#173A4C"],["#2C2A25","#24506A"],
+  ["#F3EFE6","#F1F6F8"],["#A39E92","#9DB8C6"],["rgba(243,239,230,","rgba(241,246,248,"],["#B9B3A6","#B5CCD6"]];
 let THEME_CUR = "gold", THEME_CSS0 = null;
 function applyTheme(){
-  const cc = compCfg(), t = cc.theme || (isFinalComp() ? "gold" : "cf");
+  const cc = compCfg(), t = cc.theme || (isFinalComp() ? LG.theme : "cf");
   if(t===THEME_CUR) return; const st = document.querySelector("style"); if(!st) return;
   if(THEME_CSS0==null) THEME_CSS0 = st.textContent;
   let css = THEME_CSS0; (THEMES[t]||[]).forEach(([a,b])=>{ css = typeof a==="string" ? css.split(a).join(b) : css.replace(a,b); });
@@ -1534,7 +1555,7 @@ function render(){
   else if(r==="open") main.innerHTML = errTop + viewOpen();
   else if(r==="liga" || r.startsWith("liga-")) main.innerHTML = errTop + viewLeague(r.slice(5) || S.cfl.leagueEvents[0]);
   else if(r==="pojedynki" || r.startsWith("pojedynki-")) main.innerHTML = errTop + viewDuels();
-  else if(r==="kat" || r.startsWith("kat-")) main.innerHTML = errTop + viewCat(r.slice(4) || "lodzkie");
+  else if(r==="kat" || r.startsWith("kat-")) main.innerHTML = errTop + viewCat(r.slice(4) || CAT0);
   else main.innerHTML = errTop + viewOverview();
   bindNames();
 }
@@ -1626,9 +1647,11 @@ function classTable(id, rows, kind, opts={}){
   const prev = S.prevTotals[id] || {}; const nowT = {};
   const visible = rows.slice(0, limit);
   let h = `<table><thead><tr><th>Msc</th><th title="Zmiana względem klasyfikacji przed CFL FINAL">±</th><th class="l">Zawodnik</th><th title="${SURE()?"Tryb: punkty pewne (już zagwarantowane). Mały dopisek = prognoza.":"Tryb: prognoza (gdyby zawody skończyły się teraz). Mały dopisek = pewne minimum."}">CFL FINAL${SURE()?" · pewne":""}</th><th class="tot2">Razem</th><th${kind==="cat"?' class="c"':""}>Przed CFL FINAL</th>`;
-  if(kind==="open") h += `<th class="hide-s" title="Punkty bazowe za miejsca">Baza</th><th class="hide-s" title="Bonus za top 10 w 1. rundzie">R1</th><th class="hide-s" title="Najlepsze ułożenie zawodów">Single</th><th class="hide-s" title="Bonus ogólny (współczynnik pokonanych)">Ogólny</th>`;
+  const glsEvs = IS_GLS && kind==="open" ? S.cfl.leagueEvents : [];
+  if(glsEvs.length) h += glsEvs.map((e,k)=>`<th class="hide-s ce${k?"":" sep"}" title="${esc(evName(e))}">${evIcon(e,"th")}</th>`).join("");
+  else if(kind==="open") h += `<th class="hide-s" title="Punkty bazowe za miejsca">Baza</th><th class="hide-s" title="Bonus za top 10 w 1. rundzie">R1</th><th class="hide-s" title="Najlepsze ułożenie zawodów">Single</th><th class="hide-s" title="Bonus ogólny (współczynnik pokonanych)">Ogólny</th>`;
   if(kind==="ev") h += `<th class="hide-s">Etap</th><th class="hide-s">Msc</th><th class="hide-s">Baza</th><th class="hide-s">R1</th><th class="hide-s">Single</th>`;
-  const catEvs = kind==="cat" ? S.cfl.leagueEvents : [];
+  const catEvs = kind==="cat" ? S.cfl.leagueEvents.filter(e=>{ const c=CATS[id.slice(4)]; return !(c && c.events) || c.events.includes(e); }) : [];
   if(kind==="cat") h += catEvs.map((e,k)=>`<th class="hide-s ce${k?"":" sep"}" title="${esc(evName(e))}">${evIcon(e,"th")}</th>`).join("");
   h += `</tr></thead><tbody>`;
   rows.forEach(r=>nowT[r.key]=r.total);
@@ -1638,7 +1661,9 @@ function classTable(id, rows, kind, opts={}){
     const p = r.p;
     h += `<tr class="${cls}"><td class="pos"${r.tbUsed?` title="${esc(tbTitle(r))}"`:""}>${posCell(r.rank)}${r.tbUsed?`<sup class="tbm">R</sup>`:""}</td><td>${mvCell(r)}</td><td class="name">${r.p?nameBtn(r):esc(r.name)}${r.atComp?"":`<span class="tag">nie startuje</span>`}${waitTag(r)}${doneTag(r)}</td><td class="fin em">${finCell(r)}</td><td class="big em tot2">${totCell(r)}</td><td class="pre${kind==="cat"?" c":""}">${r.pre}</td>`;
     const sv = SURE();
-    if(kind==="open") h += p ? `<td class="hide-s">${sv?p.baseS:p.base}</td><td class="hide-s">${sv?p.r1S:p.r1}</td><td class="hide-s">${sv?p.singleS:p.single}</td><td class="hide-s">${sv?p.generalS:p.general}</td>` : `<td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td>`;
+    if(glsEvs.length) h += glsEvs.map((e,k)=>{ const pe=p&&p.ev[e]; const al = pe ? pe.alive : (r.atComp && ctxAlive(r.key,e));
+      return `<td class="hide-s ce${k?"":" sep"}${al?" al":""}" title="${esc(evName(e))}${pe&&pe.place?` · ${pe.place}. (${esc(pe.stageS)})`:""}">${pe&&(pe.place||!al)?(sv?pe.ptsS:pe.pts):(al?"·":"")}</td>`; }).join("");
+    else if(kind==="open") h += p ? `<td class="hide-s">${sv?p.baseS:p.base}</td><td class="hide-s">${sv?p.r1S:p.r1}</td><td class="hide-s">${sv?p.singleS:p.single}</td><td class="hide-s">${sv?p.generalS:p.general}</td>` : `<td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td>`;
     if(kind==="ev"){ const e=r.evInfo; h += e ? `<td class="hide-s" title="${esc(e.stage)}">${esc(e.stageS)}${e.live?" ●":""}</td><td class="hide-s">${e.place||"–"}${sv&&e.alive&&e.bound?`<small class="alt" title="Gwarantowane najgorsze miejsce">≤${e.bound}</small>`:""}</td><td class="hide-s">${sv?e.baseS:e.base}</td><td class="hide-s">${sv?e.r1S:e.r1}</td><td class="hide-s">${sv?e.singleS:e.single}</td>` : `<td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td><td class="hide-s"></td>`; }
     if(kind==="cat"){ const ce=r.catInfo||{}; h += catEvs.map((e,k)=>{ const v=ce[e], pe=p&&p.ev[e];
       const al = pe ? pe.alive : (r.atComp && ctxAlive(r.key,e));
@@ -1663,9 +1688,10 @@ function viewLeague(id){
     <div class="chips">${chips}</div><div class="card tblwrap">${classTable("ev-"+id, S.cfl.tables.ev[id], "ev")}</div>`;
 }
 function viewCat(c){
-  if(!CATS[c]) c = "lodzkie";
+  if(!CATS[c]) c = CAT0;
   const chips = Object.entries(CATS).map(([k,v])=>`<a class="chip${k===c?" on":""}" href="#kat-${k}">${v.name}</a>`).join("");
-  return `<h1>Kategoria · ${CATS[c].name}</h1>${progressTxt()}
+  const ce = CATS[c].events;
+  return `<h1>Kategoria · ${CATS[c].name}</h1>${progressTxt(ce && ce.length===1 ? ce[0] : undefined)}
     <div class="chips">${chips}</div><div class="card tblwrap">${classTable("cat-"+c, S.cfl.tables.cat[c], "cat")}</div>`;
 }
 function progressTxt(evId){
@@ -1699,11 +1725,11 @@ function openPerson(key){
   const cats = Object.keys(CATS).filter(c=>S.cfl.members[c].has(key));
   let h = `<div class="dlg-h"><h3>${esc(p.name)}</h3><button type="button" id="dlgClose">Zamknij</button></div><div class="dlg-b">
     <div class="kpis"><div class="kpi"><span>OPEN teraz</span><b>${o?o.rank+".":"–"}</b></div><div class="kpi"><span>Przed CFL FINAL</span><b>${o?o.preRank+".":"–"}</b></div>
-    <div class="kpi"><span>Pkt z CFL FINAL</span><b>+${p.open}</b></div><div class="kpi"><span>Bonus ogólny</span><b>${p.general}</b></div></div>
-    <div class="tblwrap"><table><thead><tr><th class="l">Konkurencja</th><th class="l">Etap</th><th>Msc</th><th>Baza</th><th>R1</th><th>Single</th><th>Wsp.</th><th>Pkt</th>${cats.map(c=>`<th>${CATS[c].name}</th>`).join("")}</tr></thead><tbody>`;
+    <div class="kpi"><span>Pkt z CFL FINAL</span><b>+${p.open}</b></div>${IS_GLS?"":`<div class="kpi"><span>Bonus ogólny</span><b>${p.general}</b></div>`}</div>
+    <div class="tblwrap"><table><thead><tr><th class="l">Konkurencja</th><th class="l">Etap</th><th>Msc</th>${IS_GLS?"":"<th>Baza</th><th>R1</th><th>Single</th><th>Wsp.</th>"}<th>Pkt</th>${cats.map(c=>`<th>${CATS[c].name}</th>`).join("")}</tr></thead><tbody>`;
   for(const ev of S.comp.events){
     const e = p.ev[ev.id]; if(!e) continue;
-    h += `<tr><td class="l"><a href="#liga-${ev.id}">${esc(ev.name)}</a></td><td class="l">${esc(e.stage)}${e.waiting?' <span class="tag wait">czeka</span>':""}</td><td>${e.place||"–"}</td><td>${e.base}</td><td>${e.r1}</td><td>${e.single}</td><td>${e.coef.toFixed(3)}</td><td class="big">${e.pts}</td>
+    h += `<tr><td class="l">${IS_GLS?esc(ev.name):`<a href="#liga-${ev.id}">${esc(ev.name)}</a>`}</td><td class="l">${esc(e.stage)}${e.waiting?' <span class="tag wait">czeka</span>':""}</td><td>${e.place||"–"}</td>${IS_GLS?"":`<td>${e.base}</td><td>${e.r1}</td><td>${e.single}</td><td>${e.coef.toFixed(3)}</td>`}<td class="big">${e.pts}</td>
       ${cats.map(c=>`<td>${p.catEv[c]&&p.catEv[c][ev.id]?p.catEv[c][ev.id].pts:0}</td>`).join("")}</tr>`;
   }
   h += `</tbody></table></div>${p.wcaId?`<p class="small"><a href="https://www.worldcubeassociation.org/persons/${esc(p.wcaId)}" target="_blank" rel="noopener">Profil WCA ${esc(p.wcaId)}</a></p>`:""}</div>`;
@@ -2179,7 +2205,7 @@ function buildSlides(){
     if(SL.types.open){
       for(const [a,b] of [[0,8],[8,16],[16,24]]) out.push({title:"Generalka OPEN", sub:`miejsca ${a+1}–${b} · LIVE`, html:()=>slideClass("open", S.cfl.tables.open, b, a)});
     }
-    if(SL.types.league){
+    if(SL.types.league && !IS_GLS){
       const evs = [...new Set(fr.map(([ev])=>ev.id).filter(id=>S.cfl.tables.ev[id]))];
       for(const id of evs) out.push({title:`Liga · ${evName(id)}`, sub:"klasyfikacja LIVE", html:()=>slideClass("ev", S.cfl.tables.ev[id], 8)});
     }
@@ -2449,7 +2475,7 @@ async function refresh(full){
 }
 function chooseSource(){
   const cc = compCfg();
-  if(cc.wcaId!=="CFLFinalStrykow2026") return "live";
+  if(cc.wcaId!==FINAL_ID) return "live";
   const saved = LS.get("src:"+cc.wcaId, null);
   if(saved) return saved;
   return (cc.start && new Date() < new Date(cc.start+"T00:00:00")) ? "demo" : "live";

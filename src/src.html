@@ -1380,6 +1380,8 @@ function duelTable(cfl, t){
   return {rows:[], kind:"?", evIds:[], short:t};
 }
 function placesTxt(pl){ const n={2:"srebro",3:"brąz"};
+  if(IS_GLS){ if(pl.length===1) return `${pl[0]}. miejsce`; if(pl.join()==="1,2,3") return "podium";
+    const c = pl.every((p,i)=>!i || p===pl[i-1]+1); return c ? `miejsca ${pl[0]}–${pl[pl.length-1]}` : pl.map(p=>p+".").join(", ")+" miejsce"; }
   if(pl.length===1) return n[pl[0]] || `${pl[0]}. miejsce`;
   return pl.map(p=>n[p]||p+". miejsce").join(" i "); }
 const duelKey = d => d.table+"|"+d.places.join(",");
@@ -1477,7 +1479,7 @@ function duelCard(d, slide){
   const people = `<div class="people" style="--n:${d.people.length}">${ppl}</div>`;
   const chart = chanceChart(d, slide);
   if(slide) return `<div class="dslide${ev.rows>4?" dense":""}">${people}${chartFitsSlide(d, ev.rows)?chart:""}${tbl}${note}</div>`;
-  return `<div class="card duel"><div class="duel-h"><h3>${esc(d.T.short)} · ${esc(placesTxt(d.places))}</h3>${badge}</div>${people}${chart}${tbl}${note}</div>`;
+  return `<div class="card duel${IS_GLS && d.people.length>2?" wide":""}"><div class="duel-h"><h3>${esc(d.T.short)} · ${esc(placesTxt(d.places))}</h3>${badge}</div>${people}${chart}${tbl}${note}</div>`;
 }
 function viewDuels(){
   const ds = S.cfl.duels;
@@ -1576,6 +1578,7 @@ td.big.em{color:var(--fg)}
 :is(#slides,#rmScr,.bd-page:fullscreen,html.screen) :is(.bd-r .rt,.bd-feed .ft){color:#0A1A24}
 :is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r.hit{animation-name:bdhitD}
 .bd-page:fullscreen h1{color:#fff}
+.card.duel.wide{grid-column:1/-1}
 @keyframes bdhitD{0%{background-color:#4A1219}70%{background-color:#2A0D12}}
 #slides .s-logo img{height:4.2vh;width:4.2vh;display:block}
 #slides .s-logo b{background:none;color:#F5922F;padding:0}

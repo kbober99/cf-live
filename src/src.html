@@ -1294,7 +1294,7 @@ function chartWrap(d, g, W, H, slide, big){
   const legend = d.people.map((x,pi)=>`<span><i style="background:${CH_COLORS[pi%CH_COLORS.length]}"></i>${esc(shortName(x.r.name, true, 9))}</span>`).join("") + (d.places.length>1?`<span class="lg2">ciągła: ${PL_WORD[d.places[0]]||d.places[0]+"."} · przerywana: ${PL_WORD[d.places[1]]||d.places[1]+"."}</span>`:"");
   return `<div class="chch${slide?" sl":""}${big?" big":""}"><div class="chlg">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Szanse w czasie">${g}</svg></div>`;
 }
-const CH_COLORS = ["#D4AF37","#F2F2F2","#8FA3B8","#C8743A","#7C6A3A","#B9B3A6"];
+const CH_COLORS = IS_GLS ? ["#2A9DB5","#F5922F","#8E6CC9","#2FA36B","#D9465A","#7C8C96"] : ["#D4AF37","#F2F2F2","#8FA3B8","#C8743A","#7C6A3A","#B9B3A6"];
 function chanceChart(d, slide){
   if(!chartsOn()) return "";
   if(d.T.kind==="ev") return evChanceChart(d, slide);
@@ -1376,7 +1376,7 @@ function duelTable(cfl, t){
   if(t==="open") return {rows:cfl.tables.open, kind:"open", evIds:cfl.comp.events.map(e=>e.id), short:"Generalka OPEN"};
   const [k,id] = t.split(":");
   if(k==="ev") return {rows:cfl.tables.ev[id]||[], kind:"ev", evIds:[id], short:evName(id)};
-  if(k==="cat") return {rows:cfl.tables.cat[id]||[], kind:"cat", cat:id, evIds:cfl.comp.events.map(e=>e.id), short:CATS[id]?CATS[id].name:id};
+  if(k==="cat") return {rows:cfl.tables.cat[id]||[], kind:"cat", cat:id, evIds:cfl.comp.events.map(e=>e.id).filter(e=>!(CATS[id]&&CATS[id].events) || CATS[id].events.includes(e)), short:CATS[id]?CATS[id].name:id};
   return {rows:[], kind:"?", evIds:[], short:t};
 }
 function placesTxt(pl){ const n={2:"srebro",3:"brąz"};
@@ -1433,7 +1433,7 @@ function duelEvRows(d){
     const sv = SURE(), ce = cat && p.catEv[cat] && p.catEv[cat][id];
     const pts = cat ? (ce ? (sv?ce.ptsS:ce.pts) : 0) : (sv?e.ptsS:e.pts);
     return `<td class="dc${al?" alive":""}"><span class="cell g3">${plBadge(e.place)}<span class="stg" title="${esc(e.stage)}">${esc(e.stageS)}${al?" ●":""}</span><span class="ptsb">${pts}</span></span></td>`; }).join("")}</tr>`).join("");
-  if(!cat) html += `<tr><td class="l rlab">Bonus ogólny</td>${d.people.map(x=>`<td class="dc"><span class="cell"><span class="ptsb">${x.r.p?(SURE()?x.r.p.generalS:x.r.p.general):0}</span></span></td>`).join("")}</tr>`;
+  if(!cat && !IS_GLS) html += `<tr><td class="l rlab">Bonus ogólny</td>${d.people.map(x=>`<td class="dc"><span class="cell"><span class="ptsb">${x.r.p?(SURE()?x.r.p.generalS:x.r.p.general):0}</span></span></td>`).join("")}</tr>`;
   html += `<tr class="sum"><td class="l rlab">Punkty CFL FINAL</td>${d.people.map(x=>`<td class="dc"><span class="cell"><span class="ptsb big">+${x.r.fin}</span>${altSmall(x.r, x.r.alt, "+")}</span></td>`).join("")}</tr>`;
   return {rows:evs.length+2, head:"Konkurencja", html, foot:`Miejsce${cat?" (OPEN)":""} w ostatniej rozegranej rundzie (R1, SF, F) i zdobyte punkty${cat?" kategorii":""}. ● = nadal w grze.`};
 }
@@ -1482,7 +1482,7 @@ function duelCard(d, slide){
 function viewDuels(){
   const ds = S.cfl.duels;
   const groups = [...new Set(ds.map(d=>d.group||""))];
-  return `<h1>Pojedynki o miejsca nagradzane</h1>${progressTxt()}
+  return `<h1>${IS_GLS?"Pojedynki o miejsca":"Pojedynki o miejsca nagradzane"}</h1>${progressTxt()}
     ${groups.map(g=>`${g?`<h2>${esc(g)}</h2>`:""}<div class="duels">${ds.filter(d=>(d.group||"")===g).map(d=>duelCard(d)).join("")}</div>`).join('<div style="height:24px"></div>')}
 `;
 }
@@ -1562,15 +1562,20 @@ td.big.em{color:var(--fg)}
 @keyframes bdnew{0%{background:#D42A3C;color:#fff}35%{background:#E35C69;color:#fff}70%{background:rgba(212,42,60,.18);color:var(--fg)}100%{background:transparent}}
 @keyframes bdrec{0%{box-shadow:0 0 0 0 rgba(212,42,60,.9)}100%{box-shadow:0 0 0 .5em rgba(212,42,60,0)}}
 .bd-feed .fi.new{color:#D42A3C}
-/* slajdy i ekran rzutnika: ciemny granat, akcent słońca */
-#slides,#rmScr{--bg:#071824; --surface:#11303F; --surface-2:#173A4C; --fg:#F1F6F8; --muted:#9DB8C6; --line:#24506A; --gold:#F5922F; --on-gold:#0A1A24;
-  --adv:#123A2A; --adv-fg:#7FD9A1; --up:#4CC77F; --down:#FF6B74; color-scheme:dark}
-#slides .bd-r .a.bb,#slides .bd-r .rs,#slides .bd-feed .fi b,#rmScr .bd-r .a.bb,#rmScr .bd-r .rs,#rmScr .bd-feed .fi b{color:#fff}
-#slides .bd-r .a,#rmScr .bd-r .a{color:rgba(241,246,248,.82)}
-#slides .bd-r,#rmScr .bd-r{border-bottom-color:rgba(255,255,255,.09)}
-#slides .bd-hd,#rmScr .bd-hd{border-bottom-color:rgba(255,255,255,.2)}
-#slides .bd-r .rt,#slides .bd-feed .ft,#rmScr .bd-r .rt,#rmScr .bd-feed .ft{color:#0A1A24}
-#slides .bd-r.hit,#rmScr .bd-r.hit{animation-name:bdhitD}
+/* slajdy, ekran rzutnika i Tablica na pełnym ekranie: ciemny granat, akcent słońca */
+#slides,#rmScr,.bd-page:fullscreen,html.screen{--bg:#071824; --surface:#11303F; --surface-2:#173A4C; --fg:#F1F6F8; --muted:#9DB8C6; --line:#24506A; --gold:#F5922F; --on-gold:#0A1A24;
+  --adv:#123A2A; --adv-fg:#7FD9A1; --up:#4CC77F; --down:#FF6B74; color-scheme:dark; color:var(--fg)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) :is(.bd-r .a.bb,.bd-r .rs,.bd-feed .fi b){color:#fff}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r .a{color:rgba(241,246,248,.82)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r .rs .sg{color:rgba(241,246,248,.6)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r .rs.md{color:rgba(241,246,248,.5)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r .a.bwc,:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-feed .fi{color:rgba(241,246,248,.7)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r{border-bottom-color:rgba(255,255,255,.09)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-hd{border-bottom-color:rgba(255,255,255,.2)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r .ch .ct{background:rgba(255,255,255,.1)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) :is(.bd-r .rt,.bd-feed .ft){color:#0A1A24}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r.hit{animation-name:bdhitD}
+.bd-page:fullscreen h1{color:#fff}
 @keyframes bdhitD{0%{background-color:#4A1219}70%{background-color:#2A0D12}}
 #slides .s-logo img{height:4.2vh;width:4.2vh;display:block}
 #slides .s-logo b{background:none;color:#F5922F;padding:0}

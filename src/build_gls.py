@@ -7,6 +7,24 @@ rounds = json.load(open(os.path.join(G, 'rounds.json')))
 SCHED = [("555-1","2026-12-05T09:30"),("333oh-1","2026-12-05T10:50"),("444-1","2026-12-05T12:00"),("555-2","2026-12-05T14:25"),("333oh-2","2026-12-05T14:50"),
          ("skewb-1","2026-12-05T15:15"),("444-2","2026-12-05T16:35"),("skewb-2","2026-12-05T17:00"),("222-1","2026-12-06T09:20"),("pyram-1","2026-12-06T10:40"),
          ("333-1","2026-12-06T12:00"),("333-2","2026-12-06T14:50"),("pyram-2","2026-12-06T16:20"),("222-2","2026-12-06T16:40"),("333-3","2026-12-06T17:00")]
+# pojedynki: najciekawsze walki o miejsca wg symulacji przed finałem (dashboard GLS, 10 000 losowań, 4.12)
+W, F = "Najbardziej wyrównane", "Z wyraźnym faworytem"
+P = lambda n, p: {'name': n, 'pre': p}
+DUELS = [
+    dict(group=W, table='open', places=[6, 7], people=[P('Mateusz Szwugier', '59% 6., 33% 7.'), P('Łukasz Dubicki', '31% 6., 66% 7.')]),
+    dict(group=W, table='open', places=[9, 10], people=[P('Przemysław Rogalski', '65% 9., 35% 10.'), P('Olaf Kuźmiński', '35% 9., 59% 10.')]),
+    dict(group=W, table='ev:444', places=[2, 3], people=[P('Adam Kędziorski', '46% srebra, 42% brązu'), P('Olaf Kuźmiński', '37% srebra, 46% brązu'), P('Teodor Zajder', '16% srebra, 5% brązu')]),
+    dict(group=W, table='ev:222', places=[2], people=[P('Olaf Kuźmiński', '40%'), P('Stefan Zajder', '34%'), P('Teodor Zajder', '11%')]),
+    dict(group=W, table='ev:333', places=[3], people=[P('Adam Kędziorski', '52%'), P('Stefan Zajder', '29%'), P('Igor Ośmiałowski', '11%')]),
+    dict(group=W, table='ev:skewb', places=[1], people=[P('Dominik Szajek', '44%'), P('Olaf Kuźmiński', '17%'), P('Hubert Darłak', '15%'), P('Hubert Seelieb', '8%')]),
+    dict(group=W, table='ev:pyram', places=[1], people=[P('Jakub Hibszer', '56%'), P('Adam Kędziorski', '17%'), P('Olaf Kuźmiński', '9%'), P('Paweł Dominiczak', '9%')]),
+    dict(group=F, table='open', places=[4, 5], people=[P('Hubert Darłak', '86% 4., 12% 5.'), P('Marcin Wawiórko', '13% 4., 78% 5.')]),
+    dict(group=F, table='cat:seniorzy', places=[1], people=[P('Sebastian Kierznikiewicz', '94%'), P('Mateusz Zajder', '13%')]),
+    dict(group=F, table='cat:seniorzy', places=[2, 3], people=[P('Mateusz Zajder', '81% srebra, 6% brązu'), P('Przemysław Kanarski', '13% srebra, 87% brązu')]),
+    dict(group=F, table='ev:333', places=[1], people=[P('Teodor Zajder', '79%'), P('Olaf Kuźmiński', '21%')]),
+    dict(group=F, table='ev:333oh', places=[1], people=[P('Teodor Zajder', '68%'), P('Igor Ośmiałowski', '28%')]),
+    dict(group=F, table='ev:555', places=[3], people=[P('Olaf Kuźmiński', '58%'), P('Teodor Zajder', '14%'), P('Majk Tomas', '11%'), P('Łukasz Dubicki', '10%')]),
+]
 profile = dict(
     id='gls', short='GLS', finalId='GLSGdanskFinal2026', finalName='GLS Gdańsk Final 2026', theme='gls', dayBreak=8,
     league=['333','222','444','555','333oh','pyram','skewb'],
@@ -17,7 +35,7 @@ profile = dict(
             {'wcaId': 'GLSGdanskFinal2026', 'name': 'GLS Gdańsk Final 2026', 'search': 'GLS Gdańsk Final', 'league': True, 'start': '2026-12-05'},
             {'wcaId': 'GLSGdanskVII2026', 'name': 'GLS Gdańsk VII 2026 (test na prawdziwych danych)', 'search': 'GLS Gdańsk VII', 'league': True, 'test': True}],
         schedule={k.replace('-', '-r'): t + ':00+01:00' for k, t in SCHED},
-        extraMembers={'seniorzy': []}, duels=[], boardGroups={}, aliases={}))
+        extraMembers={'seniorzy': []}, duels=DUELS, boardGroups={}, aliases={}))
 # demo: R1 wpisywane grupami (~30 osób), stały podział z kolejności zgłoszeń
 ros = json.load(open(os.path.join(G, 'roster.json')))
 groups = {}

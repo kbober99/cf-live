@@ -383,7 +383,7 @@ tr.sum td{border-top:2px solid var(--line)}
 .bd{--fs:18px;font-size:var(--fs);display:flex;flex-direction:column;min-height:0;height:100%;position:relative}
 .bd-cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0 16px}
 .bd-col{display:grid;min-height:0}
-.bd-hd,.bd-r{display:grid;grid-template-columns:2.2em minmax(0,1fr) repeat(var(--n),3.25em) 4.4em var(--chw);align-items:center;column-gap:.25em;padding:0 .9em}
+.bd-hd,.bd-r{display:grid;grid-template-columns:2.2em minmax(0,1fr) repeat(var(--n),3.25em) 5.2em var(--chw);align-items:center;column-gap:.25em;padding:0 .9em}
 .bd-hd{font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid rgba(255,255,255,.2);padding-bottom:.2em;text-align:center;align-self:end}
 .bd-hd>span,.bd-hd .ch i{font-size:.58em;font-style:normal;font-weight:500;color:var(--muted)}
 .bd-hd .ch.two{font-size:1em;display:grid;grid-template-columns:1fr 1fr;gap:.2em}
@@ -399,6 +399,9 @@ tr.sum td{border-top:2px solid var(--line)}
 .bd-r .nm .st{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;height:1.45em;padding:0 .15em;box-sizing:border-box;font-size:.62em;font-family:var(--head);font-weight:700;border:1px solid currentColor;border-radius:.2em;opacity:.7;line-height:1}
 .bd-r .nm .mv,#slides .bd-r .nm .mv{font-style:normal;font-size:.6em;font-family:var(--head);font-weight:700}
 .bd.narrow .bd-hd,.bd.narrow .bd-r{grid-template-columns:2.2em minmax(0,1fr) 4.4em var(--chw)}
+/* odstęp przed AVG większy niż między próbami 1–5 (Krzysztof 5.12) */
+.bd-r .rs,.bd-hd>.an+span:not(.an){margin-left:.8em}
+.bd.narrow .bd-r .rs,.bd.narrow .bd-hd>span{margin-left:0}
 .bd.narrow .a,.bd.narrow .an{display:none}
 .bd.narrow .bd-col{grid-template-rows:none!important}
 .bd.narrow .bd-r{padding-top:.45em;padding-bottom:.45em}
@@ -809,7 +812,7 @@ function simRest(comp, start, rnd, gauss){
 
 /* ---------- DEMO: symulacja finału na podstawie wyników zawodników z WCA (2025–2026) ---------- */
 function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const DEMO_SEED = 34932;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
+const DEMO_SEED = 535605;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
 let DEMO_FULL = null;
 function simulateDemo(seed){
   const rnd = mulberry(seed), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
@@ -1294,7 +1297,7 @@ function chartWrap(d, g, W, H, slide, big){
   const legend = d.people.map((x,pi)=>`<span><i style="background:${CH_COLORS[pi%CH_COLORS.length]}"></i>${esc(shortName(x.r.name, true, 9))}</span>`).join("") + (d.places.length>1?`<span class="lg2">ciągła: ${PL_WORD[d.places[0]]||d.places[0]+"."} · przerywana: ${PL_WORD[d.places[1]]||d.places[1]+"."}</span>`:"");
   return `<div class="chch${slide?" sl":""}${big?" big":""}"><div class="chlg">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Szanse w czasie">${g}</svg></div>`;
 }
-const CH_COLORS = ["#D4AF37","#F2F2F2","#8FA3B8","#C8743A","#7C6A3A","#B9B3A6"];
+const CH_COLORS = IS_GLS ? ["#2A9DB5","#F5922F","#8E6CC9","#2FA36B","#D9465A","#7C8C96"] : ["#D4AF37","#F2F2F2","#8FA3B8","#C8743A","#7C6A3A","#B9B3A6"];
 function chanceChart(d, slide){
   if(!chartsOn()) return "";
   if(d.T.kind==="ev") return evChanceChart(d, slide);
@@ -1376,10 +1379,12 @@ function duelTable(cfl, t){
   if(t==="open") return {rows:cfl.tables.open, kind:"open", evIds:cfl.comp.events.map(e=>e.id), short:"Generalka OPEN"};
   const [k,id] = t.split(":");
   if(k==="ev") return {rows:cfl.tables.ev[id]||[], kind:"ev", evIds:[id], short:evName(id)};
-  if(k==="cat") return {rows:cfl.tables.cat[id]||[], kind:"cat", cat:id, evIds:cfl.comp.events.map(e=>e.id), short:CATS[id]?CATS[id].name:id};
+  if(k==="cat") return {rows:cfl.tables.cat[id]||[], kind:"cat", cat:id, evIds:cfl.comp.events.map(e=>e.id).filter(e=>!(CATS[id]&&CATS[id].events) || CATS[id].events.includes(e)), short:CATS[id]?CATS[id].name:id};
   return {rows:[], kind:"?", evIds:[], short:t};
 }
 function placesTxt(pl){ const n={2:"srebro",3:"brąz"};
+  if(IS_GLS){ if(pl.length===1) return `${pl[0]}. miejsce`; if(pl.join()==="1,2,3") return "podium";
+    const c = pl.every((p,i)=>!i || p===pl[i-1]+1); return c ? `miejsca ${pl[0]}–${pl[pl.length-1]}` : pl.map(p=>p+".").join(", ")+" miejsce"; }
   if(pl.length===1) return n[pl[0]] || `${pl[0]}. miejsce`;
   return pl.map(p=>n[p]||p+". miejsce").join(" i "); }
 const duelKey = d => d.table+"|"+d.places.join(",");
@@ -1433,7 +1438,7 @@ function duelEvRows(d){
     const sv = SURE(), ce = cat && p.catEv[cat] && p.catEv[cat][id];
     const pts = cat ? (ce ? (sv?ce.ptsS:ce.pts) : 0) : (sv?e.ptsS:e.pts);
     return `<td class="dc${al?" alive":""}"><span class="cell g3">${plBadge(e.place)}<span class="stg" title="${esc(e.stage)}">${esc(e.stageS)}${al?" ●":""}</span><span class="ptsb">${pts}</span></span></td>`; }).join("")}</tr>`).join("");
-  if(!cat) html += `<tr><td class="l rlab">Bonus ogólny</td>${d.people.map(x=>`<td class="dc"><span class="cell"><span class="ptsb">${x.r.p?(SURE()?x.r.p.generalS:x.r.p.general):0}</span></span></td>`).join("")}</tr>`;
+  if(!cat && !IS_GLS) html += `<tr><td class="l rlab">Bonus ogólny</td>${d.people.map(x=>`<td class="dc"><span class="cell"><span class="ptsb">${x.r.p?(SURE()?x.r.p.generalS:x.r.p.general):0}</span></span></td>`).join("")}</tr>`;
   html += `<tr class="sum"><td class="l rlab">Punkty CFL FINAL</td>${d.people.map(x=>`<td class="dc"><span class="cell"><span class="ptsb big">+${x.r.fin}</span>${altSmall(x.r, x.r.alt, "+")}</span></td>`).join("")}</tr>`;
   return {rows:evs.length+2, head:"Konkurencja", html, foot:`Miejsce${cat?" (OPEN)":""} w ostatniej rozegranej rundzie (R1, SF, F) i zdobyte punkty${cat?" kategorii":""}. ● = nadal w grze.`};
 }
@@ -1477,12 +1482,12 @@ function duelCard(d, slide){
   const people = `<div class="people" style="--n:${d.people.length}">${ppl}</div>`;
   const chart = chanceChart(d, slide);
   if(slide) return `<div class="dslide${ev.rows>4?" dense":""}">${people}${chartFitsSlide(d, ev.rows)?chart:""}${tbl}${note}</div>`;
-  return `<div class="card duel"><div class="duel-h"><h3>${esc(d.T.short)} · ${esc(placesTxt(d.places))}</h3>${badge}</div>${people}${chart}${tbl}${note}</div>`;
+  return `<div class="card duel${IS_GLS && d.people.length>2?" wide":""}"><div class="duel-h"><h3>${esc(d.T.short)} · ${esc(placesTxt(d.places))}</h3>${badge}</div>${people}${chart}${tbl}${note}</div>`;
 }
 function viewDuels(){
   const ds = S.cfl.duels;
   const groups = [...new Set(ds.map(d=>d.group||""))];
-  return `<h1>Pojedynki o miejsca nagradzane</h1>${progressTxt()}
+  return `<h1>${IS_GLS?"Pojedynki o miejsca":"Pojedynki o miejsca nagradzane"}</h1>${progressTxt()}
     ${groups.map(g=>`${g?`<h2>${esc(g)}</h2>`:""}<div class="duels">${ds.filter(d=>(d.group||"")===g).map(d=>duelCard(d)).join("")}</div>`).join('<div style="height:24px"></div>')}
 `;
 }
@@ -1522,13 +1527,70 @@ function renderChrome(){
 const THEMES = { cf: [["--m1:#D4AF37","--m1:#E3B341"],["#D4AF37","#E4407A"],["rgba(212,175,55,","rgba(228,64,122,"],["#E6C352","#F06A98"],["#E2C25A","#F06A98"],
   ["#0A0A0A","#100E28"],["#000000","#0B0A1F"],[/#000(?![0-9A-Fa-f])/g,"#0B0A1F"],["#050505","#0B0A1F"],["#141414","#1B1942"],["#1D1C1A","#24214E"],["#2C2A25","#35325F"],
   ["#F3EFE6","#F8F6F6"],["#A39E92","#A9A6C8"],["rgba(243,239,230,","rgba(248,246,246,"],["#B9B3A6","#B6B3D2"]] };
-/* GLS: głęboki morski granat (fala z logo) + pomarańcz słońca jako akcent */
-THEMES.gls = [["--m1:#D4AF37","--m1:#F5922F"],["#D4AF37","#F5922F"],["rgba(212,175,55,","rgba(245,146,47,"],["#E6C352","#F7B24A"],["#E2C25A","#F7B24A"],
-  ["#0A0A0A","#0A2030"],["#000000","#071824"],[/#000(?![0-9A-Fa-f])/g,"#071824"],["#050505","#071824"],["#141414","#11303F"],["#1D1C1A","#173A4C"],["#2C2A25","#24506A"],
-  ["#F3EFE6","#F1F6F8"],["#A39E92","#9DB8C6"],["rgba(243,239,230,","rgba(241,246,248,"],["#B9B3A6","#B5CCD6"]];
+/* GLS: jasny układ jak strona zawodów RubiART (białe karty na jasnym tle), pasek w morskim gradiencie z logo GLS,
+   akcent morski (fala), słońce (pomarańcz) w medalach i na slajdach; slajdy/ekran rzutnika zostają ciemne (granat).
+   Tablica: nowy wynik w „mikołajkowej” czerwieni zamiast złota. */
+THEMES.gls = [
+  ["--navy:#000000","--navy:#0E3B57"],["--gold:#D4AF37","--gold:#1E6E99"],["--gold-h:#E6C352","--gold-h:#2A9DB5"],["--rasp:#E2C25A","--rasp:#E0761B"],["--on-gold:#0A0A0A","--on-gold:#FFFFFF"],
+  ["--m1:#D4AF37","--m1:#F4B23A"],
+  ["--bg:#0A0A0A; --surface:#141414; --surface-2:#1D1C1A; --fg:#F3EFE6; --muted:#A39E92; --line:#2C2A25;",
+   "--bg:#F3F6F8; --surface:#FFFFFF; --surface-2:#EAF1F5; --fg:#14232E; --muted:#5B707C; --line:#D6E0E6;"],
+  ["--adv:#13301F; --adv-fg:#7FD9A1; --up:#4CC77F; --down:#FF6B74;","--adv:#DDF2E5; --adv-fg:#1B7A43; --up:#1E9452; --down:#D23C47;"],
+  ["color-scheme:dark;","color-scheme:light;"],
+  ["#D4AF37","#F5922F"],["rgba(212,175,55,","rgba(30,110,153,"],["#E6C352","#F7B24A"],["#E2C25A","#F7B24A"],
+  ["#1E1E1E 0 14px,#262626 14px 28px","#FFF4E8 0 14px,#FDEBD8 14px 28px"],
+  ["#000000","#071824"],[/#000(?![0-9A-Fa-f])/g,"#071824"],["#050505","#071824"],["#141414","#11303F"],["#1D1C1A","#173A4C"],["#2C2A25","#24506A"],
+  ["#F3EFE6","#F1F6F8"],["#A39E92","#9DB8C6"],["rgba(243,239,230,","rgba(20,35,46,"],["#B9B3A6","#5B707C"],
+  [/$/, `
+/* --- GLS: nadpisania jasnego motywu --- */
+.brand,.dlg-h{background:linear-gradient(90deg,#0E3B57,#1E6E99 55%,#2A9DB5);border-bottom:3px solid #F5922F}
+body::before{background:#0E3B57}
+.logo img{width:40px;height:40px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.logo span{font-weight:800}
+.logo span i{font-style:normal;color:#FFD27A}
+.tabs{box-shadow:0 1px 3px rgba(14,59,87,.08)}
+.card,.notice,table{box-shadow:0 1px 3px rgba(14,59,87,.08)}
+td.big.em{color:var(--fg)}
+.compname select option{color:#14232E}
+.demobar strong{color:#fff}
+.bd-hd{border-bottom-color:rgba(20,35,46,.18)}
+.bd-r{border-bottom-color:rgba(20,35,46,.08)}
+.bd-r .a.bb,.bd-r .rs,.bd-feed .fi b{color:var(--fg)}
+.bd-r .ch .ct{background:rgba(20,35,46,.1)}
+.bd-r .rt,.bd-feed .ft{color:#fff}
+/* znaczniki PB/rekordów na Tablicy: niebieskie (Krzysztof 5.12) */
+.bd-r .rt,.bd-feed .ft{background:#1F7FC4;color:#fff}
+.bd-r.adv{background-image:linear-gradient(90deg,rgba(30,148,82,.18),rgba(30,148,82,.05))}
+.bd-r.moving{box-shadow:0 6px 20px rgba(14,59,87,.25)}
+.chch .gl{stroke:rgba(20,35,46,.1)} .chch .xl.on,.chch .xi.on{fill:var(--fg)}
+/* nowy wynik: mikołajkowa czerwień */
+.bd-r.hit::after{border-color:#D42A3C;box-shadow:0 0 1.2em .2em rgba(212,42,60,.5)}
+@keyframes bdhit{0%{background-color:#FFD9DD}70%{background-color:#FFF0F1}}
+@keyframes bdnew{0%{background:#D42A3C;color:#fff}35%{background:#E35C69;color:#fff}70%{background:rgba(212,42,60,.18);color:var(--fg)}100%{background:transparent}}
+@keyframes bdrec{0%{box-shadow:0 0 0 0 rgba(212,42,60,.9)}100%{box-shadow:0 0 0 .5em rgba(212,42,60,0)}}
+.bd-feed .fi.new{color:#D42A3C}
+/* slajdy, ekran rzutnika i Tablica na pełnym ekranie: ciemny granat, akcent słońca */
+#slides,#rmScr,.bd-page:fullscreen,html.screen{--bg:#071824; --surface:#11303F; --surface-2:#173A4C; --fg:#F1F6F8; --muted:#9DB8C6; --line:#24506A; --gold:#F5922F; --on-gold:#0A1A24;
+  --adv:#123A2A; --adv-fg:#7FD9A1; --up:#4CC77F; --down:#FF6B74; color-scheme:dark; color:var(--fg)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) :is(.bd-r .a.bb,.bd-r .rs,.bd-feed .fi b){color:#fff}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r .a{color:rgba(241,246,248,.82)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r .rs .sg{color:rgba(241,246,248,.6)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r .rs.md{color:rgba(241,246,248,.5)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r .a.bwc,:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-feed .fi{color:rgba(241,246,248,.7)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r{border-bottom-color:rgba(255,255,255,.09)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-hd{border-bottom-color:rgba(255,255,255,.2)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r .ch .ct{background:rgba(255,255,255,.1)}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) :is(.bd-r .rt,.bd-feed .ft){background:#5BB8F0;color:#071824}
+:is(#slides,#rmScr,.bd-page:fullscreen,html.screen) .bd-r.hit{animation-name:bdhitD}
+.bd-page:fullscreen h1{color:#fff}
+.card.duel.wide{grid-column:1/-1}
+@keyframes bdhitD{0%{background-color:#4A1219}70%{background-color:#2A0D12}}
+#slides .s-logo img{height:4.2vh;width:4.2vh;display:block}
+#slides .s-logo b{background:none;color:#F5922F;padding:0}
+`]];
 let THEME_CUR = "gold", THEME_CSS0 = null;
 function applyTheme(){
-  const cc = compCfg(), t = cc.theme || (isFinalComp() ? LG.theme : "cf");
+  const cc = compCfg(), t = cc.theme || ((isFinalComp() || LG.id!=="cfl") ? LG.theme : "cf");
   if(t===THEME_CUR) return; const st = document.querySelector("style"); if(!st) return;
   if(THEME_CSS0==null) THEME_CSS0 = st.textContent;
   let css = THEME_CSS0; (THEMES[t]||[]).forEach(([a,b])=>{ css = typeof a==="string" ? css.split(a).join(b) : css.replace(a,b); });

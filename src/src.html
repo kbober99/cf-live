@@ -1809,7 +1809,7 @@ function openPerson(key){
 /* =====================================================================
    TABLICA NA ŻYWO (SF i F): wszyscy zawodnicy rundy, próba po próbie
    ===================================================================== */
-const BD_DEF = {on:true, round:"auto", sec:5, slides:"pin", cols16:2, chances:true, need:true};
+const BD_DEF = {on:true, round:"auto", sec:5, slides:"pin", cols16:2, chances:true, need:true, max:30};
 const bdCfg = () => Object.assign({}, BD_DEF, CONFIG.board||{}, LS.get("board",{}));
 const BD = {key:null, sig:null, prev:new Map(), hit:new Map(), moved:new Map(), feed:[], ch:{sig:null, res:null}, timer:null, fs:18,
             demo:{key:null, n:0, seq:null, play:false}};
@@ -2027,6 +2027,7 @@ function bdBuild(slide){
     ord.rows = ord.rows.filter(x=>x.attempts.length).concat(ord.rows.filter(x=>!x.attempts.length).sort((a,b)=>sk(b)-sk(a) || a.name.localeCompare(b.name))); }
   // rundy w grupach (3x3 SF): tablica pokazuje grupę, która właśnie układa; po rundzie czołówkę. Miejsca i szanse liczone dla całej rundy.
   const grp = bdGroups(ev, r); let rows = ord.rows, gTxt = "";
+  const MAXR = Math.max(4, Math.min(200, +c.max || 30));   // liczba osób na Tablicy (Admin)
   if(grp){
     if(r.finished){ rows = ord.rows.slice(0, grp.ranges[grp.ranges.length-1][1]-grp.ranges[grp.ranges.length-1][0]+1); }
     else { let a = 0; r.results.forEach(x=>{ if(x.attempts.length) a = Math.max(a, grp.of(x.key)); });
@@ -2037,13 +2038,14 @@ function bdBuild(slide){
         // ciągła czołówka; zawodnicy bieżącej grupy spoza niej trafiają na dół zamiast ostatnich
         const extra = started.slice(cap).filter(x=>mine.has(x.key)).slice(0, cap);
         rows = started.slice(0, cap - extra.length).concat(extra); } }
-  } else if(r.number===1){ // R1: TOP30 wspólnego rankingu; świeżo wpisani spoza TOP30 na chwilę na dole
-    const cap = 30, started = ord.rows.filter(x=>x.attempts.length), pos = new Map(started.map((x,i)=>[x.key,i]));
+  } else if(r.number===1){ // R1: TOP-N wspólnego rankingu (N z panelu Admin, domyślnie 30); świeżo wpisani spoza TOP-N na chwilę na dole
+    const cap = MAXR, started = ord.rows.filter(x=>x.attempts.length), pos = new Map(started.map((x,i)=>[x.key,i]));
     const recent = r.finished ? [] : [...BD.hit.entries()].filter(([k,h])=>now-h.t<20000 && (pos.get(k)??-1)>=cap).sort((a,b)=>a[1].t-b[1].t).slice(-3).map(([k])=>k);
     const extra = started.filter(x=>recent.includes(x.key));
     rows = started.slice(0, cap - extra.length).concat(extra);
   }
-  const doneN = rows.filter(x=>bdComplete(r,x)).length, NV = rows.length, LN = (grp || r.number===1) ? Math.max(NV, 30) : NV;
+  if(rows.length > MAXR) rows = rows.slice(0, MAXR);
+  const doneN = rows.filter(x=>bdComplete(r,x)).length, NV = rows.length, LN = (grp || r.number===1) ? Math.max(NV, MAXR) : NV;
   const tieN = new Map(); ord.K.forEach(k=>tieN.set(k[0], (tieN.get(k[0])||0)+1));
   const narrow = !slide && window.innerWidth<760;
   const cols = narrow ? 1 : LN<=16 ? (c.cols16===1 ? 1 : 2) : LN<=32 ? 2 : 3, per = Math.max(1, Math.ceil(LN/cols));
@@ -2175,6 +2177,7 @@ function renderAdmin(){
         <label>Runda <select id="bRound"><option value="auto">Automatycznie (trwająca runda)</option>${roundOrderKeys().map(k=>{ const [e,n]=k.split("-"); const ev = S.comp && S.comp.events.find(x=>x.id===e), cnt = ev ? ev.rounds.length : 3; return `<option value="${k}"${bdCfg().round===k?" selected":""}>${esc(evName(e))} · ${rShort(+n,cnt)}</option>`; }).join("")}</select></label>
         <label>Odświeżanie co (s)<input id="bSec" type="number" min="2" max="60" value="${bdCfg().sec}" style="width:80px"></label>
         <label>Na slajdach w trakcie rundy <select id="bSlides"><option value="pin"${bdCfg().slides==="pin"?" selected":""}>tylko tablica</option><option value="alt"${bdCfg().slides==="alt"?" selected":""}>tablica co drugi slajd</option><option value="normal"${bdCfg().slides==="normal"?" selected":""}>tablica jako zwykły slajd</option></select></label>
+        <label>Liczba osób na Tablicy <input id="bMax" type="number" min="4" max="200" value="${bdCfg().max||30}" style="width:80px"></label>
         <label>Finał (16 osób) <select id="bCols"><option value="2"${bdCfg().cols16!==1?" selected":""}>2 kolumny po 8</option><option value="1"${bdCfg().cols16===1?" selected":""}>1 kolumna</option></select></label>
       </div>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i podium (F)</label>
@@ -2221,8 +2224,8 @@ function renderAdmin(){
   rmAdminBind();
   slideCatalogBind();
   main.querySelectorAll("input[data-duel]").forEach(c=>c.onchange=()=>{ const s=duelSel(); s[c.dataset.duel]=c.checked; LS.set("duelSlides",s); });
-  const bSave = ()=>{ LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, chances:$("#bCh").checked, need:$("#bNeed").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
-  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bCh","#bNeed"].forEach(id=>$(id).onchange=bSave);
+  const bSave = ()=>{ LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, max:Math.max(4,Math.min(200,+$("#bMax").value||30)), chances:$("#bCh").checked, need:$("#bNeed").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
+  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bMax","#bCh","#bNeed"].forEach(id=>$(id).onchange=bSave);
   $("#aSkipDec").onchange=e=>LS.set("duelSkipDecided", e.target.checked);
   $("#lGen").onclick=()=>{ const u = makeViewLink({route:$("#lRoute").value, pin:$("#lPin").value||null, hc:$("#lHc").checked, na:$("#lNa").checked});
     $("#lOut").value = u; $("#lCopy").disabled = false; $("#lOpen").href = u; $("#lOpen").hidden = false; $("#lOut").select(); };

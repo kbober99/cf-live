@@ -24,6 +24,8 @@ profile = dict(
     id='gls', short='GLS', finalId='GLSGdanskFinal2026', finalName='GLS Gdańsk Final 2026', theme='gls', dayBreak=8,
     league=['333','222','444','555','333oh','pyram','skewb'],
     cats={'seniorzy': {'name': 'Seniorzy', 'key': '4_0', 'events': ['333']}},
+    # finał: miejsce w rundzie kwalifikującej → numer stanowiska (Krzysztof 5.12)
+    stations={1: 3, 2: 4, 3: 2, 4: 5, 5: 1, 6: 6, 7: 9, 8: 10, 9: 8, 10: 11, 11: 7, 12: 12, 13: 14, 14: 13},
     schedule=[k for k, _ in SCHED], publicUrl='https://kbober99.github.io/cf-live/gls/',
     config=dict(
         competitions=[

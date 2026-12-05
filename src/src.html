@@ -2053,7 +2053,7 @@ function bdBuild(slide){
   const hd = `<div class="bd-hd"><span class="p">#</span><span class="l">Zawodnik</span>${Array.from({length:n},(_,i)=>`<span class="an">${i+1}</span>`).join("")}<span>${avg?"AVG":"Best"}</span>${chw!=="0"?(last&&showCh?`<span class="ch two"><i>Złoto</i><i>Podium</i></span>`:`<span>${last?"":"Awans"}</span>`):""}</div>`;
   // finał: miejsce z SF = numer stanowiska (mały kwadracik przed nazwiskiem)
   const prevR = last && r.number>1 ? ev.rounds[r.number-2] : null, stn = new Map();
-  if(prevR) (prevR.results||[]).forEach(p=>{ if(p.ranking!=null) stn.set(p.key, p.ranking); });
+  if(prevR) (prevR.results||[]).forEach(p=>{ if(p.ranking!=null) stn.set(p.key, (LG.stations && LG.stations[p.ranking]) || p.ranking); });   // GLS: klucz miejsce → stanowisko (profil ligi)
   const row = x => {
     const rk = ord.rank.get(x.key), comp = bdComplete(r,x), started = x.attempts.length>0;
     let zone = "";

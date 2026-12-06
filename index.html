@@ -386,6 +386,12 @@ tr.sum td{border-top:2px solid var(--line)}
 .bd-page:fullscreen{background:#050505;padding:2vh 2vw}
 .bd-top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:6px 0 10px}
 .bd-top h1{margin:0}
+.bd-wait,#slides .s-wait{font-size:12px;color:var(--muted);line-height:1.35;flex:1 1 20em;min-width:0;max-height:2.7em;overflow:hidden}
+.bd-wait b,#slides .s-wait b{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.9em;margin-right:.2em}
+.bd-wait span,#slides .s-wait span{white-space:nowrap}
+.bd-wait i,#slides .s-wait i{font-style:normal;color:var(--gold);font-weight:600}
+#slides .s-wait{font-size:1.5vh;align-self:center;opacity:.8}
+.bd-page:fullscreen .bd-wait{font-size:1.5vh}
 .bd-sub{font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-size:14px}
 .bd{--fs:18px;font-size:var(--fs);display:flex;flex-direction:column;min-height:0;height:100%;position:relative}
 .bd-cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0 16px}
@@ -830,7 +836,7 @@ function simRest(comp, start, rnd, gauss){
 
 /* ---------- DEMO: symulacja finału na podstawie wyników zawodników z WCA (2025–2026) ---------- */
 function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const DEMO_SEED = 32946;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
+const DEMO_SEED = 954205;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
 let DEMO_FULL = null;
 function simulateDemo(seed){
   const rnd = mulberry(seed), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
@@ -2131,6 +2137,15 @@ function bdBuild(slide){
   const fName = n => sc[surn(n)]>1 ? bdShort(n) : surn(n);
   const feed = BD.feed.length ? BD.feed.map((f,i)=>`<span class="fi${i===0&&now-f.t<5000?" new":""}"><b>${esc(fName(f.name))}</b> ${f.v==null ? (f.avg==null?esc(fmtTime(f.best,ev.id)):"") : `${esc(fmtTime(f.v,ev.id))} <small>(${f.k}/${f.n})</small>`}${f.fin&&f.avg!=null?(f.avg>0||f.avg===-1?`${f.v==null?"":" ·"} AVG ${esc(f.avg>0?fmtTime(f.avg,ev.id):"DNF")}`:f.v==null?(f.best>0?` single ${esc(fmtTime(f.best,ev.id))}`:" DNF"):""):""}${f.tg&&f.tg.length?` <b class="ft">${esc(f.tg.join(" · "))}</b>`:""}${f.rk!=null?` → ${f.rk}.`:""}</span>`).join("")
     : `<span class="fi dim">${esc(fmtLabel(r))}${r.adv&&!last?` · awans: top ${X}`:""}</span>`;
+  // najlepsi jeszcze niewpisani (niewidoczni na Tablicy), wg szans na awans; bez szans wg PB średniej (Krzysztof 6.12)
+  BD.wait = "";
+  if(!r.finished){
+    const vis = new Set(rows.map(x=>x.key)), pbW = x => { const q = x.wcaId && DATA.pbavg && DATA.pbavg[x.wcaId]; return q && q[ev.id] > 0 ? q[ev.id] : Infinity; };
+    let w = ord.rows.filter(x=>!x.attempts.length && !vis.has(x.key));
+    if(ch) w.sort((a,b)=>(ch.get(b.key)?.x||0)-(ch.get(a.key)?.x||0) || pbW(a)-pbW(b)); else w.sort((a,b)=>pbW(a)-pbW(b));
+    w = w.slice(0, 10);
+    if(w.length) BD.wait = `<b>Niewpisani zawodnicy:</b> ` + w.map(x=>`<span>${esc(fName(x.name))}${ch&&!last?` <i>${esc(bdPct(ch.get(x.key)?.x||0, cert.get(x.key)))}</i>`:""}</span>`).join(" · ");
+  }
   const demoCtl = S.source==="demo" && !slide ? `<span class="bd-demo"><button type="button" id="bdPlay">${BD.demo.play?"❚❚":"▶"}</button><button type="button" id="bdRestart" title="Od początku">⟲</button><button type="button" id="bdEnd" title="Do końca">⏭</button></span>` : "";
   const inner = `${narrow?'<i class="bd-narrow"></i>':""}<div class="bd-cols${one?" one":""}" style="--cols:${cols};--n:${n};--chw:${chw}">${colsH}</div><div class="bd-feed">${demoCtl}${feed}</div>`;
   const sub = r.finished ? "wyniki" : `na żywo · ukończone ${grp||r.number===1 ? r.results.filter(x=>bdComplete(r,x)).length : doneN}/${grp||r.number===1 ? N : NV}`;
@@ -2159,6 +2174,7 @@ function bdFitNames(host){
 }
 function bdAfter(first){
   const host = $("#bd"); if(!host) return;
+  document.querySelectorAll("#bdWait,#slides .s-wait").forEach(e=>{ const on = e.id==="bdWait" || host.dataset.slide==="1"; e.innerHTML = on ? (BD.wait||"") : ""; });
   bdFit(host); bdBind();
   if(!first || !first.size || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   host.querySelectorAll(".bd-r[data-k]").forEach(e=>{ const a = first.get(e.dataset.k); if(!a) return; const b = e.getBoundingClientRect();
@@ -2184,7 +2200,7 @@ function bdUpdate(){
 }
 function viewBoard(){
   const v = bdBuild(false);
-  return `<div class="bd-page" id="bdPage"><div class="bd-top"><h1 id="bdTitle">${esc(v.title)}</h1><span class="bd-sub" id="bdSub">${esc(v.sub)}</span>
+  return `<div class="bd-page" id="bdPage"><div class="bd-top"><h1 id="bdTitle">${esc(v.title)}</h1><span class="bd-sub" id="bdSub">${esc(v.sub)}</span><span class="bd-wait" id="bdWait"></span>
     <button type="button" class="btn ghost" id="bdFull" style="margin-left:auto">Pełny ekran</button></div>
     <div id="bd" class="bd" data-slide="0" style="--fs:${BD.fs}px">${v.inner}</div></div>`;
 }
@@ -2416,7 +2432,7 @@ function drawSlide(){
   const sBody = s ? s.html() : null;
   el.innerHTML = `<div class="s-top"><div class="s-logo"><b>CF</b>LIVE</div><div class="s-comp">${esc(S.comp?S.comp.name:cc.name)}</div>
       <div class="s-right">${S.source==="demo"?`<span class="s-demo">DEMO · SYMULACJA</span>`:`<span class="pill live"><i></i>Live</span>`}<span>${new Date().toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})}</span></div></div>
-    <div class="s-stage${SL.smooth && SL.lastI!==SL.i ? " enter" : ""}"><div class="s-title"><h1>${s?esc(s.title):"Brak danych"}</h1><span class="s-sub">${s?esc(s.sub):""}</span></div>
+    <div class="s-stage${SL.smooth && SL.lastI!==SL.i ? " enter" : ""}"><div class="s-title"><h1>${s?esc(s.title):"Brak danych"}</h1><span class="s-sub">${s?esc(s.sub):""}</span><span class="s-wait"></span></div>
     <div class="s-body">${s?sBody:`<p class="s-empty">${S.err?esc(S.err):"Czekamy na wyniki…"}</p>`}</div></div>
     <div class="s-foot"><div class="s-dots">${slides.map((_,k)=>`<i class="${k===SL.i?"on":""}"></i>`).join("")}</div><span>${SL.i+1}/${slides.length||1}</span><span class="s-hint" style="margin-left:auto">← → przełącz · spacja pauza · F pełny ekran · Esc wyjście</span></div>
     <div class="s-bar"><i></i></div>

@@ -2183,7 +2183,7 @@ function bdBuild(slide){
   }
   const demoCtl = S.source==="demo" && !slide ? `<span class="bd-demo"><button type="button" id="bdPlay">${BD.demo.play?"❚❚":"▶"}</button><button type="button" id="bdRestart" title="Od początku">⟲</button><button type="button" id="bdEnd" title="Do końca">⏭</button></span>` : "";
   const inner = `${narrow?'<i class="bd-narrow"></i>':""}<div class="bd-cols${one?" one":""}" style="--cols:${cols};--n:${n};--chw:${chw}">${colsH}</div><div class="bd-feed">${demoCtl}${feed}</div>`;
-  const sub = r.finished ? "wyniki" : `na żywo · ukończone ${grp||r.number===1 ? r.results.filter(x=>bdComplete(r,x)).length : doneN}/${grp||r.number===1 ? N : NV}`;
+  const sub = r.finished ? "wyniki" : `na żywo · ukończone ${r.results.filter(x=>bdComplete(r,x)).length}/${N}`;
   return {title:`${evName(ev.id)} · ${rShort(r.number, r.count)}`, sub, inner, ev, r};
 }
 function bdCapture(){ const m=new Map(); document.querySelectorAll("#bd .bd-r[data-k]").forEach(e=>m.set(e.dataset.k, e.getBoundingClientRect())); return m; }

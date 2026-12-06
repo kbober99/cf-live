@@ -462,6 +462,8 @@ tr.sum td{border-top:2px solid var(--line)}
 .bd-r.advq .p{color:var(--gold)}
 .bd-r.inprog{box-shadow:inset .22em 0 0 var(--gold);background-image:linear-gradient(90deg,rgba(212,175,55,.09),transparent 60%)}
 .bd-r.wait{opacity:.5}
+.bd-r.gsep{border-top:1px dashed rgba(127,127,127,.55)}
+.bd-r.cut{border-top:.14em solid var(--gold)}
 .bd-r.hit{z-index:2;animation:bdhit 6s ease-out backwards;animation-delay:var(--hd,0s)}
 .bd-r.hit::after{content:"";position:absolute;inset:.06em .1em;border:.14em solid var(--gold);border-radius:.25em;pointer-events:none;box-shadow:0 0 1.2em .15em rgba(212,175,55,.55);animation:bdring 6s ease-out both;animation-delay:var(--hd,0s)}
 @keyframes bdring{0%{opacity:1}65%{opacity:.75}100%{opacity:0}}
@@ -836,7 +838,7 @@ function simRest(comp, start, rnd, gauss){
 
 /* ---------- DEMO: symulacja finału na podstawie wyników zawodników z WCA (2025–2026) ---------- */
 function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const DEMO_SEED = 954205;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
+const DEMO_SEED = 159498;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
 let DEMO_FULL = null;
 function simulateDemo(seed){
   const rnd = mulberry(seed), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
@@ -1827,7 +1829,7 @@ function openPerson(key){
 /* =====================================================================
    TABLICA NA ŻYWO (SF i F): wszyscy zawodnicy rundy, próba po próbie
    ===================================================================== */
-const BD_DEF = {on:true, round:"auto", sec:5, slides:"pin", cols16:2, chances:true, need:true, max:30, hold:5, stack:true};   // stack: nazwisko, pod nim imię (Krzysztof 6.12)
+const BD_DEF = {on:true, round:"auto", sec:5, slides:"pin", cols16:2, chances:true, need:true, max:30, hold:5, stack:true, border:true};   // border: prawa kolumna = granica awansu (Krzysztof 6.12)   // stack: nazwisko, pod nim imię (Krzysztof 6.12)
 const bdCfg = () => Object.assign({}, BD_DEF, CONFIG.board||{}, LS.get("board",{}));
 const BD = {key:null, sig:null, prev:new Map(), hit:new Map(), moved:new Map(), feed:[], ch:{sig:null, res:null}, timer:null, fs:18,
             demo:{key:null, n:0, seq:null, play:false}};
@@ -2083,6 +2085,30 @@ function bdBuild(slide){
     rows = started.slice(0, cap - extra.length).concat(extra);
   }
   if(rows.length > MAXR) rows = rows.slice(0, MAXR);
+  // R1/SF w 2 kolumnach: lewa = TOP P, prawa = okno wokół linii awansu (zieloni pewni / żółci niepewni / bez szans), Krzysztof 6.12
+  const bdZ = new Map();
+  if(c.border!==false && !last && !grp && !(!slide && window.innerWidth<760)){
+    const L = r.number===1 ? ord.rows.filter(x=>x.attempts.length) : ord.rows;
+    const LNf = r.number===1 ? MAXR : Math.min(L.length, MAXR), colsF = LNf<=16 ? (c.cols16===1 ? 1 : 2) : LNf<=32 ? 2 : 3, P = Math.ceil(LNf/2);
+    if(colsF===2 && L.length > 2*P){
+      const st = x => r.finished ? (x.advancing ? "g" : "r") : cert.get(x.key)==="in" ? "g" : cert.get(x.key)==="out" ? "r" : "y";
+      const S0 = L.map(st), b0 = S0.findIndex(v=>v!=="g"), b = b0<0 ? L.length : b0, Y = S0.filter(v=>v==="y").length;
+      let xi = L.findIndex(x=>{ const k = ord.rank.get(x.key); return k==null || k>X; }); if(xi<0) xi = L.length;
+      let s0 = Y<=P ? b - Math.floor((P-Y)/2) : xi - Math.floor(P/2);
+      s0 = Math.max(P, Math.min(L.length-P, s0));
+      let right = L.slice(s0, s0+P);
+      // świeżo wpisani spoza obu kolumn: na ~20 s zamiast ostatnich wierszy prawej kolumny
+      const shown = new Set(L.slice(0,P).concat(right).map(x=>x.key)), byK = new Map(L.map(x=>[x.key,x]));
+      const rec = r.finished ? [] : [...BD.hit.entries()].filter(([k,h])=>now-h.t<20000 && byK.has(k) && !shown.has(k)).sort((a,b)=>a[1].t-b[1].t).slice(-3).map(([k])=>byK.get(k));
+      if(rec.length) right = right.slice(0, P-rec.length).concat(rec);
+      rows = L.slice(0,P).concat(right);
+      right.forEach((x,i)=>{ const z = [], k = ord.rank.get(x.key), pk = i ? ord.rank.get(right[i-1].key) : null;
+        if(i && rec.includes(x) && !rec.includes(right[i-1])) z.push("gsep");
+        else if(i && st(x)!==st(right[i-1])) z.push("gsep");
+        if(i && k!=null && k>X && pk!=null && pk<=X) z.push("cut");
+        if(z.length) bdZ.set(x.key, z.join(" ")); });
+    }
+  }
   const doneN = rows.filter(x=>bdComplete(r,x)).length, NV = rows.length, LN = (grp || r.number===1) ? Math.max(NV, MAXR) : NV;
   const tieN = new Map(); ord.K.forEach(k=>tieN.set(k[0], (tieN.get(k[0])||0)+1));
   const narrow = !slide && window.innerWidth<760;
@@ -2128,7 +2154,7 @@ function bdBuild(slide){
         chc = last ? `<span class="ch two">${pb(q.g, certG.get(x.key))}${pb(q.x, cert.get(x.key))}</span>` : `<span class="ch${cert.get(x.key)==="in"?" ok":cert.get(x.key)==="out"?" no":""}">${pb(q.x, cert.get(x.key))}</span>`; }
     }
     const pos = rk!=null ? (last && rk<=3 && r.finished ? `<span class="medal m${rk}">${rk}</span>` : rk) : "";
-    const cls = ["bd-r", zone, comp?"":started?"inprog":"wait", hot?"hit":""].filter(Boolean).join(" ");
+    const cls = ["bd-r", zone, comp?"":started?"inprog":"wait", hot?"hit":"", bdZ.get(x.key)||""].filter(Boolean).join(" ");
     return `<div class="${cls}" data-k="${esc(x.key)}"${hot?` style="--hd:-${hitAge}ms"`:""}><span class="p">${pos}</span><span class="nm">${stn.has(x.key)?`<span class="st" title="Miejsce w SF = stanowisko">${stn.get(x.key)}</span>`:""}${stack ? (([sn,fn])=>`<span class="nn" title="${esc(x.name)}"><b class="fit">${esc(sn)}</b>${fn?`<i class="fit">${esc(fn)}</i>`:""}</span>`)(bdSplit(x.name)) : `<b class="fit" title="${esc(x.name)}">${esc(cols===1 ? x.name : bdShort(x.name))}</b>`}${mvOn?`<em class="mv ${mv.d>0?"up":"dn"}">${mv.d>0?"▲"+mv.d:"▼"+(-mv.d)}</em>`:""}</span>${atts}${resCell}${chc}</div>`;
   };
   let colsH = "";
@@ -2241,6 +2267,7 @@ function renderAdmin(){
         <label>Finał (16 osób) <select id="bCols"><option value="2"${bdCfg().cols16!==1?" selected":""}>2 kolumny po 8</option><option value="1"${bdCfg().cols16===1?" selected":""}>1 kolumna</option></select></label>
       </div>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i podium (F)</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bBorder"${bdCfg().border!==false?" checked":""} style="width:auto"> Prawa kolumna w R1/SF: granica awansu (pewni / niepewni / bez szans)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bStack"${bdCfg().stack!==false?" checked":""} style="width:auto"> Nazwisko wyśrodkowane, pod nim imię (odznaczone: „I. Nazwisko”)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bNeed"${bdCfg().need?" checked":""} style="width:auto"> „Czego potrzebuje”: czas na ostatnią próbę (awans / złoto / podium)</label>
     </div>
@@ -2287,8 +2314,8 @@ function renderAdmin(){
   slideCatalogBind();
   $("#aSlInt").onchange=e=>{ const v = Math.max(4, Math.min(120, +e.target.value||12)); e.target.value = v; LS.set("slInt", v); SL.interval = v; out("Zapisano długość slajdu: "+v+" s."); };
   main.querySelectorAll("input[data-duel]").forEach(c=>c.onchange=()=>{ const s=duelSel(); s[c.dataset.duel]=c.checked; LS.set("duelSlides",s); });
-  const bSave = ()=>{ LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, max:Math.max(4,Math.min(200,+$("#bMax").value||30)), hold:Math.max(0,Math.min(60,+$("#bHold").value||0)), chances:$("#bCh").checked, need:$("#bNeed").checked, stack:$("#bStack").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
-  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bMax","#bHold","#bCh","#bNeed","#bStack"].forEach(id=>$(id).onchange=bSave);
+  const bSave = ()=>{ LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, max:Math.max(4,Math.min(200,+$("#bMax").value||30)), hold:Math.max(0,Math.min(60,+$("#bHold").value||0)), chances:$("#bCh").checked, need:$("#bNeed").checked, stack:$("#bStack").checked, border:$("#bBorder").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
+  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bMax","#bHold","#bCh","#bNeed","#bStack","#bBorder"].forEach(id=>$(id).onchange=bSave);
   $("#aSkipDec").onchange=e=>LS.set("duelSkipDecided", e.target.checked);
   $("#lGen").onclick=()=>{ const u = makeViewLink({route:$("#lRoute").value, pin:$("#lPin").value||null, hc:$("#lHc").checked, na:$("#lNa").checked});
     $("#lOut").value = u; $("#lCopy").disabled = false; $("#lOpen").href = u; $("#lOpen").hidden = false; $("#lOut").select(); };

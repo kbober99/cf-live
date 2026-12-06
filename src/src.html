@@ -2091,12 +2091,21 @@ function bdBuild(slide){
     const L = r.number===1 ? ord.rows.filter(x=>x.attempts.length) : ord.rows;
     const LNf = r.number===1 ? MAXR : Math.min(L.length, MAXR), colsF = LNf<=16 ? (c.cols16===1 ? 1 : 2) : LNf<=32 ? 2 : 3, P = Math.ceil(LNf/2);
     if(colsF===2 && L.length > 2*P){
-      const st = x => r.finished ? (x.advancing ? "g" : "r") : cert.get(x.key)==="in" ? "g" : cert.get(x.key)==="out" ? "r" : "y";
-      const S0 = L.map(st), b0 = S0.findIndex(v=>v!=="g"), b = b0<0 ? L.length : b0, Y = S0.filter(v=>v==="y").length;
-      let xi = L.findIndex(x=>{ const k = ord.rank.get(x.key); return k==null || k>X; }); if(xi<0) xi = L.length;
-      let s0 = Y<=P ? b - Math.floor((P-Y)/2) : xi - Math.floor(P/2);
-      s0 = Math.max(P, Math.min(L.length-P, s0));
-      let right = L.slice(s0, s0+P);
+      // zieloni = pewny awans (lub szansa >99,5%), bez szans = pewne odpadnięcie (lub <0,5%), reszta = na granicy
+      const st = x => { if(r.finished) return x.advancing ? "g" : "r"; const ce = cert.get(x.key), q = ch && ch.get(x.key);
+        return ce==="in" || (q && q.x>=0.995) ? "g" : ce==="out" || (q && x.attempts.length && q.x<0.005) ? "r" : "y"; };
+      // prawa kolumna składana z trzech grup (nie musi być ciągła): ostatni pewni awansu, najbardziej „na granicy”, pierwsi bez szans (poprawka 6.12: wcześniej przy dużej liczbie niepewnych okno spadało na dół rankingu)
+      const S0 = L.map(st), idx = L.map((_,i)=>i).filter(i=>i>=P);
+      const Gi = idx.filter(i=>S0[i]==="g"), Ri = idx.filter(i=>S0[i]==="r"), Yi = idx.filter(i=>S0[i]==="y");
+      const q = Math.floor(P/3); let nG = Math.min(q, Gi.length), nR = Math.min(q, Ri.length), nY = Math.min(P-nG-nR, Yi.length);
+      let rest = P-nG-nR-nY; while(rest>0 && (nG<Gi.length || nR<Ri.length)){ if(nG<Gi.length){ nG++; rest--; } if(rest>0 && nR<Ri.length){ nR++; rest--; } }
+      const rk = i => ord.rank.get(L[i].key) ?? 1e9;
+      // „na granicy”: szansa na awans najbliżej 50%, potem miejsce najbliżej linii awansu
+      const border = i => (ch && ch.get(L[i].key) ? Math.round(Math.abs(ch.get(L[i].key).x - 0.5)*50) : 1) * 1e4 + Math.abs(rk(i) - X - 0.5);
+      const pickY = Yi.slice().sort((a,b)=>border(a)-border(b)).slice(0, nY);
+      const sel = Gi.slice(Gi.length-nG).concat(pickY, Ri.slice(0, nR)).sort((a,b)=>a-b);
+      let right = sel.map(i=>L[i]);
+      const gapAt = new Set(sel.filter((v,k)=>k && v!==sel[k-1]+1).map(v=>L[v].key));
       // świeżo wpisani spoza obu kolumn: na ~20 s zamiast ostatnich wierszy prawej kolumny
       const shown = new Set(L.slice(0,P).concat(right).map(x=>x.key)), byK = new Map(L.map(x=>[x.key,x]));
       const rec = r.finished ? [] : [...BD.hit.entries()].filter(([k,h])=>now-h.t<20000 && byK.has(k) && !shown.has(k)).sort((a,b)=>a[1].t-b[1].t).slice(-3).map(([k])=>byK.get(k));
@@ -2104,7 +2113,7 @@ function bdBuild(slide){
       rows = L.slice(0,P).concat(right);
       right.forEach((x,i)=>{ const z = [], k = ord.rank.get(x.key), pk = i ? ord.rank.get(right[i-1].key) : null;
         if(i && rec.includes(x) && !rec.includes(right[i-1])) z.push("gsep");
-        else if(i && st(x)!==st(right[i-1])) z.push("gsep");
+        else if(i && (st(x)!==st(right[i-1]) || gapAt.has(x.key))) z.push("gsep");
         if(i && k!=null && k>X && pk!=null && pk<=X) z.push("cut");
         if(z.length) bdZ.set(x.key, z.join(" ")); });
     }

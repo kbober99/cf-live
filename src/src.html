@@ -407,21 +407,20 @@ tr.sum td{border-top:2px solid var(--line)}
 .bd-r>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bd-r .p{text-align:center;font-family:var(--head);font-weight:700;font-size:.95em}
 .bd-r .medal{width:1.45em;height:1.45em;font-size:.85em}
-.bd-r .nm{display:flex;align-items:center;gap:.35em;min-width:0}
+.bd-r .nm{display:flex;align-items:center;gap:.35em;min-width:0;position:relative}
 .bd-r .nm b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .bd-cols.one .bd-hd,.bd-cols.one .bd-r{grid-template-columns:2.2em minmax(9em,15em) repeat(var(--n),minmax(3.25em,1fr)) minmax(5.2em,1.2fr) var(--chw);column-gap:.6em}
 .bd-cols.one .bd-r .a{font-size:.92em}
 .bd-cols.one .bd-r .a.need,.bd-cols.one .bd-r .a.bwc{font-size:.56em}
 .bd-cols.one .bd-r .rs{font-size:1.15em}
-.bd-r .a .pbb{display:block;width:70%;height:.14em;margin:.18em auto 0;background:rgba(127,127,127,.18);border-radius:1px;overflow:hidden}
-.bd-r .a .pbb b{display:block;height:100%;background:currentColor;opacity:.45;border-radius:1px}
-.bd-r .a .pbb.ok b{background:var(--adv-fg);opacity:.9}
+.bd-r .a .ul{display:block;width:80%;height:.14em;margin:.18em auto 0;border-radius:1px;background:transparent}
+.bd-r .a .ul.c{background:#3CC274} .bd-r .a .ul.d{background:#E5505E} .bd-r .a .ul.b{background:rgb(212,175,55)}
 .bd-r .nm>b.fit{display:block;min-width:0;white-space:nowrap}
 .bd-r .nm .nn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;text-align:center;line-height:1.05}
 .bd-r .nm .nn b,.bd-r .nm .nn i{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bd-r .nm .nn i{font-style:normal;font-weight:400;font-size:.7em;color:var(--muted);margin-top:.08em;line-height:1.1}
 .bd-r .nm .st{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;height:1.45em;padding:0 .15em;box-sizing:border-box;font-size:.62em;font-family:var(--head);font-weight:700;border:1px solid currentColor;border-radius:.2em;opacity:.7;line-height:1}
-.bd-r .nm .mv,#slides .bd-r .nm .mv{font-style:normal;font-size:.6em;font-family:var(--head);font-weight:700}
+.bd-r .nm .mv,#slides .bd-r .nm .mv{font-style:normal;font-size:.6em;font-family:var(--head);font-weight:700;position:absolute;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
 .bd.narrow .bd-hd,.bd.narrow .bd-r{grid-template-columns:2.2em minmax(0,1fr) 4.4em var(--chw)}
 /* odstęp przed AVG większy niż między próbami 1–5 (Krzysztof 5.12) */
 .bd-r .rs,.bd-hd>.an+span:not(.an){margin-left:.8em}
@@ -2008,25 +2007,26 @@ function bdTags(r, x, cfl, kind){
   if(cfl && cfl[kind]===r.key+"|"+x.key) t.push("CFL");
   return t;
 }
-/* „czego potrzebuje”: najwolniejsza ostatnia próba (Ao5) albo kolejna próba (Best of), która daje miejsce ≤ k względem obecnych kompletnych wyników */
+/* „czego potrzebuje”: najwolniejsza ostatnia próba (Ao5) albo kolejna próba (Best of), która daje miejsce ≤ k względem obecnych kompletnych wyników.
+   Ao5: remis średniej rozstrzyga single (ostatnia próba też może go poprawić); pełny remis (średnia i single) = miejsce ex aequo, czyli cel osiągnięty */
 function bdNeed(r, x, X, last, K){
-  const avg = r.format.sortBy==="average", n = r.format.n;
+  const avg = r.format.sortBy==="average", n = r.format.n, inf = v=>v>0?v:Infinity;
   if(avg ? (r.format.id!=="a" || x.attempts.length!==n-1) : (!x.attempts.length || bdComplete(r,x))) return null;
-  // gwarancja 100%: próg = najlepszy wynik, jaki rywal może jeszcze osiągnąć (komplet: wynik, 4 próby: BPA, mniej: dowolnie dobry)
+  // gwarancja 100%: próg = najlepszy wynik, jaki rywal może jeszcze osiągnąć (komplet: wynik, 4 próby: BPA z dowolnie dobrym singlem, mniej: dowolnie dobry)
   const others = r.results.filter(y=>y.key!==x.key).map(y=>{
-    if(bdComplete(r,y)) return avg ? avV(y.average, y.best) : (y.best>0 ? y.best : Infinity);
-    if(avg && y.attempts.length===n-1){ const q = bpaWpa(r,y); return q && q.bpa>0 ? q.bpa : 1e9; }
-    return -Infinity;
-  }).sort((a,b)=>a-b);
-  const f = t => { const c = calcResult(x.attempts.concat([t]), "a"); return avV(c.average, c.best); };
-  return (last ? [["złoto",1],["podium",3]] : [["awans",X]]).map(([lbl,k])=>{
-    if(others.length<k || others[k-1]===-Infinity) return null;   // gwarancji nie da się jeszcze policzyć → BPA/WPA
-    if(others[k-1]===Infinity) return {lbl, any:true};
-    const V = others[k-1];
-    if(!avg){ if(x.best>0 && x.best<V) return null; return {lbl, t:V-1}; }
-    if(f(-1) < V) return {lbl, any:true};
-    if(!(f(1) < V)) return {lbl, none:true};
-    let lo = 1, hi = Math.min(V, 1e9)*3+100; while(lo<hi){ const m=(lo+hi+1)>>1; if(f(m)<V) lo=m; else hi=m-1; }
+    if(bdComplete(r,y)) return avg ? {v:avV(y.average, y.best), s:inf(y.best)} : {v:inf(y.best)};
+    if(avg && y.attempts.length===n-1){ const q = bpaWpa(r,y); return {v:q && q.bpa>0 ? q.bpa : 1e9, s:0}; }
+    return {v:-Infinity, s:0};
+  }).sort((a,b)=>a.v-b.v);
+  const f = t => { const c = calcResult(x.attempts.concat([t]), "a"); return [avV(c.average, c.best), inf(c.best)]; };
+  const better = t => { const [F,S] = f(t); let b = 0; for(const o of others) if(o.v<F || (o.v===F && o.s<S)) b++; return b; };   // rywale na pewno przed nim
+  return (last ? [["złoto",1],["medal",3]] : [["awans",X]]).map(([lbl,k])=>{
+    if(others.length<k || others[k-1].v===-Infinity) return null;   // gwarancji nie da się jeszcze policzyć → BPA/WPA
+    if(!avg){ const V = others[k-1].v; if(V===Infinity) return {lbl, any:true}; if(x.best>0 && x.best<V) return null; return {lbl, t:V-1}; }
+    if(better(-1) < k) return {lbl, any:true};
+    if(better(1) >= k) return {lbl, none:true};
+    const V = others[k-1].v;
+    let lo = 1, hi = (V<1e9 ? V*3 : 3e6)+100; while(lo<hi){ const m=(lo+hi+1)>>1; if(better(m) < k) lo=m; else hi=m-1; }
     return {lbl, t:lo};
   }).filter(Boolean);
 }
@@ -2062,7 +2062,7 @@ function bdBuild(slide){
   const cert = r.finished ? new Map() : bdCert(r, X, ord.rank), certG = last && !r.finished ? bdCert(r, 1, ord.rank) : new Map();
   const showCh = c.chances && !r.finished && N>0;
   const ch = showCh ? bdChances(ev, r) : null;
-  if(ch){ // czekający (bez próby) według szans: F = złoto, potem podium; SF/R1 = awans
+  if(ch){ // czekający (bez próby) według szans: F = złoto, potem medal; SF/R1 = awans
     const sk = x => { const q = ch.get(x.key)||{x:0,g:0}; return last ? q.g*1e3+q.x : q.x; };
     ord.rows = ord.rows.filter(x=>x.attempts.length).concat(ord.rows.filter(x=>!x.attempts.length).sort((a,b)=>sk(b)-sk(a) || a.name.localeCompare(b.name))); }
   // rundy w grupach (3x3 SF): tablica pokazuje grupę, która właśnie układa; po rundzie czołówkę. Miejsca i szanse liczone dla całej rundy.
@@ -2125,7 +2125,7 @@ function bdBuild(slide){
   const chw = !showCh && !(r.finished && !last) ? "0" : last && showCh ? "6.2em" : "4.4em";
   const stack = c.stack!==false, one = cols===1 && !narrow;   // one: finał w 1 kolumnie, szerokie próby z paskiem względem PB
   const pbA = x => { const q = one && x.wcaId && DATA.pbavg && DATA.pbavg[x.wcaId]; return q && q[ev.id] > 0 ? q[ev.id] : 0; };
-  const hd = `<div class="bd-hd"><span class="p">#</span><span class="${stack?"":"l"}">Zawodnik</span>${Array.from({length:n},(_,i)=>`<span class="an">${i+1}</span>`).join("")}<span>${avg?"AVG":"Best"}</span>${chw!=="0"?(last&&showCh?`<span class="ch two"><i>Złoto</i><i>Podium</i></span>`:`<span>${last?"":"Awans"}</span>`):""}</div>`;
+  const hd = `<div class="bd-hd"><span class="p">#</span><span class="${stack?"":"l"}">Zawodnik</span>${Array.from({length:n},(_,i)=>`<span class="an">${i+1}</span>`).join("")}<span>${avg?"AVG":"Best"}</span>${chw!=="0"?(last&&showCh?`<span class="ch two"><i>Złoto</i><i>Medal</i></span>`:`<span>${last?"":"Awans"}</span>`):""}</div>`;
   // finał: miejsce z SF = numer stanowiska (mały kwadracik przed nazwiskiem)
   const prevR = last && r.number>1 ? ev.rounds[r.number-2] : null, stn = new Map();
   if(prevR) (prevR.results||[]).forEach(p=>{ if(p.ranking!=null) stn.set(p.key, (LG.stations && LG.stations[p.ranking]) || p.ranking); });   // GLS: klucz miejsce → stanowisko (profil ligi)
@@ -2140,15 +2140,19 @@ function bdBuild(slide){
     const bw = !comp ? bpaWpa(r,x) : null;
     const sTags = bdTags(r, x, cfl, "s"), aTags = comp ? bdTags(r, x, cfl, "a") : [];
     const nd = c.need && !r.finished && !(cert.get(x.key)==="in" && !last) ? bdNeed(r, x, X, last, ord.K) : null, ndL = nd ? nd.filter(q=>!q.none) : [];
-    const needH = ndL.length ? `<span class="a need${last?" two":""}" title="Ten czas w następnej próbie gwarantuje cel bez względu na wyniki pozostałych (porównanie z BPA rywali; ✓ = wystarczy dowolny wynik, także DNF)">${ndL.length===1 && !last ? `<i>${esc(ndL[0].lbl)}</i><i>${ndL[0].any?"✓":"≤ "+esc(fmtTime(ndL[0].t,ev.id))}</i>` : ndL.map(q=>`<i>${esc(q.lbl)} ${q.any?"✓":"≤"+esc(fmtTime(q.t,ev.id))}</i>`).join("")}</span>` : "";
-    const pb = pbA(x);
-    const pbBar = a => !pb || !(a>0) ? "" : `<i class="pbb${a<=pb?" ok":""}" title="Próba względem PB średniej (${esc(fmtTime(pb,ev.id))})"><b style="width:${Math.round(Math.min(1, pb/a)*100)}%"></b></i>`;
+    const needH = ndL.length ? `<span class="a need${last?" two":""}" title="Ten czas w następnej próbie gwarantuje cel bez względu na wyniki pozostałych (porównanie z BPA rywali, przy równej średniej decyduje single; ✓ = wystarczy dowolny wynik, także DNF)">${ndL.length===1 && !last ? `<i>${esc(ndL[0].lbl)}</i><i>${ndL[0].any?"✓":"≤ "+esc(fmtTime(ndL[0].t,ev.id))}</i>` : ndL.map(q=>`<i>${esc(q.lbl)} ${q.any?"✓":"≤"+esc(fmtTime(q.t,ev.id))}</i>`).join("")}</span>` : "";
+    // podkreślenie próby (całe albo żadne): złote = best, zielone = na 100% w średniej, czerwone = DNF/DNS
+    const ulK = (()=>{ const A = x.attempts, v = A.map(a=>a>0?a:Infinity), k = A.length, fid = r.format.id;
+      const pos = v.filter(a=>a<Infinity), b = pos.length ? v.indexOf(Math.min(...pos)) : -1;
+      let w = -1; if(fid==="a" && k>=3){ w = 0; v.forEach((a,i)=>{ if(i!==b && (a>=v[w] || w===b)) w = i; }); }
+      return A.map((a,i)=> !(a>0) ? "d" : i===b ? "b" : fid==="m" || (fid==="a" && k>=3 && i!==w) ? "c" : ""); })();
+    const pbBar = (a, i) => a==null ? "" : `<i class="ul${ulK[i]?" "+ulK[i]:""}"></i>`;
     const pos0 = x.attempts.filter(a=>a>0), bi = pos0.length ? x.attempts.indexOf(Math.min(...pos0)) : -1;   // najlepsza próba = pogrubiona
     const atts = Array.from({length:n},(_,i)=>{ const a=x.attempts[i]; const nw = hot && i>=h.from && a!=null;
       if(a==null && needH && i===x.attempts.length) return needH;
       if(a==null && bw && i===4) return `<span class="a bwc"><i>BPA ${esc(fmtTime(bw.bpa,ev.id))}</i><i>WPA ${esc(fmtTime(bw.wpa,ev.id))}</i></span>`;
       const tg = i===bi ? sTags : [], rn = tg.length && hot && i>=h.from;
-      return `<span class="a${a==null?" x":""}${nw?" nw":""}${a>=6000?" lng":""}${i===bi?" bb":""}${rn?" recnew":""}"${nw?` style="animation-delay:-${hitAge}ms"`:""}>${a==null?"":esc(fmtTime(a,ev.id))}${tg.length?`<b class="rt">${tg.join("·")}</b>`:""}${pbBar(a)}</span>`; }).join("");
+      return `<span class="a${a==null?" x":""}${nw?" nw":""}${a>=6000?" lng":""}${i===bi?" bb":""}${rn?" recnew":""}"${nw?` style="animation-delay:-${hitAge}ms"`:""}>${a==null?"":esc(fmtTime(a,ev.id))}${tg.length?`<b class="rt">${tg.join("·")}</b>`:""}${pbBar(a,i)}</span>`; }).join("");
     const resv = avg ? (comp ? (x.average>0 ? fmtTime(x.average,ev.id) : x.average===-1 ? "DNF" : "") : "") : (started ? fmtTime(x.best,ev.id) : "");
     const md = ord.med.get(x.key);
     const kk = ord.K.get(x.key), tie = avg && kk && kk[0]<1e9 && (tieN.get(kk[0])||0)>1;
@@ -2275,10 +2279,10 @@ function renderAdmin(){
         <label>Liczba osób na Tablicy <input id="bMax" type="number" min="4" max="200" value="${bdCfg().max||30}" style="width:80px"></label>
         <label>Finał (16 osób) <select id="bCols"><option value="2"${bdCfg().cols16!==1?" selected":""}>2 kolumny po 8</option><option value="1"${bdCfg().cols16===1?" selected":""}>1 kolumna</option></select></label>
       </div>
-      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i podium (F)</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i medal (F)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bBorder"${bdCfg().border!==false?" checked":""} style="width:auto"> Prawa kolumna w R1/SF: granica awansu (pewni / niepewni / bez szans)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bStack"${bdCfg().stack!==false?" checked":""} style="width:auto"> Nazwisko wyśrodkowane, pod nim imię (odznaczone: „I. Nazwisko”)</label>
-      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bNeed"${bdCfg().need?" checked":""} style="width:auto"> „Czego potrzebuje”: czas na ostatnią próbę (awans / złoto / podium)</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bNeed"${bdCfg().need?" checked":""} style="width:auto"> „Czego potrzebuje”: czas na ostatnią próbę (awans / złoto / medal)</label>
     </div>
     <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Link z ustawieniami</h3>
       <p class="small" style="margin:0 0 10px">Link zapisuje wszystkie obecne ustawienia z tej przeglądarki: zawody, źródło (live/demo), tryb punktów, tablicę, slajdy, wybrane pojedynki. Kto go otworzy, widzi dokładnie ten widok, niezależnie od swoich zapisanych ustawień. Najpierw ustaw wszystko, potem wygeneruj link.</p>

@@ -459,7 +459,10 @@ tr.sum td{border-top:2px solid var(--line)}
 .bd-r.adv .p{color:var(--adv-fg)}
 .bd-r.advq{background-image:linear-gradient(90deg,rgba(212,175,55,.2),rgba(212,175,55,.06))}
 .bd-r.advq .p{color:var(--gold)}
-.bd-r.inprog{box-shadow:inset .22em 0 0 var(--gold);background-image:linear-gradient(90deg,rgba(212,175,55,.09),transparent 60%)}
+.bd-r.inprog{background-image:linear-gradient(90deg,rgba(212,175,55,.09),transparent 60%)}
+.bd-r.inprog::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.22em;background:var(--gold);pointer-events:none}
+.bd-r.inprog.top{background-image:linear-gradient(90deg,rgba(60,194,116,.12),transparent 60%)}
+.bd-r.inprog.top::before{background:rgb(60,194,116)}
 .bd-r.wait{opacity:.5}
 .bd-r.gsep{border-top:1px dashed rgba(127,127,127,.55)}
 .bd-r.cut{border-top:.14em solid var(--gold)}
@@ -2059,6 +2062,7 @@ function bdBuild(slide){
   const r = bdData(ev, r0), last = r.number===r.count, avg = r.format.sortBy==="average", n = r.format.n;
   const ord = bdOrder(ev, r), cfl = bdCflRec(ev, r); bdDiff(ev, r, ord, cfl);
   const N = r.results.length, X = last ? 3 : advCount(r.adv, N), now = Date.now();
+  const rDone = r.finished || (N>0 && r.results.every(x=>bdComplete(r,x)));
   const cert = r.finished ? new Map() : bdCert(r, X, ord.rank), certG = last && !r.finished ? bdCert(r, 1, ord.rank) : new Map();
   const showCh = c.chances && !r.finished && N>0;
   const ch = showCh ? bdChances(ev, r) : null;
@@ -2136,7 +2140,7 @@ function bdBuild(slide){
     else if(cert.get(x.key)==="in") zone = "adv";
     else if(comp && rk!=null && rk<=X && cert.get(x.key)!=="out") zone = "advq";
     const h = BD.hit.get(x.key), hitAge = h ? now-h.t : 1e9, hot = hitAge<6000;
-    const mv = BD.moved.get(x.key), mvOn = mv && now-mv.t<8000 && mv.d;
+    const mv = BD.moved.get(x.key), mvOn = !rDone && mv && now-mv.t<8000 && mv.d;   // po ostatnim wyniku rundy bez strzałek
     const bw = !comp ? bpaWpa(r,x) : null;
     const sTags = bdTags(r, x, cfl, "s"), aTags = comp ? bdTags(r, x, cfl, "a") : [];
     const nd = c.need && !r.finished && !(cert.get(x.key)==="in" && !last) ? bdNeed(r, x, X, last, ord.K) : null, ndL = nd ? nd.filter(q=>!q.none) : [];
@@ -2167,7 +2171,7 @@ function bdBuild(slide){
         chc = last ? `<span class="ch two">${pb(q.g, certG.get(x.key))}${pb(q.x, cert.get(x.key))}</span>` : `<span class="ch${cert.get(x.key)==="in"?" ok":cert.get(x.key)==="out"?" no":""}">${pb(q.x, cert.get(x.key))}</span>`; }
     }
     const pos = rk!=null ? (last && rk<=3 && r.finished ? `<span class="medal m${rk}">${rk}</span>` : rk) : "";
-    const cls = ["bd-r", zone, comp?"":started?"inprog":"wait", hot?"hit":"", bdZ.get(x.key)||""].filter(Boolean).join(" ");
+    const cls = ["bd-r", zone, comp?"":started?(rk!=null && rk<=X ? "inprog top" : "inprog"):"wait", hot?"hit":"", bdZ.get(x.key)||""].filter(Boolean).join(" ");
     return `<div class="${cls}" data-k="${esc(x.key)}"${hot?` style="--hd:-${hitAge}ms"`:""}><span class="p">${pos}</span><span class="nm">${stn.has(x.key)?`<span class="st" title="Miejsce w SF = stanowisko">${stn.get(x.key)}</span>`:""}${stack ? (([sn,fn])=>`<span class="nn" title="${esc(x.name)}"><b class="fit">${esc(sn)}</b>${fn?`<i class="fit">${esc(fn)}</i>`:""}</span>`)(bdSplit(x.name)) : `<b class="fit" title="${esc(x.name)}">${esc(cols===1 ? x.name : bdShort(x.name))}</b>`}${mvOn?`<em class="mv ${mv.d>0?"up":"dn"}">${mv.d>0?"▲"+mv.d:"▼"+(-mv.d)}</em>`:""}</span>${atts}${resCell}${chc}</div>`;
   };
   let colsH = "";
@@ -2188,7 +2192,7 @@ function bdBuild(slide){
   const demoCtl = S.source==="demo" && !slide ? `<span class="bd-demo"><button type="button" id="bdPlay">${BD.demo.play?"❚❚":"▶"}</button><button type="button" id="bdRestart" title="Od początku">⟲</button><button type="button" id="bdEnd" title="Do końca">⏭</button></span>` : "";
   const inner = `${narrow?'<i class="bd-narrow"></i>':""}<div class="bd-cols${one?" one":""}" style="--cols:${cols};--n:${n};--chw:${chw}">${colsH}</div><div class="bd-feed">${demoCtl}${feed}</div>`;
   const sub = r.finished ? "wyniki" : `na żywo · ukończone ${r.results.filter(x=>bdComplete(r,x)).length}/${N}`;
-  return {title:`${evName(ev.id)} · ${rShort(r.number, r.count)}`, sub, inner, ev, r};
+  return {title:`${evName(ev.id)} · ${rShort(r.number, r.count)}${last ? "" : ` · awans top${X}`}`, sub, inner, ev, r};
 }
 function bdCapture(){ const m=new Map(); document.querySelectorAll("#bd .bd-r[data-k]").forEach(e=>m.set(e.dataset.k, e.getBoundingClientRect())); return m; }
 function bdFit(host){

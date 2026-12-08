@@ -2171,7 +2171,7 @@ function bdBuild(slide){
         chc = last ? `<span class="ch two">${pb(q.g, certG.get(x.key))}${pb(q.x, cert.get(x.key))}</span>` : `<span class="ch${cert.get(x.key)==="in"?" ok":cert.get(x.key)==="out"?" no":""}">${pb(q.x, cert.get(x.key))}</span>`; }
     }
     const pos = rk!=null ? (last && rk<=3 && r.finished ? `<span class="medal m${rk}">${rk}</span>` : rk) : "";
-    const cls = ["bd-r", zone, comp?"":started?(rk!=null && rk<=X ? "inprog top" : "inprog"):"wait", hot?"hit":"", bdZ.get(x.key)||""].filter(Boolean).join(" ");
+    const cls = ["bd-r", zone, comp?"":started?(rk!=null && rk<=X && x.attempts.some(a=>a>0) ? "inprog top" : "inprog"):"wait", hot?"hit":"", bdZ.get(x.key)||""].filter(Boolean).join(" ");
     return `<div class="${cls}" data-k="${esc(x.key)}"${hot?` style="--hd:-${hitAge}ms"`:""}><span class="p">${pos}</span><span class="nm">${stn.has(x.key)?`<span class="st" title="Miejsce w SF = stanowisko">${stn.get(x.key)}</span>`:""}${stack ? (([sn,fn])=>`<span class="nn" title="${esc(x.name)}"><b class="fit">${esc(sn)}</b>${fn?`<i class="fit">${esc(fn)}</i>`:""}</span>`)(bdSplit(x.name)) : `<b class="fit" title="${esc(x.name)}">${esc(cols===1 ? x.name : bdShort(x.name))}</b>`}${mvOn?`<em class="mv ${mv.d>0?"up":"dn"}">${mv.d>0?"▲"+mv.d:"▼"+(-mv.d)}</em>`:""}</span>${atts}${resCell}${chc}</div>`;
   };
   let colsH = "";

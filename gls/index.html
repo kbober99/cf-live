@@ -838,7 +838,7 @@ function simRest(comp, start, rnd, gauss){
 
 /* ---------- DEMO: symulacja finału na podstawie wyników zawodników z WCA (2025–2026) ---------- */
 function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const DEMO_SEED = 199847;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
+const DEMO_SEED = 435967;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
 let DEMO_FULL = null;
 function simulateDemo(seed){
   const rnd = mulberry(seed), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
@@ -2008,25 +2008,26 @@ function bdTags(r, x, cfl, kind){
   if(cfl && cfl[kind]===r.key+"|"+x.key) t.push("CFL");
   return t;
 }
-/* „czego potrzebuje”: najwolniejsza ostatnia próba (Ao5) albo kolejna próba (Best of), która daje miejsce ≤ k względem obecnych kompletnych wyników */
+/* „czego potrzebuje”: najwolniejsza ostatnia próba (Ao5) albo kolejna próba (Best of), która daje miejsce ≤ k względem obecnych kompletnych wyników.
+   Ao5: remis średniej rozstrzyga single (ostatnia próba też może go poprawić); pełny remis (średnia i single) = miejsce ex aequo, czyli cel osiągnięty */
 function bdNeed(r, x, X, last, K){
-  const avg = r.format.sortBy==="average", n = r.format.n;
+  const avg = r.format.sortBy==="average", n = r.format.n, inf = v=>v>0?v:Infinity;
   if(avg ? (r.format.id!=="a" || x.attempts.length!==n-1) : (!x.attempts.length || bdComplete(r,x))) return null;
-  // gwarancja 100%: próg = najlepszy wynik, jaki rywal może jeszcze osiągnąć (komplet: wynik, 4 próby: BPA, mniej: dowolnie dobry)
+  // gwarancja 100%: próg = najlepszy wynik, jaki rywal może jeszcze osiągnąć (komplet: wynik, 4 próby: BPA z dowolnie dobrym singlem, mniej: dowolnie dobry)
   const others = r.results.filter(y=>y.key!==x.key).map(y=>{
-    if(bdComplete(r,y)) return avg ? avV(y.average, y.best) : (y.best>0 ? y.best : Infinity);
-    if(avg && y.attempts.length===n-1){ const q = bpaWpa(r,y); return q && q.bpa>0 ? q.bpa : 1e9; }
-    return -Infinity;
-  }).sort((a,b)=>a-b);
-  const f = t => { const c = calcResult(x.attempts.concat([t]), "a"); return avV(c.average, c.best); };
-  return (last ? [["złoto",1],["podium",3]] : [["awans",X]]).map(([lbl,k])=>{
-    if(others.length<k || others[k-1]===-Infinity) return null;   // gwarancji nie da się jeszcze policzyć → BPA/WPA
-    if(others[k-1]===Infinity) return {lbl, any:true};
-    const V = others[k-1];
-    if(!avg){ if(x.best>0 && x.best<V) return null; return {lbl, t:V-1}; }
-    if(f(-1) < V) return {lbl, any:true};
-    if(!(f(1) < V)) return {lbl, none:true};
-    let lo = 1, hi = Math.min(V, 1e9)*3+100; while(lo<hi){ const m=(lo+hi+1)>>1; if(f(m)<V) lo=m; else hi=m-1; }
+    if(bdComplete(r,y)) return avg ? {v:avV(y.average, y.best), s:inf(y.best)} : {v:inf(y.best)};
+    if(avg && y.attempts.length===n-1){ const q = bpaWpa(r,y); return {v:q && q.bpa>0 ? q.bpa : 1e9, s:0}; }
+    return {v:-Infinity, s:0};
+  }).sort((a,b)=>a.v-b.v);
+  const f = t => { const c = calcResult(x.attempts.concat([t]), "a"); return [avV(c.average, c.best), inf(c.best)]; };
+  const better = t => { const [F,S] = f(t); let b = 0; for(const o of others) if(o.v<F || (o.v===F && o.s<S)) b++; return b; };   // rywale na pewno przed nim
+  return (last ? [["złoto",1],["medal",3]] : [["awans",X]]).map(([lbl,k])=>{
+    if(others.length<k || others[k-1].v===-Infinity) return null;   // gwarancji nie da się jeszcze policzyć → BPA/WPA
+    if(!avg){ const V = others[k-1].v; if(V===Infinity) return {lbl, any:true}; if(x.best>0 && x.best<V) return null; return {lbl, t:V-1}; }
+    if(better(-1) < k) return {lbl, any:true};
+    if(better(1) >= k) return {lbl, none:true};
+    const V = others[k-1].v;
+    let lo = 1, hi = (V<1e9 ? V*3 : 3e6)+100; while(lo<hi){ const m=(lo+hi+1)>>1; if(better(m) < k) lo=m; else hi=m-1; }
     return {lbl, t:lo};
   }).filter(Boolean);
 }
@@ -2062,7 +2063,7 @@ function bdBuild(slide){
   const cert = r.finished ? new Map() : bdCert(r, X, ord.rank), certG = last && !r.finished ? bdCert(r, 1, ord.rank) : new Map();
   const showCh = c.chances && !r.finished && N>0;
   const ch = showCh ? bdChances(ev, r) : null;
-  if(ch){ // czekający (bez próby) według szans: F = złoto, potem podium; SF/R1 = awans
+  if(ch){ // czekający (bez próby) według szans: F = złoto, potem medal; SF/R1 = awans
     const sk = x => { const q = ch.get(x.key)||{x:0,g:0}; return last ? q.g*1e3+q.x : q.x; };
     ord.rows = ord.rows.filter(x=>x.attempts.length).concat(ord.rows.filter(x=>!x.attempts.length).sort((a,b)=>sk(b)-sk(a) || a.name.localeCompare(b.name))); }
   // rundy w grupach (3x3 SF): tablica pokazuje grupę, która właśnie układa; po rundzie czołówkę. Miejsca i szanse liczone dla całej rundy.
@@ -2125,7 +2126,7 @@ function bdBuild(slide){
   const chw = !showCh && !(r.finished && !last) ? "0" : last && showCh ? "6.2em" : "4.4em";
   const stack = c.stack!==false, one = cols===1 && !narrow;   // one: finał w 1 kolumnie, szerokie próby z paskiem względem PB
   const pbA = x => { const q = one && x.wcaId && DATA.pbavg && DATA.pbavg[x.wcaId]; return q && q[ev.id] > 0 ? q[ev.id] : 0; };
-  const hd = `<div class="bd-hd"><span class="p">#</span><span class="${stack?"":"l"}">Zawodnik</span>${Array.from({length:n},(_,i)=>`<span class="an">${i+1}</span>`).join("")}<span>${avg?"AVG":"Best"}</span>${chw!=="0"?(last&&showCh?`<span class="ch two"><i>Złoto</i><i>Podium</i></span>`:`<span>${last?"":"Awans"}</span>`):""}</div>`;
+  const hd = `<div class="bd-hd"><span class="p">#</span><span class="${stack?"":"l"}">Zawodnik</span>${Array.from({length:n},(_,i)=>`<span class="an">${i+1}</span>`).join("")}<span>${avg?"AVG":"Best"}</span>${chw!=="0"?(last&&showCh?`<span class="ch two"><i>Złoto</i><i>Medal</i></span>`:`<span>${last?"":"Awans"}</span>`):""}</div>`;
   // finał: miejsce z SF = numer stanowiska (mały kwadracik przed nazwiskiem)
   const prevR = last && r.number>1 ? ev.rounds[r.number-2] : null, stn = new Map();
   if(prevR) (prevR.results||[]).forEach(p=>{ if(p.ranking!=null) stn.set(p.key, (LG.stations && LG.stations[p.ranking]) || p.ranking); });   // GLS: klucz miejsce → stanowisko (profil ligi)
@@ -2140,7 +2141,7 @@ function bdBuild(slide){
     const bw = !comp ? bpaWpa(r,x) : null;
     const sTags = bdTags(r, x, cfl, "s"), aTags = comp ? bdTags(r, x, cfl, "a") : [];
     const nd = c.need && !r.finished && !(cert.get(x.key)==="in" && !last) ? bdNeed(r, x, X, last, ord.K) : null, ndL = nd ? nd.filter(q=>!q.none) : [];
-    const needH = ndL.length ? `<span class="a need${last?" two":""}" title="Ten czas w następnej próbie gwarantuje cel bez względu na wyniki pozostałych (porównanie z BPA rywali; ✓ = wystarczy dowolny wynik, także DNF)">${ndL.length===1 && !last ? `<i>${esc(ndL[0].lbl)}</i><i>${ndL[0].any?"✓":"≤ "+esc(fmtTime(ndL[0].t,ev.id))}</i>` : ndL.map(q=>`<i>${esc(q.lbl)} ${q.any?"✓":"≤"+esc(fmtTime(q.t,ev.id))}</i>`).join("")}</span>` : "";
+    const needH = ndL.length ? `<span class="a need${last?" two":""}" title="Ten czas w następnej próbie gwarantuje cel bez względu na wyniki pozostałych (porównanie z BPA rywali, przy równej średniej decyduje single; ✓ = wystarczy dowolny wynik, także DNF)">${ndL.length===1 && !last ? `<i>${esc(ndL[0].lbl)}</i><i>${ndL[0].any?"✓":"≤ "+esc(fmtTime(ndL[0].t,ev.id))}</i>` : ndL.map(q=>`<i>${esc(q.lbl)} ${q.any?"✓":"≤"+esc(fmtTime(q.t,ev.id))}</i>`).join("")}</span>` : "";
     const pb = pbA(x);
     const pbBar = a => !pb || !(a>0) ? "" : `<i class="pbb${a<=pb?" ok":""}" title="Próba względem PB średniej (${esc(fmtTime(pb,ev.id))})"><b style="width:${Math.round(Math.min(1, pb/a)*100)}%"></b></i>`;
     const pos0 = x.attempts.filter(a=>a>0), bi = pos0.length ? x.attempts.indexOf(Math.min(...pos0)) : -1;   // najlepsza próba = pogrubiona
@@ -2275,10 +2276,10 @@ function renderAdmin(){
         <label>Liczba osób na Tablicy <input id="bMax" type="number" min="4" max="200" value="${bdCfg().max||30}" style="width:80px"></label>
         <label>Finał (16 osób) <select id="bCols"><option value="2"${bdCfg().cols16!==1?" selected":""}>2 kolumny po 8</option><option value="1"${bdCfg().cols16===1?" selected":""}>1 kolumna</option></select></label>
       </div>
-      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i podium (F)</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i medal (F)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bBorder"${bdCfg().border!==false?" checked":""} style="width:auto"> Prawa kolumna w R1/SF: granica awansu (pewni / niepewni / bez szans)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bStack"${bdCfg().stack!==false?" checked":""} style="width:auto"> Nazwisko wyśrodkowane, pod nim imię (odznaczone: „I. Nazwisko”)</label>
-      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bNeed"${bdCfg().need?" checked":""} style="width:auto"> „Czego potrzebuje”: czas na ostatnią próbę (awans / złoto / podium)</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bNeed"${bdCfg().need?" checked":""} style="width:auto"> „Czego potrzebuje”: czas na ostatnią próbę (awans / złoto / medal)</label>
     </div>
     <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Link z ustawieniami</h3>
       <p class="small" style="margin:0 0 10px">Link zapisuje wszystkie obecne ustawienia z tej przeglądarki: zawody, źródło (live/demo), tryb punktów, tablicę, slajdy, wybrane pojedynki. Kto go otworzy, widzi dokładnie ten widok, niezależnie od swoich zapisanych ustawień. Najpierw ustaw wszystko, potem wygeneruj link.</p>

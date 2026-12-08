@@ -27,4 +27,12 @@ s = s[:i] + json.dumps(inl, ensure_ascii=False, separators=(',', ':')).replace('
 s, n = re.subn(r'const EST=\{.*?\};\n', lambda m: 'const EST=' + json.dumps(EST, ensure_ascii=False) + ';\n', s, count=1, flags=re.S); assert n == 1
 n_comp = len(inl['model/roster.json'])
 s, n = re.subn(r'· \d+ zawodników \(lista zgłoszeń z [0-9.]+\)', f'· {n_comp} zawodników (lista zgłoszeń z {REGDATE})', s); assert n == 1
+TXT = [('Przy równej liczbie punktów zawodnicy dzielą miejsce (model nie stosuje kryteriów medalowych z regulaminu).',
+        'Przy równej liczbie punktów decyduje suma punktów bazowych, potem liczba 1., 2., 3.… miejsc (sezon CFL 2026 i CFL FINAL), jak w regulaminie. Wspólne miejsce tylko przy pełnym remisie wszystkich kryteriów.'),
+       ('Przy remisie punktowym nagrody za zajmowane miejsca są dzielone po równo (regulamin rozstrzyga remisy medalami).',
+        'Remis punktowy rozstrzygają kryteria z regulaminu (punkty bazowe, potem liczba 1., 2., 3.… miejsc); nagrody dzielone po równo tylko przy pełnym remisie.')]
+def fix_text(s):
+    for a, b in TXT: s = s.replace(a, b)
+    return s
+s = fix_text(s)
 open(HTML, 'w', encoding='utf-8').write(s); print('ok', len(s), 'EST', sum(len(v) for v in EST.values()))

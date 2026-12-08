@@ -66,25 +66,55 @@ def shared_rank(points):
 
 def tb_norm(name):
     """Klucz osoby jak w tiebreak.json / CF Live: małe litery, bez polskich znaków."""
-    import unicodedata
-    n = name.lower().replace('ł', 'l')
+    import unicodedata, re
+    n = re.sub(r'\s*\(.*?\)', '', name).lower().replace('ł', 'l')
     return ' '.join(''.join(c for c in unicodedata.normalize('NFKD', n) if not unicodedata.combining(c)).split())
 
 
-TB_PLACES = 20   # liczba kolejnych miejsc (1., 2., …) branych pod uwagę przy remisie
+class TieBreak:
+    """Kryteria remisowe: suma punktów bazowych, potem liczba 1., 2., 3.… miejsc (sezon z tiebreak.json + finał).
+    fin_base/fin_place: {konkurencja: {nazwisko: (N,)}} z finału (puste = tylko sezon)."""
+    def __init__(self, names, evs, TB, fin_base, fin_place):
+        self.names, self.evs, self.fb, self.fp = names, evs, fin_base, fin_place
+        self.sb, self.sp = [], []
+        for n in names:
+            s_ = TB.get(tb_norm(n), {}); b = 0; pl = []
+            for e in evs:
+                if e in s_: b += s_[e][0]; pl += [x for x in s_[e][1] if x > 0]
+            self.sb.append(b); self.sp.append(pl)
+
+    def is_static(self, k):
+        n = self.names[k]
+        return not any(n in self.fb.get(e, {}) for e in self.evs)
+
+    def key(self, k, s):
+        n = self.names[k]; b = self.sb[k]; pl = list(self.sp[k])
+        for e in self.evs:
+            if n in self.fb.get(e, {}):
+                b += int(self.fb[e][n][s]); q = int(self.fp[e][n][s])
+                if q > 0: pl.append(q)
+        cnt = [0] * 200
+        for q in pl: cnt[min(q, 200) - 1] += 1
+        return (b, *cnt)            # krotka: porównanie leksykograficzne = regulamin
 
 
-def tb_rank(points, keys):
-    """points: (P, N); keys: lista (P, N) kryteriów remisowych (większe = lepiej), w kolejności ważności.
-    Miejsce: najpierw punkty, potem kolejne kryteria; wspólne miejsce tylko przy pełnym remisie."""
-    K = np.stack([-points] + [-k for k in keys])             # (K, P, N), mniejsze = lepiej
-    order = np.lexsort(K[::-1], axis=0)                      # (P, N) indeksy wg kolejności
-    srt = np.take_along_axis(K, order[None], 1)              # (K, P, N)
-    new = np.ones(points.shape, bool)
-    new[1:] = (srt[:, 1:] != srt[:, :-1]).any(axis=0)
-    idx = np.arange(points.shape[0])[:, None] * np.ones((1, points.shape[1]), int)
-    start = np.maximum.accumulate(np.where(new, idx, 0), axis=0)
-    rk = np.empty_like(order); np.put_along_axis(rk, order, start + 1, 0)
+def tb_rank(points, tb):
+    """points: (P, N). Miejsce wg punktów; remis punktowy rozstrzyga tb (TieBreak), wspólne miejsce tylko przy pełnym remisie."""
+    rk = shared_rank(points)
+    P_, N_ = points.shape
+    static = {k: tb.key(k, 0) for k in range(P_) if tb.is_static(k)}   # bez startu na finale: kryteria stałe
+    # szybka ścieżka: wiersze z remisem punktowym w danej symulacji
+    srt = np.sort(points, axis=0)
+    has_tie = (np.diff(srt, axis=0) == 0).any(axis=0)
+    for s in np.where(has_tie)[0]:
+        col = rk[:, s]
+        u, c = np.unique(col, return_counts=True)
+        for r in u[c > 1]:
+            grp = np.where(col == r)[0]
+            keys = {k: static[k] if k in static else tb.key(k, s) for k in grp}
+            ks = sorted(keys.values(), reverse=True)
+            for k in grp:
+                rk[k, s] = r + sum(1 for kk in ks if kk > keys[k])
     return rk
 
 
@@ -172,20 +202,8 @@ def season(raw_dir, roster_path, standings_path, csv_path, out_path, N_keep=None
     # sezon z tiebreak.json (6 edycji CFL) + finał; OPEN i kategorie po wszystkich 9 konkurencjach
     TB = json.load(open(tb_path, encoding='utf-8')) if tb_path else {}
 
-    def tb_keys(names, evs):
-        byname = {name[i]: pidx[i] for i in ids}
-        base = np.zeros((len(names), N)); cnt = np.zeros((TB_PLACES, len(names), N))
-        for k, n in enumerate(names):
-            s_ = TB.get(tb_norm(n), {})
-            for e in evs:
-                if e in s_:
-                    base[k] += s_[e][0]
-                    for pl in s_[e][1]:
-                        if 1 <= pl <= TB_PLACES: cnt[pl - 1, k] += 1
-                if n in byname:
-                    j = byname[n]; base[k] += detail[e]['base'][j]; pl = detail[e]['place'][j]
-                    for q in range(TB_PLACES): cnt[q, k] += (pl == q + 1)
-        return [base] + list(cnt)
+    fb = {e: {name[i]: detail[e]['base'][pidx[i]] for i in ids} for e in EVENTS}
+    fp = {e: {name[i]: detail[e]['place'][pidx[i]] for i in ids} for e in EVENTS}
 
     def table(cur_list, final_pts, prizes, roster_only_members=None, max_gain=None, tb_evs=EVENTS):
         """cur_list: [[name, pts]] obecna klasyfikacja; final_pts: (P, N) punkty z finału dla zawodników roster."""
@@ -201,8 +219,13 @@ def season(raw_dir, roster_path, standings_path, csv_path, out_path, N_keep=None
         for k, n in enumerate(names):
             if n in byname: fin[k] = final_pts[byname[n]]
         tot = tot + fin
-        rk = tb_rank(tot, tb_keys(names, tb_evs)) if TB else shared_rank(tot)
-        cur_rank = {n: 1 + sum(1 for m in names if cur[m] > cur[n]) for n in names}
+        rk = tb_rank(tot, TieBreak(names, tb_evs, TB, fb, fp)) if TB else shared_rank(tot)
+        if TB:
+            pre = np.array([[cur[n]] for n in names], float)
+            prk = tb_rank(pre, TieBreak(names, tb_evs, TB, {}, {}))[:, 0]
+            cur_rank = {n: int(prk[k]) for k, n in enumerate(names)}
+        else:
+            cur_rank = {n: 1 + sum(1 for m in names if cur[m] > cur[n]) for n in names}
         # pewność matematyczna: maksymalny możliwy przyrost punktów na finale
         mg = {n: (max_gain(n) if n in byname else 0) for n in names}
 

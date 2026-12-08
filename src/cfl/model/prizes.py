@@ -1,6 +1,6 @@
 """Rozkład nagród pieniężnych CFL 2026 (OPEN top10, 9 konkurencji ligowych top3, 3 kategorie top3)
-z 10 000 symulacji finału. Remis punktowy: zawodnicy dzielą po równo sumę nagród za zajmowane miejsca
-(regulamin rozstrzyga remisy medalami z sezonu — tego model nie odtwarza)."""
+z 10 000 symulacji finału. Remis punktowy rozstrzygany regulaminowo (suma bazowych, potem liczba 1., 2., 3.… miejsc,
+sezon z tiebreak.json + finał); nagrody dzielone po równo tylko przy pełnym remisie wszystkich kryteriów."""
 import json, os, csv, numpy as np
 import cfl_points as P
 
@@ -20,7 +20,9 @@ def prize_split(tot, prizes):
             i = j + 1
     return out
 
-def run(raw_dir, roster_path, standings_path, csv_path, out_path):
+def run(raw_dir, roster_path, standings_path, csv_path, out_path, tb_path=None):
+    TB = json.load(open(tb_path, encoding='utf-8')) if tb_path else {}
+    fb, fpl = {}, {}
     roster = json.load(open(roster_path, encoding='utf-8'))
     st = json.load(open(standings_path, encoding='utf-8'))
     name = {r['id']: r['name'] for r in roster}
@@ -37,9 +39,10 @@ def run(raw_dir, roster_path, standings_path, csv_path, out_path):
         base, r1, single, cf, place = P.event_points(z['active'], z['rank'], z['succ'], z['best'])
         last = (np.arange(z['active'].shape[0])[:, None, None] * z['active']).max(axis=0)
         sc = z['succ'].any(axis=0)  # +10 za udaną próbę w dowolnej rundzie (Krzysztof 26.11)
-        fin_ev[e] = {}
+        fin_ev[e] = {}; fb[e] = {}; fpl[e] = {}
         for k, i in enumerate(ids):
             n = name[i]; p = base[k] + r1[k] + single[k]
+            fb[e][n] = base[k]; fpl[e][n] = place[k]
             fin_ev[e][n] = p
             fin_open[n] = fin_open.get(n, 0) + p
             coef[n] = coef.get(n, 0) + cf[k]
@@ -62,6 +65,9 @@ def run(raw_dir, roster_path, standings_path, csv_path, out_path):
             if n not in cur and (not lab.startswith('cat:') or n in cats[lab[4:]]): cur[n] = 0
         names = list(cur)
         tot = np.array([np.broadcast_to(cur[n] + (fin[n] if n in fin else 0), (N,)) for n in names], float)
+        if TB:
+            evs = [lab[3:]] if lab.startswith('ev:') else P.EVENTS
+            tot = -P.tb_rank(tot, P.TieBreak(names, evs, TB, fb, fpl)).astype(float)
         pz = prize_split(tot, prizes)
         for k, n in enumerate(names):
             if pz[k].any():

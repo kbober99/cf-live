@@ -804,10 +804,21 @@ function simRound(evId, rd, people, entered, rnd, gauss){
     safeSet = typ.map(v=>{ const thr = v<=a ? b : a; return v*(1+bp.beta) < (1-SIMDATA.safeMargin)*thr; });
   }
   const res = people.map((p,i)=>{
-    if(entered && entered.has(p.key)) return {...entered.get(p.key)};
+    let known = null;
+    if(entered && entered.has(p.key)){
+      const x = entered.get(p.key), k = x.attempts.length, nc = rd.cutoff ? rd.cutoff.numberOfAttempts : 0;
+      const cutFail = nc && k>=nc && !x.attempts.slice(0,nc).some(a=>a>0 && a<rd.cutoff.attemptResult);
+      if(k>=rd.format.n || cutFail) return {...x};
+      known = x.attempts;   // wynik w trakcie: znane próby zostają, brakujące losujemy
+    }
     const m = getModel(p.key, evId);
     const seq = bp && rd.format.id==="a" ? {safe: safeSet ? safeSet[i] : false, alpha:bp.alpha, beta:bp.beta, gamma:bp.gamma} : null;
-    const att = simAttempts(m, evId, rd, seq, rnd, gauss);
+    let att = simAttempts(m, evId, rd, seq, rnd, gauss);
+    if(known){
+      if(att.length < rd.format.n) att = att.concat(Array(rd.format.n-att.length).fill(-1));
+      att = known.concat(att.slice(known.length));
+      if(rd.cutoff){ const nc = rd.cutoff.numberOfAttempts; if(!att.slice(0,nc).some(x=>x>0 && x<rd.cutoff.attemptResult)) att = att.slice(0,nc); }
+    }
     const c = calcResult(att, rd.format.id);
     return {key:p.key, name:p.name, attempts:att, best:c.best, average:c.average, ranking:null};
   });

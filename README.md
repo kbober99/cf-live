@@ -15,3 +15,8 @@ Predykcje CFL Final Stryków 2026 (dashboard symulacji): https://kbober99.github
 - `gls/index.html` to ta sama aplikacja z profilem ligi GLS (punktacja GLS 2026, OPEN + Seniorzy z 3x3, motyw GLS). Strona: https://kbober99.github.io/cf-live/gls/
 - `gls/predykcje.html` to dashboard symulacji GLS Gdańsk Final 2026 (10 000 przebiegów).
 - Budowanie: `python3 src/build_gls.py` (dane w `src/gls/`: klasyfikacje przed finałem z gls.pawelduraj.dev, lista zgłoszeń, rundy, modele KDE). Skrypty symulacji i punktacji GLS w `src/gls/model/`.
+
+## Etna Open 2026 (Katania, 18–20.12.2026)
+
+- `etna/predykcje.html` to dashboard symulacji Etna Open 2026 (17 konkurencji, 75 zawodników, 10 000 przebiegów), ten sam silnik co predykcje CFL, bez klasyfikacji ligowej. Strona: https://kbober99.github.io/cf-live/etna/predykcje.html
+- Budowanie: `src/etna/model/sim.py` (algorytm CFL, wariant v1, dodany format `D` = dual rounds: dwie rundy Ao5 bez eliminacji, liczy się lepsza średnia), potem `python3 src/etna/build_dash.py predykcje.html etna/predykcje.html <katalog modelu>`. Lista zgłoszeń i rundy w `src/etna/data/`.

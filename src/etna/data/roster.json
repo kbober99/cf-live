@@ -1,0 +1,1116 @@
+[
+ {
+  "id": "2016GAMM01",
+  "name": "Vincenzo Maria Gammino",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333bf",
+   "333fm",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2012CAPP01",
+  "name": "Gabriele Cappelletti",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333bf",
+   "333fm",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1",
+   "444bf",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2009PROV01",
+  "name": "Matteo Provasi",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333bf",
+   "333fm",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2012CANT02",
+  "name": "Simone Cantarelli",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333fm",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2011SZAT01",
+  "name": "Wojciech Szatanowski",
+  "country": "PL",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333bf",
+   "333fm",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2013TRAM03",
+  "name": "Giovanni Tramontano",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333bf",
+   "333fm",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2022GRAV05",
+  "name": "Carmela Gravano",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "333bf",
+   "333fm",
+   "333oh",
+   "clock",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2021MARC03",
+  "name": "Chiara Marcucci",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333bf",
+   "333fm",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2021NOVI01",
+  "name": "Alessia Novizio",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333bf",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2022LODA01",
+  "name": "Nicolo David Lodato",
+  "country": "IT",
+  "events": [
+   "333",
+   "444",
+   "555",
+   "333bf",
+   "333oh"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2016RACI03",
+  "name": "Riccardo Raciti",
+  "country": "SK",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333fm",
+   "333oh",
+   "clock",
+   "pyram",
+   "skewb"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2018LOCA01",
+  "name": "Valerio Locatelli",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333bf",
+   "333fm",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "444bf",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2024BAND11",
+  "name": "Giuseppe Bandiera",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333fm",
+   "333oh",
+   "minx",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2023MERC11",
+  "name": "Andrea Mercurio",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY01",
+  "name": "Luca Lo Presti",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2018CUSC01",
+  "name": "Lorenzo Giovanni Cuscani",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "333bf",
+   "333fm",
+   "333oh",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2026PITR01",
+  "name": "Matteo Pitruzzello",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2022SPIT03",
+  "name": "Matteo Spitaleri",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "333oh",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2024RUSS02",
+  "name": "Gabriel La Russa",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333fm",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2025CADI02",
+  "name": "Chiara Cadile",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "555",
+   "clock",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2016PAOL01",
+  "name": "Damiano Di Paola",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333bf",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2019CAMI03",
+  "name": "Davide Camilleri",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333oh"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY02",
+  "name": "Maurizio Calvo",
+  "country": "IT",
+  "events": [
+   "333",
+   "222"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY03",
+  "name": "Gabriele Francesco Bruno",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2021HUEB01",
+  "name": "Noemi Hueber",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333bf",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1",
+   "444bf",
+   "555bf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2021NARB01",
+  "name": "Dario Angelo Narbone",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333fm",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2025BATT17",
+  "name": "Yutaka Battur (バットゥル豊)",
+  "country": "JP",
+  "events": [
+   "clock",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2018MICI01",
+  "name": "Ivan Micieli",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333oh"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2024PERD01",
+  "name": "Alessia Perdichizzi",
+  "country": "IT",
+  "events": [
+   "444",
+   "555",
+   "333fm",
+   "minx"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2022ZUCC02",
+  "name": "Cristian Zucchero",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY04",
+  "name": "Noam Rabinowitch",
+  "country": "BE",
+  "events": [
+   "333",
+   "222"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2016LONG18",
+  "name": "Gabriele Longo",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333oh",
+   "minx"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2018CLEM06",
+  "name": "Andrea Clementi",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333bf",
+   "333fm",
+   "333oh",
+   "pyram",
+   "skewb"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2022CONT10",
+  "name": "Angelo Contrino",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333fm",
+   "333oh",
+   "minx",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2018DUBI01",
+  "name": "Łukasz Dubicki",
+  "country": "PL",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333bf",
+   "333fm",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2023DUBI01",
+  "name": "Arkadiusz Dubicki",
+  "country": "PL",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2018DUBI04",
+  "name": "Joanna Dubicka",
+  "country": "PL",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "minx"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2018FANG23",
+  "name": "Flavia Fangano",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333oh",
+   "pyram",
+   "skewb"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2026RINA01",
+  "name": "Lorenzo Rinaldi",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "minx"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2016GULI02",
+  "name": "Salvatore Gulisano",
+  "country": "IT",
+  "events": [
+   "333",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333bf",
+   "333oh",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2012PLAC01",
+  "name": "Gianluca Placenti",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333bf",
+   "333fm",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1",
+   "444bf",
+   "555bf",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY05",
+  "name": "Giovanni Chiara",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2018SCAL02",
+  "name": "Claudio Fabrizio Scalia",
+  "country": "IT",
+  "events": [
+   "777",
+   "444bf",
+   "555bf",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2025GIRE03",
+  "name": "Gabriele Girelli",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333oh",
+   "pyram",
+   "skewb"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY06",
+  "name": "Thomas Longo",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333oh",
+   "minx",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2019GAMM02",
+  "name": "Gioele Maria Gammino",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2022PEZZ03",
+  "name": "Riccardo Pezzinga",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2024NICO03",
+  "name": "Andrea Nicolini",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2018AIEL01",
+  "name": "Lucrezia Aiello",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2024PAGO01",
+  "name": "Giuseppe Pagoria",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "333oh",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2016CANC03",
+  "name": "Samuele Cancemi",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333fm"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2025GEMM01",
+  "name": "Adamaria Gemma",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "clock",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY07",
+  "name": "Gabriele Arcidiacono",
+  "country": "IT",
+  "events": [
+   "333",
+   "222"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2017BARI03",
+  "name": "Silvia Boscolo Bariga",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY08",
+  "name": "Raffaele Bergamo",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY09",
+  "name": "Cristiano Bernabei",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2018SCAL03",
+  "name": "Piernicola Scalzi",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "333oh",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2019SCAL01",
+  "name": "Giandomenico Scalzi",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "333oh",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2025CARU02",
+  "name": "Davide Caruccio",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "333bf",
+   "333oh",
+   "pyram",
+   "skewb"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2013RUKS01",
+  "name": "Szymon Ruksza",
+  "country": "PL",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333bf",
+   "333fm",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1",
+   "444bf",
+   "555bf",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2014MAGA02",
+  "name": "Benjamin Sanchez Magaña",
+  "country": "MX",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333bf",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2024MART68",
+  "name": "Myriam Daniela Sancliment Martínez",
+  "country": "MX",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "333bf",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY10",
+  "name": "Paolo Oddo",
+  "country": "IT",
+  "events": [
+   "333",
+   "222"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2016NICO02",
+  "name": "Luca Nicolosi",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "clock",
+   "pyram",
+   "skewb"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2025JELE02",
+  "name": "Ella Jelenská",
+  "country": "SK",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333bf",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2024VERZ01",
+  "name": "Edoardo Salvatore Verzì",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "666",
+   "777",
+   "333fm",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY11",
+  "name": "Manuel Saporito",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2022VITA02",
+  "name": "Zénó Vitale",
+  "country": "HU",
+  "events": [
+   "333",
+   "222",
+   "333oh"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY12",
+  "name": "Alessandro Paolo Renzo",
+  "country": "IT",
+  "events": [
+   "333",
+   "222"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2021KACZ01",
+  "name": "Michał Kaczmarek",
+  "country": "PL",
+  "events": [
+   "333bf",
+   "333fm",
+   "444bf",
+   "555bf",
+   "333mbf"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY13",
+  "name": "Enrico Oliveri",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "pyram"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2024AMAT01",
+  "name": "Raffaele Amato",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333oh",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "2022MICE01",
+  "name": "Matteo Miceli",
+  "country": "IT",
+  "events": [
+   "333",
+   "222",
+   "444",
+   "555",
+   "333oh",
+   "clock",
+   "minx",
+   "pyram",
+   "skewb",
+   "sq1"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY14",
+  "name": "Domenico Imbesi",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ },
+ {
+  "id": "NOWY15",
+  "name": "Samuele Bassetta",
+  "country": "IT",
+  "events": [
+   "333"
+  ],
+  "reserve": false
+ }
+]

@@ -1,0 +1,59 @@
+{
+ "333": {
+  "alpha": 0.807,
+  "beta": 0.0088,
+  "n_safe": 10989,
+  "gamma": 4.912,
+  "n_risk": 308
+ },
+ "222": {
+  "alpha": 0.742,
+  "beta": 0.0045,
+  "n_safe": 12074,
+  "gamma": 2.989,
+  "n_risk": 577
+ },
+ "444": {
+  "alpha": 0.817,
+  "beta": 0.0202,
+  "n_safe": 3584,
+  "gamma": 3.273,
+  "n_risk": 135
+ },
+ "333oh": {
+  "alpha": 0.642,
+  "beta": 0.0159,
+  "n_safe": 3568,
+  "gamma": 3.918,
+  "n_risk": 113
+ },
+ "clock": {
+  "alpha": 0.579,
+  "beta": 0.0382,
+  "n_safe": 26175,
+  "gamma": 1.973,
+  "n_risk": 4239
+ },
+ "minx": {
+  "alpha": 0.628,
+  "beta": 0.0055,
+  "n_safe": 1327,
+  "gamma": 2.162,
+  "n_risk": 43
+ },
+ "pyram": {
+  "alpha": 0.862,
+  "beta": 0.0073,
+  "n_safe": 7626,
+  "gamma": 3.173,
+  "n_risk": 342
+ },
+ "skewb": {
+  "alpha": 0.94,
+  "beta": 0.01,
+  "n_safe": 5067,
+  "gamma": 4.461,
+  "n_risk": 247
+ },
+ "_pooled_gamma": 2.162
+}

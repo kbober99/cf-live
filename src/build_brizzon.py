@@ -8,6 +8,7 @@ FIN = sorted((k.replace('-r', '-') for k in sch['start'] if k.endswith('-r2')), 
 profile = dict(
     id='brizzon', short='BrizZon', finalId=ID, finalName=NAME, theme='brizzon', lsPrefix='brizzonlive:',
     league=[], cats={}, schedule=R1 + FIN, parallel=R1, dayBreak=len(R1), days=['Czwartek', 'Piątek'], demoStart=2,
+    groupTimes=sch['groupTimes'],
     shared=sch['shared'],                                    # 35:00 łącznie na całą R1
     simOrder=['clock', 'sq1', '333bf', 'minx', '777'],       # założenie demo: najdłuższe konkurencje na koniec limitu
     publicUrl='https://kbober99.github.io/cf-live/brizzon/',

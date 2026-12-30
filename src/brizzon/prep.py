@@ -5,7 +5,7 @@ sys.path.insert(0, SIM); import sim, numpy as np
 w = json.load(open(wcif)); dates = json.load(open(D+'/comp_dates.json')); dump = lambda n, o: json.dump(o, open(f'{O}/{n}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 P = [p for p in w['persons'] if p.get('registration') and p['registration']['status'] == 'accepted' and p['registration']['isCompeting']]
 roster = [{'id': p['wcaId'] or 'NOWY_%d' % p['registrantId'], 'name': p['name'], 'events': p['registration']['eventIds'], 'reserve': False} for p in P]
-acts, sched = {}, {}
+acts, sched, gt = {}, {}, {}
 for v in w['schedule']['venues']:
     for r in v['rooms']:
         for a in r['activities']:
@@ -13,7 +13,9 @@ for v in w['schedule']['venues']:
             if re.match(r'^\w+-r\d+$', c): sched[c] = min(sched.get(c, '9'), a['startTime'])
             for ch in a['childActivities']:
                 m = re.match(r'^(\w+)-r1-g(\d+)$', ch['activityCode'])
-                if m: acts[ch['id']] = (m[1], int(m[2]))
+                if m:
+                    acts[ch['id']] = (m[1], int(m[2])); g = gt.setdefault(int(m[2]), {'n': int(m[2]), 'start': ch['startTime'], 'end': ch['endTime']})
+                    g['start'] = min(g['start'], ch['startTime']); g['end'] = max(g['end'], ch['endTime'])
 groups = {}
 for p in P:
     for a in p['assignments']:
@@ -45,5 +47,5 @@ for ev in rounds:
             x = next((x['best'] for x in (per[i].get('rank') or {}).get(t, []) if x['eventId'] == e), None)
             if x: pb[t].setdefault(i, {})[e] = x
 dump('models', {'models': out, 'behavior': {k: v for k, v in sim.BEHAVIOR.items() if k in ('clock', 'minx')}, 'safeMargin': sim.SAFE_MARGIN})
-dump('roster', roster); dump('groups', groups); dump('rounds', rounds); dump('pbsgl', pb['singles']); dump('pbavg', pb['averages']); dump('schedule', {'start': sched, 'shared': shared})
+dump('roster', roster); dump('groups', groups); dump('rounds', rounds); dump('pbsgl', pb['singles']); dump('pbavg', pb['averages']); dump('schedule', {'start': sched, 'shared': shared, 'groupTimes': [gt[k] for k in sorted(gt)]})
 print(len(roster), shared, sched, {e: sorted(set(g.values())) for e, g in groups.items()}, {e: len(g) for e, g in groups.items()})

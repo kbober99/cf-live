@@ -194,6 +194,7 @@ pre.out{background:var(--surface-2);padding:10px;font-size:12px;white-space:pre-
 #slides table{font-size:3.6vh}
 #slides th{background:transparent;color:rgba(255,255,255,.6);border-bottom:.3vh solid rgba(255,255,255,.25);font-size:1.7vh;padding:.9vh .8vw}
 #slides td{border-bottom:1px solid rgba(255,255,255,.12);padding:1.35vh .8vw;color:#fff}
+#slides td.c.hasrec{padding-left:4.8vw;padding-right:4.8vw}
 #slides td.att{font-size:2.6vh;color:rgba(255,255,255,.85)}
 #slides td.att.x{color:rgba(255,255,255,.4)}
 #slides td.res{font-size:4vh}
@@ -499,6 +500,7 @@ html.screen.idle #rmFs{opacity:0;pointer-events:none}
 #rmDot{position:fixed;left:12px;bottom:12px;z-index:70;background:#5a1a2a;color:#fff;font-size:12px;padding:4px 10px;font-family:var(--head);letter-spacing:.06em;text-transform:uppercase}
 #rmDot[hidden]{display:none}
 @media (prefers-reduced-motion: reduce){.bd-r.hit,.bd-r .a.nw,.bd-feed .fi.new{animation:none}}
+html.noleague .lgonly{display:none!important}
 </style>
 
 <header class="brand">
@@ -598,12 +600,13 @@ const LINK = (()=>{ try{
   return j && j.v===1 ? j : null;
 }catch(e){ return null; } })();
 const LS_OV = (LINK && LINK.ls) || {};
+const LS_NS = LG.lsPrefix || "cflive:";   // osobna przestrzeń ustawień, gdy kilka instancji stoi na jednej domenie
 const LS = {
   get(k,d){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)){ const v=LS_OV[k]; return v==null?d:v; }
-    try{const v=localStorage.getItem("cflive:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    try{const v=localStorage.getItem(LS_NS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   raw(k){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)) return LS_OV[k]==null?null:LS_OV[k];
-    try{const v=localStorage.getItem("cflive:"+k);return v==null?null:JSON.parse(v)}catch(e){return null} },
-  set(k,v){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)) LS_OV[k]=v; try{localStorage.setItem("cflive:"+k,JSON.stringify(v))}catch(e){}
+    try{const v=localStorage.getItem(LS_NS+k);return v==null?null:JSON.parse(v)}catch(e){return null} },
+  set(k,v){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)) LS_OV[k]=v; try{localStorage.setItem(LS_NS+k,JSON.stringify(v))}catch(e){}
     try{ rmOnSet(k); }catch(e){} }
 };
 const LINK_KEYS = ["cfg","comp","ptsMode","charts","duelSlides","slideSel","duelSkipDecided","board","slInt","slTypes","slSmooth","demoStep2"];
@@ -634,7 +637,7 @@ const S = {
   comp: null,             // znormalizowane zawody
   cfl: null,              // wynik obliczeń
   err: null, updated: null, loading: false,
-  demoStep: LS.get("demoStep2", 20), demoPlay: null,
+  demoStep: LS.get("demoStep2", LG.demoStart ?? 20), demoPlay: null,
   prevTotals: {}, roundCache: {}, liveId: {}, timer: null, showAll: {}
 };
 const compCfg = () => cfg.competitions.find(c=>c.wcaId===S.compId) || cfg.competitions[0];
@@ -675,7 +678,7 @@ function fmtTime(cs, ev){
 function evIcon(id, cls=""){ const p = DATA.icons && DATA.icons[id]; return p ? `<svg class="evi ${cls}" viewBox="0 0 500 500" fill="currentColor" aria-hidden="true">${p}</svg>` : ""; }
 function evLabel(id){ return `<span class="evl">${evIcon(id)}<span>${esc(evName(id))}</span></span>`; }
 function rShort(num, count){ if(num===count) return "F"; if(count===3&&num===2) return "SF"; return "R"+num; }
-const EV_SHORT = {"333":"3x3","222":"2x2","444":"4x4","333bf":"BLD","333oh":"OH","clock":"Clock","minx":"Mega","pyram":"Pyra","skewb":"Skewb"};
+const EV_SHORT = {"333":"3x3","222":"2x2","444":"4x4","333bf":"BLD","333oh":"OH","clock":"Clock","minx":"Mega","pyram":"Pyra","skewb":"Skewb","sq1":"SQ-1","555":"5x5","666":"6x6","777":"7x7"};
 function roundName(num, count){ if(num===count) return "Finał"; if(count===3&&num===2) return "Półfinał"; return "Runda "+num; }
 const evName = (id, fallback) => EV_NAME[id] || fallback || id;
 const plural = (n, a, b, c) => n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
@@ -783,6 +786,24 @@ function simAttempts(m, evId, rd, seq, rnd, gauss){
   if(rd.cutoff){ const nc = rd.cutoff.numberOfAttempts; if(!att.slice(0,nc).some(x=>x>0 && x<rd.cutoff.attemptResult)) att = att.slice(0,nc); }
   return att;
 }
+/* wspólny limit na kilka rund (np. 35:00 na wszystkie konkurencje R1): czasu DNF nie ma w WCA Live, więc liczymy go z mediany zawodnika */
+const isShared = key => !!(LG.shared && LG.shared.rounds.includes(key));
+function applyBudget(att, left, md, from=0){
+  const out = att.slice(0, from); let over = left<=0;
+  for(let k=from;k<att.length;k++){
+    if(over){ out.push(-2); continue; }
+    left -= att[k]>0 ? att[k] : att[k]===-1 ? (md||0) : 0;
+    if(left<0){ out.push(-1); over = true; } else out.push(att[k]);
+  }
+  return {att:out, left:Math.max(0,left)};
+}
+function sharedUsed(comp, key, skip){
+  let cs = 0, est = 0, dnf = 0;
+  for(const ev of comp.events) for(const r of ev.rounds){ if(!isShared(r.key) || r.key===skip) continue;
+    const x = r.results.find(y=>y.key===key); if(!x) continue;
+    for(const a of x.attempts){ if(a>0) cs += a; else if(a===-1){ dnf++; const m = getModel(key, ev.id); est += m && m.md ? m.md : 0; } } }
+  return {cs, est, dnf};
+}
 function roundInfo(evId, r, ri, count){
   const cfgR = (DATA.rounds.find(e=>e.id===evId)||{rounds:[]}).rounds[ri] || {};
   return {format:r.format, cutoff:r.cutoff||null, adv:r.adv||null, tl: cfgR.timeLimit ?? null, cumulative: !!cfgR.cumulative, last: ri===count-1};
@@ -807,7 +828,8 @@ function simRound(evId, rd, people, entered, rnd, gauss){
     if(entered && entered.has(p.key)) return {...entered.get(p.key)};
     const m = getModel(p.key, evId);
     const seq = bp && rd.format.id==="a" ? {safe: safeSet ? safeSet[i] : false, alpha:bp.alpha, beta:bp.beta, gamma:bp.gamma} : null;
-    const att = simAttempts(m, evId, rd, seq, rnd, gauss);
+    let att = simAttempts(m, evId, rd, seq, rnd, gauss);
+    if(rd.budget){ const q = applyBudget(att, rd.budget.get(p.key) ?? LG.shared.cs, m && m.md); att = q.att; rd.budget.set(p.key, q.left); }
     const c = calcResult(att, rd.format.id);
     return {key:p.key, name:p.name, attempts:att, best:c.best, average:c.average, ranking:null};
   });
@@ -844,18 +866,19 @@ const DEMO_SEED = 3141;   // losowanie demo; build.py wstawia nowe ziarno przy k
 let DEMO_FULL = null;
 function simulateDemo(seed){
   const rnd = mulberry(seed), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
-  const roster = DATA.roster, pbs = {};
-  return DATA.rounds.map(e=>{
+  const roster = DATA.roster, pbs = {}, budget = LG.shared ? new Map() : null;
+  const ord = LG.simOrder ? LG.simOrder.map(id=>DATA.rounds.find(e=>e.id===id)) : DATA.rounds;
+  const sim = ord.map(e=>{
     const ev = {id:e.id, name:evName(e.id), rounds:[]};
     let people = roster.filter(p=>p.events.includes(e.id)).map(p=>({key:aliasKey(p.name), name:p.name, id:p.id}));
     const byKey = new Map(people.map(p=>[p.key,p]));
     e.rounds.forEach((rc,ri)=>{
       const fmt = rc.format, nAtt = fmt==="a"?5:fmt==="5"?5:fmt==="3"?3:fmt==="m"?3:1;
       const format = {id:fmt, n:nAtt, sortBy: fmt==="a"||fmt==="m" ? "average" : "best"};
-      const rd = {format, cutoff:rc.cutoff||null, adv:rc.advancementCondition||null, tl:rc.timeLimit??null, cumulative:!!rc.cumulative, last: ri===e.rounds.length-1};
+      const rd = {format, cutoff:rc.cutoff||null, adv:rc.advancementCondition||null, tl:rc.timeLimit??null, cumulative:!!rc.cumulative, last: ri===e.rounds.length-1, budget: isShared(e.id+"-"+(ri+1)) ? budget : null};
       const results = simRound(e.id, rd, people, null, rnd, gauss);
       results.forEach(r=>{ const p=byKey.get(r.key); r.wcaId = p && !/^(NOWY|NOID_)/.test(p.id) ? p.id : null; r.country="PL"; r.advancing=false;
-        const k=e.id+"|"+r.key; if(!(k in pbs)){ const m=getModel(r.key,e.id); pbs[k]= m&&m.n ? m.pb : Infinity; }
+        const k=e.id+"|"+r.key; if(!(k in pbs)){ const m=getModel(r.key,e.id); const ps = p && DATA.pbsgl && DATA.pbsgl[p.id]; pbs[k]= ps && ps[e.id] ? ps[e.id] : m&&m.n ? m.pb : Infinity; }
         r.srec = null; if(r.best>0 && r.best<pbs[k]){ r.srec="PR"; pbs[k]=r.best; }
         const ka="a|"+k; if(!(ka in pbs)){ const pa = p && DATA.pbavg && DATA.pbavg[p.id]; pbs[ka] = pa && pa[e.id] ? pa[e.id] : Infinity; }   // PB średniej z WCA
         r.arec = null; if(r.average>0 && r.average<pbs[ka]){ r.arec="PR"; pbs[ka]=r.average; } });
@@ -865,12 +888,14 @@ function simulateDemo(seed){
     });
     return ev;
   });
+  return DATA.rounds.map(e=>sim.find(x=>x.id===e.id));
 }
 function shuffle(a, rnd){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 /* kroki demo: R1 = kolejne grupy z planu (G1, G2, …), SF i F wpisywane jednym krokiem */
 const DEMO_GROUPS = (()=>{ const g = {}; for(const e in (DATA.groups||{})){ g[e] = {}; for(const n in DATA.groups[e]) g[e][norm(n)] = DATA.groups[e][n]; } return g; })();
 const nGroups = e => Math.max(1, ...Object.values(DEMO_GROUPS[e]||{}).concat([1]));
-const DEMO_STEPS = SCHEDULE.flatMap((key,idx)=>{ const [e,n] = key.split("-"); const k = n==="1" ? nGroups(e) : 1; return Array.from({length:k},(_,sub)=>({idx, sub, of:k})); });
+const PAR = LG.parallel || [];
+const DEMO_STEPS = SCHEDULE.flatMap((key,idx)=>{ if(PAR.includes(key)){ if(key!==PAR[0]) return []; const k = Math.max(...PAR.map(q=>nGroups(q.split("-")[0]))); return Array.from({length:k},(_,sub)=>({idx, sub, of:k, par:true})); } const [e,n] = key.split("-"); const k = n==="1" ? nGroups(e) : 1; return Array.from({length:k},(_,sub)=>({idx, sub, of:k})); });
 const DEMO_MAX = DEMO_STEPS.length;
 function demoGroupOf(e, key){ const g = DEMO_GROUPS[e] && DEMO_GROUPS[e][key]; return g || nGroups(e); }  // spoza planu: ostatnia grupa
 function demoSnapshot(step){
@@ -879,8 +904,9 @@ function demoSnapshot(step){
   const events = DEMO_FULL.map(ev=>({id:ev.id, name:ev.name, rounds: ev.rounds.map(r=>{
     const idx = SCHEDULE.indexOf(r.key);
     let open=false, finished=false, results=[];
-    if(idx<cur){ open=true; finished=true; results=r.full.map(x=>({...x, attempts:x.attempts.slice()})); }
-    else if(idx===cur && step<DEMO_MAX){
+    const parNow = step<DEMO_MAX && st.par && PAR.includes(r.key);
+    if(idx<cur && !parNow){ open=true; finished=true; results=r.full.map(x=>({...x, attempts:x.attempts.slice()})); }
+    else if(parNow || (idx===cur && step<DEMO_MAX)){
       open=true;
       // R1: wpisane wszystkie grupy przed bieżącą; SF/F: runda otwarta, jeszcze bez wyników
       const inSet = new Set(r.number===1 ? r.full.filter(x=>demoGroupOf(ev.id, x.key) <= st.sub).map(x=>x.key) : []);
@@ -895,7 +921,8 @@ function demoSnapshot(step){
 }
 function demoStageLabel(step){
   if(step>=DEMO_MAX) return "Zawody zakończone";
-  const st = DEMO_STEPS[step], [e,n] = SCHEDULE[st.idx].split("-"), day = st.idx<LG.dayBreak?"Sobota":"Niedziela";
+  const st = DEMO_STEPS[step], [e,n] = SCHEDULE[st.idx].split("-"), day = (LG.days||["Sobota","Niedziela"])[st.idx<LG.dayBreak?0:1];
+  if(st.par) return `${day}: Runda 1 wszystkich konkurencji (${st.sub ? `wpisane grupy G1${st.sub>1?"–G"+st.sub:""} z ${st.of}` : "start, grupa G1"})`;
   const what = n==="1" ? (st.sub ? `wpisane grupy G1${st.sub>1?"–G"+st.sub:""} z ${st.of}` : "start, grupa G1") : "start rundy";
   const rc = (DATA.rounds.find(x=>x.id===e)||{rounds:[0,0,0]}).rounds.length;
   return `${day}: ${evName(e)} ${roundName(+n,rc)} (${what})`;
@@ -911,6 +938,7 @@ async function gql(query, variables){
 }
 async function findLiveId(cc){
   if(S.liveId[cc.wcaId]) return S.liveId[cc.wcaId];
+  if(cc.liveId) return cc.liveId;
   const q = `query($f:String){competitions(filter:$f,limit:50){id wcaId name}}`;
   const tries = [cc.search, cc.name, cc.wcaId].filter(Boolean);
   for(const f of tries){
@@ -1418,10 +1446,10 @@ function placesTxt(pl){ const n={2:"srebro",3:"brąz"};
 const duelKey = d => d.table+"|"+d.places.join(",");
 function duelSel(){ return LS.get("duelSlides", {}); }
 function duelOnSlides(d){ if(duelSel()[duelKey(d)]===false) return false; return !(d.decided && LS.get("duelSkipDecided", true)); }
-window.addEventListener("storage", e=>{ if(e.key==="cflive:slInt"){ SL.interval = LS.get("slInt",12); if(!$("#slides").hidden) armSlide(); }
-  if(e.key && (e.key.startsWith("cflive:duel") || e.key==="cflive:slideSel" || e.key==="cflive:charts" || e.key==="cflive:board") && !$("#slides").hidden) drawSlide();
-  if(e.key==="cflive:board" && route()==="tablica") render();
-  if(e.key==="cflive:ptsMode"){ recalcCFL(); if(!$("#slides").hidden) drawSlide(); else if(route()!=="admin") render(); } });
+window.addEventListener("storage", e=>{ if(e.key===LS_NS+"slInt"){ SL.interval = LS.get("slInt",12); if(!$("#slides").hidden) armSlide(); }
+  if(e.key && (e.key.startsWith(LS_NS+"duel") || e.key===LS_NS+"slideSel" || e.key===LS_NS+"charts" || e.key===LS_NS+"board") && !$("#slides").hidden) drawSlide();
+  if(e.key===LS_NS+"board" && route()==="tablica") render();
+  if(e.key===LS_NS+"ptsMode"){ recalcCFL(); if(!$("#slides").hidden) drawSlide(); else if(route()!=="admin") render(); } });
 function ctxAlive(k,e){ return S.cfl && S.cfl.aliveEv ? S.cfl.aliveEv(k,e) : false; }
 function recalcCFL(){ if(!S.comp) return; S.cfl = computeCFL(S.comp); attachLive(); }
 function computeDuels(cfl){
@@ -1617,6 +1645,14 @@ td.big.em{color:var(--fg)}
 #slides .s-logo img{height:4.2vh;width:4.2vh;display:block}
 #slides .s-logo b{background:none;color:#F5922F;padding:0}
 `]];
+/* BrizZon Sylwester Open: granat i żółty z logo zawodów */
+THEMES.brizzon = [["--m1:#D4AF37","--m1:#F2C230"],["#D4AF37","#F7DF4B"],["rgba(212,175,55,","rgba(247,223,75,"],["#E6C352","#FBEA85"],["#E2C25A","#FBEA85"],
+  ["#0A0A0A","#0A1826"],["#000000","#081420"],[/#000(?![0-9A-Fa-f])/g,"#081420"],["#050505","#081420"],["#141414","#11263A"],["#1D1C1A","#18334D"],["#2C2A25","#2B4C6C"],
+  ["#F3EFE6","#F4F8FB"],["#A39E92","#9FB6CA"],["rgba(243,239,230,","rgba(244,248,251,"],["#B9B3A6","#AFC3D4"],["#2e260c","#2b3a1c"],["#16130a","#142a33"],
+  [/$/, `
+.logo img{width:42px;height:42px;display:block}
+#slides .s-logo img{height:5vh;width:5vh;display:block}
+`]];
 let THEME_CUR = "gold", THEME_CSS0 = null;
 function applyTheme(){
   const cc = compCfg(), t = cc.theme || ((isFinalComp() || LG.id!=="cfl") ? LG.theme : "cf");
@@ -1627,6 +1663,7 @@ function applyTheme(){
 }
 function render(){
   applyTheme();
+  document.documentElement.classList.toggle("noleague", !cfg.competitions.some(c=>c.league));
   renderChrome();
   const r = route();
   if(r==="slajdy"){ openSlides(); return; }
@@ -1715,7 +1752,7 @@ function viewRound(key){
   if(!r) return `<p>Nie ma takiej rundy.</p>`;
   const tabs = ev.rounds.map(x=>`<a class="chip${x.key===key?" on":""}" href="#runda-${x.key}">${esc(x.name)}</a>`).join("");
   let h = `<div class="row" style="justify-content:space-between"><h1>${esc(ev.name)} · ${esc(r.name)}</h1>${r.open?`<a class="btn" href="#slajdy" style="text-decoration:none">▶ Ta runda na slajdach</a>`:""}</div>
-    <p class="sub">${esc(fmtLabel(r))}${r.cutoff?` · cutoff ${esc(fmtTime(r.cutoff.attemptResult,ev.id))} w ${r.cutoff.numberOfAttempts} próbach`:""}${r.adv?` · awans: ${r.adv.type==="ranking"?"top "+r.adv.level:r.adv.type==="percent"?r.adv.level+"%":"wynik lepszy niż "+fmtTime(r.adv.level,ev.id)}`:""} · ${roundStatus(r).replace(/<[^>]+>/g,"")}</p>
+    <p class="sub">${esc(fmtLabel(r))}${r.cutoff?` · cutoff ${esc(fmtTime(r.cutoff.attemptResult,ev.id))} w ${r.cutoff.numberOfAttempts} próbach`:""}${r.adv?` · awans: ${r.adv.type==="ranking"?"top "+r.adv.level:r.adv.type==="percent"?r.adv.level+"%":"wynik lepszy niż "+fmtTime(r.adv.level,ev.id)}`:""}${isShared(r.key)?` · wspólny limit ${esc(fmtTime(LG.shared.cs).replace(/\.00$/,""))} na wszystkie konkurencje R1`:""} · ${roundStatus(r).replace(/<[^>]+>/g,"")}</p>
     <div class="chips">${tabs}</div>`;
   if(!r.open) return h + `<div class="card" style="padding:18px">Runda jeszcze się nie rozpoczęła.</div>`;
   h += `<div class="card tblwrap">${roundTable(ev,r)}</div>`;
@@ -1810,7 +1847,20 @@ function bindNames(){
   main.querySelectorAll("button[data-key]").forEach(b=>b.onclick=()=>openPerson(b.dataset.key));
   main.querySelectorAll("button[data-showall]").forEach(b=>b.onclick=()=>{ S.showAll[b.dataset.showall]=!S.showAll[b.dataset.showall]; render(); });
 }
+function openPersonPlain(key){
+  const rs = S.comp.events.flatMap(ev=>ev.rounds.map(r=>[ev,r,r.results.find(x=>x.key===key)])).filter(q=>q[2]); if(!rs.length) return;
+  const x0 = rs[0][2], id = x0.wcaId, pb = (t,e)=>{ const q = id && DATA[t] && DATA[t][id]; return q && q[e] ? fmtTime(q[e], e) : "–"; };
+  let h = `<div class="dlg-h"><h3>${esc(x0.name)}</h3><button type="button" id="dlgClose">Zamknij</button></div><div class="dlg-b">`;
+  if(LG.shared && rs.some(([,r])=>isShared(r.key))){ const u = sharedUsed(S.comp, key);
+    h += `<div class="kpis"><div class="kpi"><span>Wpisane czasy z limitu ${fmtTime(LG.shared.cs).replace(/\.00$/,"")} (R1)</span><b>${u.cs?fmtTime(u.cs):"0:00"}</b></div>${u.dnf?`<div class="kpi"><span>DNF bez znanego czasu</span><b>${u.dnf}</b></div>`:""}</div>`; }
+  h += `<div class="tblwrap"><table><thead><tr><th class="l">Konkurencja</th><th class="l">Runda</th><th>Msc</th><th>Best</th><th>Średnia</th>${DATA.pbsgl?`<th>PB single</th><th>PB średnia</th>`:""}</tr></thead><tbody>`;
+  for(const [ev,r,x] of rs) h += `<tr><td class="l"><a href="#runda-${r.key}">${esc(evName(ev.id, ev.name))}</a></td><td class="l">${esc(rShort(r.number,r.count))}</td><td>${x.ranking??"–"}</td><td>${esc(fmtTime(x.best,ev.id))||"–"}${x.srec?` <span class="tag rec">${esc(x.srec)}</span>`:""}</td><td>${r.format.sortBy==="average"?(esc(fmtTime(x.average,ev.id))||"–"):""}${x.arec?` <span class="tag rec">${esc(x.arec)}</span>`:""}</td>${DATA.pbsgl?`<td>${pb("pbsgl",ev.id)}</td><td>${pb("pbavg",ev.id)}</td>`:""}</tr>`;
+  h += `</tbody></table></div>${id?`<p class="small"><a href="https://www.worldcubeassociation.org/persons/${esc(id)}" target="_blank" rel="noopener">Profil WCA ${esc(id)}</a></p>`:""}</div>`;
+  const d = $("#dlg"); d.innerHTML = h; d.showModal(); $("#dlgClose").onclick=()=>d.close();
+  d.querySelectorAll("a[href^='#']").forEach(a=>a.onclick=()=>d.close());
+}
 function openPerson(key){
+  if(!compCfg().league){ openPersonPlain(key); return; }
   const p = S.cfl.P.get(key); if(!p) return;
   const o = S.cfl.tables.open.find(r=>r.key===key);
   const cats = Object.keys(CATS).filter(c=>S.cfl.members[c].has(key));
@@ -1831,7 +1881,7 @@ function openPerson(key){
 /* =====================================================================
    TABLICA NA ŻYWO (SF i F): wszyscy zawodnicy rundy, próba po próbie
    ===================================================================== */
-const BD_DEF = {on:true, round:"auto", sec:5, slides:"pin", cols16:2, chances:true, need:true, max:30, hold:5, stack:true, border:true};   // border: prawa kolumna = granica awansu (Krzysztof 6.12)   // stack: nazwisko, pod nim imię (Krzysztof 6.12)
+const BD_DEF = {on:true, round:"auto", sec:5, slides:"pin", cols16:2, chances:true, need:true, max:30, hold:5, stack:true, border:true, rot:0};   // border: prawa kolumna = granica awansu (Krzysztof 6.12)   // stack: nazwisko, pod nim imię (Krzysztof 6.12)
 const bdCfg = () => Object.assign({}, BD_DEF, CONFIG.board||{}, LS.get("board",{}));
 const BD = {key:null, sig:null, prev:new Map(), hit:new Map(), moved:new Map(), feed:[], ch:{sig:null, res:null}, timer:null, fs:18,
             demo:{key:null, n:0, seq:null, play:false}};
@@ -1843,6 +1893,9 @@ function bdPick(){
   const ord = schedIdx;
   const nk = nextRoundKey();
   // zakończona runda zostaje na tablicy jeszcze c.hold minut (domyślnie 5, panel Admin), także gdy ruszyła już kolejna
+  if(+c.rot>0){ // kilka rund naraz: co c.rot sekund kolejna z wpisanymi wynikami (także ta dopiero co zakończona)
+    const h = bdHeldRound(all, nk, c), par = all.filter(x=>(h && x[1].key===h[1].key) || (roundActive(x[1], nk) && x[1].numEntered>0)).sort((a,b)=>ord(a[1].key)-ord(b[1].key));
+    if(par.length>1) return par[Math.floor(Date.now()/(+c.rot*1000)) % par.length]; }
   const held = bdHeldRound(all, nk, c); if(held) return held;
   const live = all.filter(([,r])=>roundActive(r, nk)).sort((a,b)=>((a[1].numEntered>0?0:1)-(b[1].numEntered>0?0:1)) || ord(a[1].key)-ord(b[1].key));   // najpierw rundy z wpisywanymi wynikami
   if(live.length) return live[0];
@@ -1900,6 +1953,12 @@ function bdDemoRound(ev, r){
   const full = DEMO_FULL && DEMO_FULL.find(e=>e.id===ev.id), fr = full && full.rounds.find(x=>x.key===r.key);
   if(!fr) return r;
   const D = BD.demo;
+  if(PAR.length){ const id = r.key+"|"+S.demoStep; D.store = D.store||{};
+    if(D.id!==id){ if(D.id) D.store[D.id] = {seq:D.seq, n:D.n, play:D.play}; D.id = id; D.key = r.key;
+      const o = D.store[id];
+      if(o) Object.assign(D, o);
+      else { D.seq = bdSeq(fr, bdGroups(ev, r)); const inn = new Set(r.results.filter(x=>x.attempts.length).map(x=>x.key));
+        D.n = r.finished ? D.seq.length : D.seq.filter(k=>inn.has(k)).length; D.play = !r.finished; } } }
   if(D.key!==r.key){ D.key=r.key; D.seq=bdSeq(fr, bdGroups(ev, r)); D.n = r.finished ? D.seq.length : 0; D.play = !r.finished; }
   if(D.n>=D.seq.length) return {...r, open:true, finished:true, results:fr.full.map(x=>({...x, attempts:x.attempts.slice()}))};
   const cnt = new Map(); for(let i=0;i<D.n;i++){ const k=D.seq[i]; cnt.set(k,(cnt.get(k)||0)+1); }
@@ -1970,12 +2029,15 @@ function bdChances(ev, r){
   const rnd = mulberry(4242), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
   const models = P.map(x=>getModel(x.key, ev.id)), done = P.map(x=>bdComplete(r,x));
   const fixed = P.map((x,i)=>{ if(!done[i]) return null; const c = calcResult(x.attempts, r.format.id); return [avg ? avV(c.average, c.best) : inf(c.best), inf(c.best)]; });
+  // wspólny limit: zostało po próbach z innych konkurencji i już wpisanych w tej
+  const left = isShared(r.key) ? P.map((x,i)=>{ const u = sharedUsed(S.comp, x.key, r.key); return LG.shared.cs - u.cs - u.est - x.attempts.reduce((a,b)=>a+(b>0?b:b===-1&&models[i]?models[i].md||0:0),0); }) : null;
   const c1 = new Float64Array(n), cX = new Float64Array(n), pr = new Float64Array(n), se = new Float64Array(n);
   for(let it=0; it<N; it++){
     for(let i=0;i<n;i++){
       if(fixed[i]){ pr[i]=fixed[i][0]; se[i]=fixed[i][1]; continue; }
       const sim = simAttempts(models[i], ev.id, rd, null, rnd, gauss);
       let att = P[i].attempts.concat(sim.slice(P[i].attempts.length));
+      if(left) att = applyBudget(att, left[i], models[i] && models[i].md, P[i].attempts.length).att;
       if(cut){ const nc=cut.numberOfAttempts; if(att.length>nc && !att.slice(0,nc).some(a=>a>0 && a<cut.attemptResult)) att = att.slice(0,nc); }
       const c = calcResult(att, r.format.id); pr[i] = avg ? avV(c.average, c.best) : inf(c.best); se[i] = inf(c.best);
     }
@@ -2234,7 +2296,8 @@ function bdBind(){
 }
 function bdUpdate(){
   const host = $("#bd"); if(!host) return;
-  const first = bdCapture(), v = bdBuild(host.dataset.slide==="1");
+  const k0 = BD.key; let first = bdCapture(); const v = bdBuild(host.dataset.slide==="1");
+  if(BD.key!==k0) first = null;   // zmiana rundy: bez animacji przesuwania
   host.innerHTML = v.inner;
   if($("#bdTitle")) $("#bdTitle").textContent = v.title;
   if($("#bdSub")) $("#bdSub").textContent = v.sub;
@@ -2247,6 +2310,7 @@ function viewBoard(){
     <button type="button" class="btn ghost" id="bdFull" style="margin-left:auto">Pełny ekran</button></div>
     <div id="bd" class="bd" data-slide="0" style="--fs:${BD.fs}px">${v.inner}</div></div>`;
 }
+setInterval(()=>{ if(!(+bdCfg().rot>0) || !S.comp || !bdVisible()) return; const [,r] = bdPick(); if(r && r.key!==BD.key) bdUpdate(); }, 1000);
 /* szybkie odświeżanie jednej rundy z WCA Live, gdy tablica jest na ekranie */
 async function bdPoll(){
   clearTimeout(BD.timer); const c = bdCfg();
@@ -2268,7 +2332,7 @@ async function bdPoll(){
 function renderAdmin(){
   main.innerHTML = `<h1>Panel admina</h1><p class="sub">Wybór obsługiwanych zawodów i ustawienia. Zmiany działają od razu w tej przeglądarce. Żeby zobaczyli je wszyscy, skopiuj JSON poniżej do sekcji CONFIG w pliku HTML.</p>
   <div class="form">
-    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Punkty LIVE w klasyfikacjach</h3>
+    <div class="card lgonly" style="padding:14px 16px"><h3 style="margin-bottom:8px">Punkty LIVE w klasyfikacjach</h3>
       <p class="small" style="margin:0 0 10px">Decyduje o liczeniu i sortowaniu tabel LIVE, pojedynków i slajdów. Druga wartość jest zawsze widoczna małym dopiskiem w kolumnach „CFL FINAL” i „Razem”.</p>
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="radio" name="ptsMode" value="prognoza"${SURE()?"":" checked"} style="width:auto;margin-top:3px"> <span><b>Prognoza</b>: punkty tak, jakby zawody skończyły się teraz. Tabela żyje po każdej rundzie, ale punkty mogą też spadać.</span></label>
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:6px"><input type="radio" name="ptsMode" value="pewne"${SURE()?" checked":""} style="width:auto;margin-top:3px"> <span><b>Pewne</b>: tylko punkty już zagwarantowane, rosną wyłącznie w górę. Bazowe za najgorsze możliwe miejsce (ostatnie miejsce rundy, do której zawodnik wszedł), bonus R1 po zakończeniu R1, single po zakończeniu konkurencji, bonus ogólny po każdej zakończonej rundzie.</span></label>
@@ -2280,6 +2344,7 @@ function renderAdmin(){
         <label>Odświeżanie co (s)<input id="bSec" type="number" min="2" max="60" value="${bdCfg().sec}" style="width:80px"></label>
         <label>Na slajdach w trakcie rundy <select id="bSlides"><option value="pin"${bdCfg().slides==="pin"?" selected":""}>tylko tablica</option><option value="alt"${bdCfg().slides==="alt"?" selected":""}>tablica co drugi slajd</option><option value="normal"${bdCfg().slides==="normal"?" selected":""}>tablica jako zwykły slajd</option></select></label>
         <label>Po zakończeniu rundy zostaw jej wyniki (min) <input id="bHold" type="number" min="0" max="60" value="${bdCfg().hold??5}" style="width:80px"></label>
+        <label>Kilka rund naraz: zmieniaj co (s), 0 = nie zmieniaj <input id="bRot" type="number" min="0" max="300" value="${bdCfg().rot||0}" style="width:80px"></label>
         <label>Liczba osób na Tablicy <input id="bMax" type="number" min="4" max="200" value="${bdCfg().max||30}" style="width:80px"></label>
         <label>Finał (16 osób) <select id="bCols"><option value="2"${bdCfg().cols16!==1?" selected":""}>2 kolumny po 8</option><option value="1"${bdCfg().cols16===1?" selected":""}>1 kolumna</option></select></label>
       </div>
@@ -2291,7 +2356,7 @@ function renderAdmin(){
     <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Link z ustawieniami</h3>
       <p class="small" style="margin:0 0 10px">Link zapisuje wszystkie obecne ustawienia z tej przeglądarki: zawody, źródło (live/demo), tryb punktów, tablicę, slajdy, wybrane pojedynki. Kto go otworzy, widzi dokładnie ten widok, niezależnie od swoich zapisanych ustawień. Najpierw ustaw wszystko, potem wygeneruj link.</p>
       <div class="row" style="gap:14px;flex-wrap:wrap">
-        <label>Widok <select id="lRoute">${[["slajdy","Slajdy (rzutnik)"],["wyniki","Wyniki"],["tablica","Tablica"],["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]].map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>
+        <label>Widok <select id="lRoute">${[["slajdy","Slajdy (rzutnik)"],["wyniki","Wyniki"],["tablica","Tablica"]].concat(cfg.competitions.some(c=>c.league)?[["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]]:[]).map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>
         <label>Runda na slajdach <select id="lPin"><option value="">Automatycznie (trwające rundy)</option>${S.comp?S.comp.events.flatMap(ev=>ev.rounds.filter(r=>r.open).map(r=>`<option value="${r.key}">${esc(ev.name)} · ${esc(r.name)}</option>`)).join(""):""}</select></label>
       </div>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="lHc" checked style="width:auto"> Schowaj panel sterowania slajdów (przycisk ⚙ go przywraca)</label>
@@ -2302,16 +2367,16 @@ function renderAdmin(){
     ${rmAdminCard()}
     <label>Obsługiwane zawody (JSON: wcaId, name, search = fragment nazwy do wyszukania w WCA Live, league = liczyć klasyfikacje CFL)
       <textarea id="aComps" rows="8">${esc(JSON.stringify(cfg.competitions,null,2))}</textarea></label>
-    <label>Aliasy nazwisk: „nazwisko w WCA Live”: „nazwisko w klasyfikacji CF”
+    <label class="lgonly">Aliasy nazwisk: „nazwisko w WCA Live”: „nazwisko w klasyfikacji CF”
       <textarea id="aAliases">${esc(JSON.stringify(cfg.aliases,null,2))}</textarea></label>
-    <label>Dodatkowi członkowie kategorii
+    <label class="lgonly">Dodatkowi członkowie kategorii
       <textarea id="aExtra">${esc(JSON.stringify(cfg.extraMembers,null,2))}</textarea></label>
     <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Slajdy: co trafia do pokazu</h3>
-      <p class="small" style="margin:0 0 10px">Odznaczone slajdy wypadają z rotacji od razu, także gdy slajdy są otwarte w innej karcie tej przeglądarki. Pojedynki wybierasz niżej.</p>
+      <p class="small" style="margin:0 0 10px">Odznaczone slajdy wypadają z rotacji od razu, także gdy slajdy są otwarte w innej karcie tej przeglądarki. <span class="lgonly">Pojedynki wybierasz niżej.</span></p>
       <label style="margin-bottom:10px">Długość slajdu (s) <input id="aSlInt" type="number" min="4" max="120" value="${LS.get("slInt",12)}" style="width:80px"> <span class="small">tablica na żywo trwa 2× dłużej</span></label>
       <div class="slsel">${slideCatalogHtml()}</div>
     </div>
-    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Pojedynki na slajdach</h3>
+    <div class="card lgonly" style="padding:14px 16px"><h3 style="margin-bottom:8px">Pojedynki na slajdach</h3>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-bottom:10px"><input type="checkbox" id="aCharts"${chartsOn()?" checked":""} style="width:auto"> Wykresy szans w czasie (w kartach pojedynków i na slajdach)</label>
       <p class="small" style="margin:0 0 10px">Zaznaczone pojedynki trafiają do pokazu slajdów od razu, także gdy slajdy są otwarte w innej karcie tej przeglądarki.</p>
       <div style="display:grid;gap:6px">${(S.cfl?S.cfl.duels:[]).map(d=>`<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" data-duel="${esc(duelKey(d))}"${duelSel()[duelKey(d)]!==false?" checked":""} style="width:auto"> ${d.i+1}. ${esc(d.T.short)} · ${esc(placesTxt(d.places))} <span class="small">(${d.people.map(x=>esc(x.r.name.split(" ").slice(-1)[0])).join(", ")})${d.decided?" · rozstrzygnięte":""}</span></label>`).join("")||`<span class="small">Pojedynki pojawią się po wczytaniu wyników.</span>`}</div>
@@ -2319,7 +2384,7 @@ function renderAdmin(){
     </div>
     <label>Harmonogram rund (JSON, używany gdy WCA Live nie poda godzin), np. {"333-r1":"2026-12-13T09:00:00+01:00"}
       <textarea id="aSched" rows="4">${esc(JSON.stringify(cfg.schedule||{},null,2))}</textarea></label>
-    <label>Pojedynki (JSON)
+    <label class="lgonly">Pojedynki (JSON)
       <textarea id="aDuels" rows="10">${esc(JSON.stringify(cfg.duels,null,2))}</textarea></label>
     <label>Odświeżanie wyników co (sekundy)<input id="aRefresh" type="number" min="10" value="${cfg.refreshSec}"></label>
     <label>Adres API WCA Live<input id="aApi" value="${esc(cfg.api)}"></label>
@@ -2331,8 +2396,8 @@ function renderAdmin(){
   slideCatalogBind();
   $("#aSlInt").onchange=e=>{ const v = Math.max(4, Math.min(120, +e.target.value||12)); e.target.value = v; LS.set("slInt", v); SL.interval = v; out("Zapisano długość slajdu: "+v+" s."); };
   main.querySelectorAll("input[data-duel]").forEach(c=>c.onchange=()=>{ const s=duelSel(); s[c.dataset.duel]=c.checked; LS.set("duelSlides",s); });
-  const bSave = ()=>{ LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, max:Math.max(4,Math.min(200,+$("#bMax").value||30)), hold:Math.max(0,Math.min(60,+$("#bHold").value||0)), chances:$("#bCh").checked, need:$("#bNeed").checked, stack:$("#bStack").checked, border:$("#bBorder").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
-  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bMax","#bHold","#bCh","#bNeed","#bStack","#bBorder"].forEach(id=>$(id).onchange=bSave);
+  const bSave = ()=>{ LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, max:Math.max(4,Math.min(200,+$("#bMax").value||30)), hold:Math.max(0,Math.min(60,+$("#bHold").value||0)), rot:Math.max(0,Math.min(300,+$("#bRot").value||0)), chances:$("#bCh").checked, need:$("#bNeed").checked, stack:$("#bStack").checked, border:$("#bBorder").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
+  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bMax","#bHold","#bRot","#bCh","#bNeed","#bStack","#bBorder"].forEach(id=>$(id).onchange=bSave);
   $("#aSkipDec").onchange=e=>LS.set("duelSkipDecided", e.target.checked);
   $("#lGen").onclick=()=>{ const u = makeViewLink({route:$("#lRoute").value, pin:$("#lPin").value||null, hc:$("#lHc").checked, na:$("#lNa").checked});
     $("#lOut").value = u; $("#lCopy").disabled = false; $("#lOpen").href = u; $("#lOpen").hidden = false; $("#lOut").select(); };
@@ -2487,10 +2552,10 @@ function drawSlide(){
       <label>Zmiana slajdu co <input type="number" id="slInt" min="4" max="120" value="${SL.interval}"> s</label>
       <label><input type="checkbox" data-t="board"${SL.types.board?" checked":""}> Tablica na żywo</label>
       <label><input type="checkbox" data-t="round"${SL.types.round?" checked":""}> Wyniki bieżących rund</label>
-      <label><input type="checkbox" data-t="open"${SL.types.open?" checked":""}> Generalka OPEN</label>
-      <label><input type="checkbox" data-t="league"${SL.types.league?" checked":""}> Liga: konkurencja bieżącej rundy</label>
-      <label><input type="checkbox" data-t="cat"${SL.types.cat?" checked":""}> Kategorie</label>
-      <label><input type="checkbox" data-t="duels"${SL.types.duels?" checked":""}> Pojedynki (wybór w panelu Admin)</label>
+      <label class="lgonly"><input type="checkbox" data-t="open"${SL.types.open?" checked":""}> Generalka OPEN</label>
+      <label class="lgonly"><input type="checkbox" data-t="league"${SL.types.league?" checked":""}> Liga: konkurencja bieżącej rundy</label>
+      <label class="lgonly"><input type="checkbox" data-t="cat"${SL.types.cat?" checked":""}> Kategorie</label>
+      <label class="lgonly"><input type="checkbox" data-t="duels"${SL.types.duels?" checked":""}> Pojedynki (wybór w panelu Admin)</label>
       <label><input type="checkbox" id="slSmooth"${SL.smooth?" checked":""}> Płynne przejścia między slajdami</label>
     </div>`;
   SL.lastI = SL.i;
@@ -2645,7 +2710,7 @@ function rmListen(){
 }
 function rmInit(){
   if(!SCREEN_KEY){
-    try{ RM.bc = new BroadcastChannel("cflive-remote"); }catch(e){}
+    try{ RM.bc = new BroadcastChannel(LS_NS+"remote"); }catch(e){}
     window.addEventListener("hashchange", ()=>rmPush());
     rmBadge(); rmPush(true);
     setInterval(()=>{ const c=rmCfg(); if(c.on && !c.paused) rmSend(true); }, 20*60*1000); // odświeża stan w pamięci serwera
@@ -2659,7 +2724,7 @@ function rmInit(){
   document.addEventListener("fullscreenchange", ()=>{ $("#rmFs").hidden = !!document.fullscreenElement; });
   let idleT = null; const wake = ()=>{ document.documentElement.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(()=>document.documentElement.classList.add("idle"), 3000); };
   document.addEventListener("mousemove", wake); wake();
-  try{ RM.bc = new BroadcastChannel("cflive-remote"); RM.bc.onmessage = e=>{ try{ const st = JSON.parse(e.data); if(st) rmApply(st); }catch(_){} }; }catch(e){}
+  try{ RM.bc = new BroadcastChannel(LS_NS+"remote"); RM.bc.onmessage = e=>{ try{ const st = JSON.parse(e.data); if(st) rmApply(st); }catch(_){} }; }catch(e){}
   rmPoll().then(ok=>{ if(!ok) rmDot("Brak połączenia z pilotem · łączę ponownie"); rmListen(); });
   // zabezpieczenie: gdy strumień milczy > 2 min, połącz od nowa i dociągnij brakujące wiadomości
   setInterval(async ()=>{ if(Date.now()-RM.seen > 120000){ await rmPoll(); rmListen(); } }, 30000);

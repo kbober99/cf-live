@@ -507,27 +507,39 @@ html.screen.idle #rmFs{opacity:0;pointer-events:none}
 .dgn{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.15}
 .dgn b{font-size:1.2em;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .dgn small{font-size:.7em;color:var(--muted)}
 .dgn button{all:unset;cursor:pointer} .dgn button:focus-visible{outline:2px solid var(--gold)}
-.dgc{position:relative;display:grid;grid-template:"v p" auto "a a" auto / 1fr auto;align-content:center;gap:.1em .4em;padding:.25em .5em;background:var(--surface);border-left:.24em solid var(--line);min-width:0;overflow:hidden}
-.dgc b{grid-area:v;font-size:1.3em;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dgc em{font-style:normal;font-size:.45em;background:var(--gold);color:var(--on-gold);padding:.1em .4em;margin-left:.4em;vertical-align:.5em}
-.dgc small{font-size:.72em;color:var(--muted);white-space:nowrap} .dgc .dgp{grid-area:p;align-self:center} .dgc u{text-decoration:none;font-weight:700;font-size:1.25em;color:var(--fg)}
-.dgc .dga{grid-area:a;font-size:.56em;line-height:1.25;white-space:normal;overflow:hidden;font-variant-numeric:tabular-nums} .dgc s{text-decoration:none;margin-right:.35em} .dgc s.b{color:var(--fg);font-weight:700}
+.dgc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 3.1em;align-items:center;gap:.2em;padding:.2em .45em;background:var(--surface);min-width:0;overflow:hidden}
+.dgm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;min-width:0;text-align:center}
+.dgc b{font-size:1.4em;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dgc small{font-size:.8em;color:var(--fg);white-space:nowrap;line-height:1.2} .dgc u{text-decoration:none;font-weight:700;font-size:1.15em}
+.dgc em{font-style:normal;font-size:.8em;background:var(--gold);color:var(--on-gold);padding:0 .35em;font-weight:700}
+.dga{display:grid;grid-auto-rows:1fr;text-align:right;font-variant-numeric:tabular-nums;font-size:.68em;line-height:1.1;color:var(--fg);opacity:.86} .dga s{text-decoration:none;white-space:nowrap} .dga s.b{font-weight:700} .dga s.x{opacity:.35}
 .dge{display:none}
-.dgc.no{background:none;border:0} .dgc.todo{background:none;border-left-style:dotted} .dgc.todo b,.dgc.todo small{color:var(--muted);font-weight:400} .dgc.todo b{display:none} .dgc.todo small{grid-area:v}
-.dgc.in{border-left-color:var(--up);background:var(--adv)} .dgc.in .dgp,.dgc.in u{color:var(--adv-fg)}
-.dgc.low{border-left-color:var(--muted)} .dgc.mid{border-left-color:var(--gold)} .dgc.out{border-left-color:var(--down)} .dgc.run{border-left-color:var(--gold);border-left-style:dashed} .dgc.run b{color:var(--muted)}
-.dgc.hot{box-shadow:inset 0 0 0 .12em var(--gold)}
-.dgr.fin .dgn b{color:var(--muted)}
-.dgl{display:grid;grid-template:"t l" auto "b b" auto / auto 1fr;align-content:center;gap:.2em .35em;align-items:baseline;font-variant-numeric:tabular-nums} .dgl b{font-size:1.05em} .dgl small{font-size:.68em;color:var(--muted)}
-.dgl .bar{grid-area:b;position:relative;height:.5em;background:var(--surface-2)} .dgl .bar i{position:absolute;left:0;top:0;bottom:0} .dgl .k{background:var(--gold)} .dgl .e{background:var(--gold);opacity:.4}
+.dgc.no{background:none} .dgc.todo{grid-template-columns:1fr;text-align:center} .dgc.todo small{color:var(--muted);font-size:.74em}
+.dgc.in,.psc.in{background:#175C38} .dgc.mid,.psc.mid{background:#6A5A12} .dgc.out,.psc.out{background:#7A2330} .dgc.neu,.psc.neu{background:#3B434C}
+.dgc.run b{opacity:.75}
+.dgc.hot,.psc.hot{box-shadow:inset 0 0 0 .14em var(--fg)}
+.ps{height:100%;font-size:var(--fs,15px);display:flex;flex-direction:column;gap:.9em}
+html.bdp #bdTitle{font-size:clamp(28px,6vh,72px);line-height:1.05}
+.pst span{white-space:nowrap} .pst{display:flex;justify-content:space-between;align-items:baseline;font-size:1.15em;color:var(--muted)} .pst b{font-size:1.75em;color:var(--fg);font-variant-numeric:tabular-nums;margin-left:.2em}
+.psl .bar{position:relative;height:1.3em;background:var(--surface-2);margin-top:.35em} .psl .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold)} .psl .bar .e{opacity:.4} .psl.hi .bar i{background:var(--down)}
+.psg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--k),minmax(0,17em));justify-content:center;gap:.6em}
+.psc{background:var(--surface);display:grid;grid-template-rows:auto auto auto auto 1fr;justify-items:center;align-items:center;gap:.25em;padding:.7em .4em;text-align:center;min-width:0;overflow:hidden}
+.psc h3{display:flex;align-items:center;gap:.4em;font-size:1.05em;margin:0;white-space:nowrap} .psc h3 .evi{width:1.4em;height:1.4em}
+.psv{position:relative;font-size:2.75em;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.psb{font-size:1.1em;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.9} .psp{font-size:1.1em;white-space:nowrap;height:2.3em;display:flex;align-items:center;gap:.3em} .psp b{font-size:1.7em}
+.psc em{font-style:normal;font-weight:700;background:var(--gold);color:var(--on-gold);padding:0 .35em;margin-left:.35em}
+.psc .dga{font-size:1.4em;line-height:1.3;opacity:1;align-self:start} .psc.todo{color:var(--muted)}
+.dgl{display:grid;grid-template:"t l" auto "b b" auto / auto auto;justify-content:center;align-content:center;gap:.2em .35em;align-items:baseline;font-variant-numeric:tabular-nums} .dgl b{font-size:1.05em} .dgl small{font-size:.68em;color:var(--muted)}
+.dgl .bar{grid-area:b;width:8em;position:relative;height:.5em;background:var(--surface-2)} .dgl .bar i{position:absolute;left:0;top:0;bottom:0} .dgl .k{background:var(--gold)} .dgl .e{background:var(--gold);opacity:.4}
 .dgl.hi .k,.dgl.hi .e{background:var(--down)}
 .dgt.in{background:var(--adv);color:var(--adv-fg)} .dgt.out{color:var(--down)} .dgt.mid{color:var(--gold)}
 .dgv .dg{height:auto;--fs:14px;grid-template-rows:auto} .dgv .dgr:not(.dgh){min-height:4em}
 @media(max-width:759px){
  .dg{height:auto;grid-template-rows:none;gap:1em} .dgh{display:none}
  .dgr{grid-template-columns:1fr 1fr;gap:.35em;padding-bottom:1em;border-bottom:1px solid var(--line)} .dgn{grid-column:1;grid-row:1} .dgl{grid-column:2;grid-row:1}
- .dgc{grid-template:"e p" auto "v v" auto "a a" auto / 1fr auto;min-height:4.4em} .dge{display:block;grid-area:e;font-style:normal;font-size:.75em;color:var(--muted)} .dge .evi{width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:.3em}
- .dgc.no{display:none} .dgc .dga{font-size:.7em;white-space:normal}
+ .dgc{grid-template:"e e" auto "m a" 1fr / minmax(0,1fr) 3.4em;min-height:5em} .dgm{grid-area:m} .dge{display:block;grid-area:e;font-style:normal;font-size:.75em} .dge .evi{width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:.3em}
+ .dgl .bar{width:auto} .psg{grid-template-columns:1fr 1fr} .ps{height:auto} .psv{font-size:2em} .pst{font-size:.85em}
+ .dgc.no{display:none} .dgc.todo{grid-template:"e" auto "m" 1fr / 1fr} .dgc.todo small{grid-area:m}
 }
 html.noleague .lgonly{display:none!important}
 </style>
@@ -912,20 +924,36 @@ function dgPhase(){
   if(!isDanish() || !S.comp) return false; const rs = dgRounds();
   return !!rs.length && !rs.every(([,r])=>r.finished) && !S.comp.events.some(ev=>ev.rounds.some(r=>!isShared(r.key) && r.open));
 }
-/* czy Tablica pokazuje teraz grupę (na zmianę z rankingami konkurencji co „rot” sekund) */
-function dgShow(){
-  const c = bdCfg(); if(c.round==="group") return isDanish() && dgRounds().length>0; if(c.round!=="auto" || !dgPhase()) return false;
-  if(!(+c.rot>0) || !dgRounds().some(([,r])=>r.numEntered>0)) return true;
-  return Math.floor(Date.now()/(+c.rot*1000)) % 2 === 0;
+/* kolejka Tablicy w R1: slajdy zawodników bieżącej grupy → „Teraz startują” → dwa kolejne rankingi; bez slajdów: grupa i ranking na zmianę */
+const DGQ = {q:[], cur:null, until:0, rk:0};
+function dgNow(){
+  if(!isDanish() || !S.comp) return null; const c = bdCfg(), rot = +c.rot||0, ps = Math.max(3, +c.pSec||10);
+  if(c.round==="group") return dgRounds().length ? {t:"g"} : null;
+  if(c.round!=="people" && (c.round!=="auto" || !dgPhase())) return null;
+  const now = Date.now(), n = dgAuto(), ok = i => i && (i.t==="p" ? i.n===n && (!i.src || i.src===S.source) : i.t==="g" || (findRound(i.key)[1]||{}).numEntered>0);
+  if(DGQ.cur && now<DGQ.until && ok(DGQ.cur)) return DGQ.cur;
+  for(let k=0;k<40;k++){
+    if(!DGQ.q.length){
+      const ppl = (c.ppl || c.round==="people") ? dgPeople(n).filter(p=>c.pplAll || p.cells.some(q=>q.x && q.x.attempts.length)).map(p=>({t:"p", key:p.key, n, src:S.source})) : [];
+      if(c.round==="people") DGQ.q = ppl.length ? ppl : [{t:"g"}];
+      else { DGQ.q = [...ppl, {t:"g"}]; const rk = rot>0 ? dgRounds().map(q=>q[1]).filter(r=>r.numEntered>0).sort((a,b)=>schedIdx(a.key)-schedIdx(b.key)) : [];
+        for(let j=0;j<Math.min(rk.length, ppl.length?2:1);j++) DGQ.q.push({t:"r", key:rk[DGQ.rk++ % rk.length].key}); }
+    }
+    const i = DGQ.q.shift(); if(ok(i)){ DGQ.cur = i; DGQ.until = now + (i.t==="p" ? ps : rot||20)*1000; return i; }
+  }
+  return {t:"g"};
 }
-const bdNowKey = () => dgShow() ? "grp:"+dgAuto() : ((bdPick()[1])||{}).key;
+const bdNowKey = () => { const i = dgNow(); return i && i.t==="g" ? "grp:"+dgAuto() : i && i.t==="p" ? "p:"+i.key : ((bdPick()[1])||{}).key; };
 function dgLimit(key){ const u = sharedUsed(S.comp, key), L = LG.shared.cs, w = v => Math.max(0, Math.min(100, 100*v/L)).toFixed(1)+"%", t = v => fmtTime(Math.max(1,Math.round(v))).replace(/\.\d+$/,"");
   const a = w(u.cs+u.dnfT), b = w(u.tot);
   return `<span class="dgl${u.tot>=L*0.9?" hi":""}" title="Wpisane czasy ${esc(t(u.cs))}${u.dnf?` · DNF: ${u.dnf}${u.dnfT?`, z arkusza ${esc(t(u.dnfT))}`:""}${u.est?`, szacunek ${esc(t(u.est))}`:""}`:""}"><b>${u.tot?(u.approx?"≈ ":"")+esc(t(u.tot)):"0:00"}</b><small>/ ${esc(t(L))}</small><i class="bar"><i class="e" style="width:${b}"></i><i class="k" style="width:${a}"></i></i></span>`; }
+/* kolor kafelka: in = pewny awans (7x7: pewny medal), mid = nadal szanse, out = odpadł, neu = 7x7 poza podium (jedna runda, więc nikt nie odpada) */
 function dgStatus(ev, r, x, ctx){
   const c = ctx.get(r.key), rk = c.ord.rank.get(x.key), ce = c.cert.get(x.key), q = c.ch && c.ch.get(x.key);
-  const cls = r.finished ? (c.last ? (rk<=3?"in":"out") : x.advancing?"in":"out") : ce==="in" ? "in" : ce==="out" ? "out" : q && q.x<0.005 ? "low" : "mid";
-  return {rk, cls, txt: cls==="in" ? (c.last?"medal":"awans") : cls==="out" ? "" : q ? bdPct(q.x) : ""};
+  let cls = r.finished ? (c.last ? (rk<=3 && x.best>0?"in":"out") : x.advancing?"in":"out") : ce==="in" ? "in" : ce==="out" ? "out" : "mid";
+  if(c.last && cls==="out") cls = "neu";
+  const w = c.last ? "medal" : "awans", pc = q ? bdPct(q.x) : "";
+  return {rk, cls, txt: cls==="in" ? w : cls==="mid" ? pc : "", long: cls==="in" ? "pewny "+w : cls==="mid" ? w+" "+(pc||"możliwy") : cls==="out" ? "bez awansu" : "poza podium"};
 }
 function dgCtx(){ return new Map(dgRounds().map(([ev,r])=>{ const last = r.number===r.count, X = last?3:advCount(r.adv, r.results.length);
   return [r.key, {last, ord:bdOrder(ev,r), cert:r.finished?new Map():bdCert(r,X), ch:!r.finished && bdCfg().chances && r.numEntered>0 ? bdChances(ev,r) : null}]; })); }
@@ -935,28 +963,47 @@ function dgHtml(n, o={}){
   const ps = dgPeople(n), ctx = dgCtx(), rs = dgRounds(), now = Date.now(); dgNotice();
   if(!ps.length) return `<div class="bd-empty">Brak zawodników w tej grupie.</div>`;
   const cell = (p,q)=>{ const {ev,r,x} = q; if(!q.reg) return `<span class="dgc no"></span>`;
-    const lab = `<i class="dge">${evIcon(ev.id)}${esc(EV_SHORT[ev.id]||ev.id)}</i>`;
-    if(!x || !x.attempts.length) return `<span class="dgc todo">${lab}<b>–</b><small>przed startem</small></span>`;
-    const avg = r.format.sortBy==="average", st = dgStatus(ev, r, x, ctx), hot = o.board && now-(DG.hit.get(r.key+"|"+p.key)||0)<20000;
-    const v = q.done ? (avg ? (x.average>0?fmtTime(x.average,ev.id):x.average===-1||x.best<=0?"DNF":fmtTime(x.best,ev.id)) : fmtTime(x.best>0?x.best:-1,ev.id)) : (x.best>0?fmtTime(x.best,ev.id):"DNF");
-    const tag = [x.srec, q.done&&x.arec].filter(Boolean).map(t=>REC_LBL[t]||t); const bi = x.attempts.indexOf(x.best);
-    return `<span class="dgc ${q.done?st.cls:"run"}${hot?" hot":""}">${lab}<b>${esc(v)}${tag.length?`<em>${esc([...new Set(tag)].join("·"))}</em>`:""}</b><small class="dgp">${q.done?`<u>${st.rk}.</u>${st.txt?` ${esc(st.txt)}`:""}`:`${x.attempts.length}/${r.format.n}${avg?" · best":""}`}</small><small class="dga">${x.attempts.map((a,i)=>`<s${i===bi?' class="b"':""}>${esc(fmtTime(a,ev.id))}</s>`).join(" ")}</small></span>`; };
-  return `<div class="dg" style="--ev:${rs.length};--rows:${ps.length}"><div class="dgr dgh"><span>Zawodnik</span>${rs.map(([ev])=>`<span class="c">${evIcon(ev.id)} ${esc(evName(ev.id,ev.name))}</span>`).join("")}<span>Limit</span></div>${ps.map(p=>{
-    const reg = p.cells.filter(q=>q.reg), fin = reg.length && reg.every(q=>q.done), nm = bdSplit(p.name);
-    return `<div class="dgr${fin?" fin":""}"><span class="dgn">${o.board?`<b>${esc(nm[0])}</b><small>${esc(nm[1])}`:`<button type="button" data-key="${esc(p.key)}"><b>${esc(nm[0])}</b></button><small>${esc(nm[1])}`}${fin?" · koniec":` · ${reg.filter(q=>q.done).length}/${reg.length}`}</small></span>${p.cells.map(q=>cell(p,q)).join("")}${dgLimit(p.key)}</div>`; }).join("")}</div>`;
+    const lab = `<i class="dge">${evIcon(ev.id)}${esc(EV_SHORT[ev.id]||ev.id)}</i>`, d = dgCell(ev, r, x, q.done, ctx);
+    if(!d) return `<span class="dgc todo">${lab}<small>przed startem</small></span>`;
+    return `<span class="dgc ${d.cls}${o.board && now-(DG.hit.get(r.key+"|"+p.key)||0)<20000?" hot":""}">${lab}<span class="dgm"><b>${esc(d.v)}</b><small class="dgp">${q.done?`<u>${d.st.rk}.</u>${d.st.txt?` ${esc(d.st.txt)}`:""}`:"best"}${d.tag?` <em>${esc(d.tag)}</em>`:""}</small></span>${dgAtt(ev, r, x)}</span>`; };
+  return `<div class="dg" style="--ev:${rs.length};--rows:${ps.length}"><div class="dgr dgh"><span>Zawodnik</span>${rs.map(([ev])=>`<span class="c">${evIcon(ev.id)} ${esc(evName(ev.id,ev.name))}</span>`).join("")}<span class="c">Limit</span></div>${ps.map(p=>{
+    const nm = bdSplit(p.name);
+    return `<div class="dgr"><span class="dgn">${o.board?`<b>${esc(nm[0])}</b>`:`<button type="button" data-key="${esc(p.key)}"><b>${esc(nm[0])}</b></button>`}<small>${esc(nm[1])}</small></span>${p.cells.map(q=>cell(p,q)).join("")}${dgLimit(p.key)}</div>`; }).join("")}</div>`;
 }
-function dgSub(n){ const c = dgPeople(n).flatMap(p=>p.cells).filter(q=>q.reg), t = DG.times.find(q=>q.n===n), h = v => new Date(v).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"});
-  return `${t?h(t.start)+"–"+h(t.end)+" · ":""}ukończone ${c.filter(q=>q.done).length}/${c.length} startów`; }
-function dgBoard(){ const n = dgAuto(); BD.key = "grp:"+n; BD.sig = null; BD.wait = ""; return {title:`${S.source==="live" && DG.times[n-1] && Date.now()<Date.parse(DG.times[n-1].start)-5*60000 ? "Następni" : "Teraz startują"} · grupa ${n} z ${dgCount()}`, sub:dgSub(n), inner:dgHtml(n,{board:true}), grp:n}; }
+/* wspólne dla kafelka grupy i slajdu zawodnika: wynik (średnia albo best), kolor, status, znaczniki rekordów */
+function dgCell(ev, r, x, done, ctx){
+  if(!x || !x.attempts.length) return null; const avg = r.format.sortBy==="average", st = dgStatus(ev, r, x, ctx);
+  const v = done ? (avg ? (x.average>0?fmtTime(x.average,ev.id):x.average===-1||x.best<=0?"DNF":fmtTime(x.best,ev.id)) : fmtTime(x.best>0?x.best:-1,ev.id)) : (x.best>0?fmtTime(x.best,ev.id):"DNF");
+  return {v, st, avg, cls:done?st.cls:"run", tag:[...new Set([x.srec, done&&x.arec].filter(Boolean).map(t=>REC_LBL[t]||t))].join("·")};
+}
+function dgAtt(ev, r, x){ const bi = x && x.best>0 ? x.attempts.indexOf(x.best) : -1;   // stałe miejsce każdej próby, jedna pod drugą
+  return `<span class="dga">${Array.from({length:r.format.n},(_,i)=>{ const a = x && x.attempts[i]; return `<s class="${i===bi?"b":a==null?"x":""}">${a==null?"·":esc(fmtTime(a,ev.id))}</s>`; }).join("")}</span>`; }
+/* slajd jednego zawodnika z bieżącej grupy: limit na górze, pod nim jego konkurencje */
+function dgPersonBoard(it){
+  const p = dgPeople(it.n).find(q=>q.key===it.key), ctx = dgCtx(), now = Date.now(); dgNotice(); BD.key = "p:"+it.key; BD.sig = null; BD.wait = "";
+  if(!p) return {title:"", sub:"", inner:`<div class="bd-empty">Brak danych zawodnika.</div>`};
+  const u = sharedUsed(S.comp, p.key), L = LG.shared.cs, w = v => Math.max(0, Math.min(100, 100*v/L)).toFixed(1)+"%", t = v => v>0 ? fmtTime(Math.max(100,Math.round(v))).replace(/\.\d+$/,"").replace(/^(\d+)$/,(_,q)=>"0:"+q.padStart(2,"0")) : "0:00", ap = u.approx?"≈ ":"";
+  const cs = p.cells.filter(q=>q.reg);
+  const card = q => { const {ev,r,x} = q, d = dgCell(ev, r, x, q.done, ctx), hot = now-(DG.hit.get(r.key+"|"+p.key)||0)<20000;
+    const m = k => k ? `<em>${esc(REC_LBL[k]||k)}</em>` : "", avgTxt = d && d.avg && q.done;   // znacznik głównego wyniku przy nazwie, singla przy „best”
+    const hd = `<h3>${evIcon(ev.id)}<span>${esc(evName(ev.id,ev.name))}</span>${d?m(avgTxt?x.arec:x.srec):""}</h3>`;
+    if(!d) return `<div class="psc todo">${hd}<div class="psv">–</div><div class="psb">&nbsp;</div><div class="psp">przed startem</div>${dgAtt(ev,r,null)}</div>`;
+    return `<div class="psc ${d.cls}${hot?" hot":""}">${hd}<div class="psv">${esc(d.v)}</div><div class="psb">${avgTxt?(x.average>0||x.average===-1?`best ${esc(fmtTime(x.best>0?x.best:-1,ev.id))}${m(x.srec)}`:"single"):"best"}</div><div class="psp">${q.done?`<b>${d.st.rk}.</b> ${esc(d.st.long)}`:"w trakcie"}</div>${dgAtt(ev,r,x)}</div>`; };
+  return {title:p.name, sub:`grupa ${it.n} z ${dgCount()}`, inner:`<div class="ps" style="--k:${cs.length}"><div class="psl${u.tot>=L*0.9?" hi":""}"><div class="pst"><span>Zużyte <b>${u.tot?ap:""}${esc(t(u.tot))}</b></span><span>Zostało <b>${u.tot?ap:""}${esc(t(L-u.tot))}</b></span></div><div class="bar"><i class="e" style="width:${w(u.tot)}"></i><i class="k" style="width:${w(u.cs+u.dnfT)}"></i></div></div><div class="psg">${cs.map(card).join("")}</div></div>`};
+}
+function dgTime(n){ const t = DG.times.find(q=>q.n===n), h = v => new Date(v).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"}); return t ? h(t.start)+"–"+h(t.end) : ""; }
+function dgBoard(){ const n = dgAuto(); BD.key = "grp:"+n; BD.sig = null; BD.wait = ""; return {title:`${S.source==="live" && DG.times[n-1] && Date.now()<Date.parse(DG.times[n-1].start)-5*60000 ? "Następni" : "Teraz startują"} · grupa ${n} z ${dgCount()}`, sub:dgTime(n), inner:dgHtml(n,{board:true}), grp:n}; }
 function dgFit(host){
-  const g = host.querySelector(".dg"), nar = !(host.dataset.slide==="1") && window.innerWidth<760; host.classList.toggle("narrow", nar);
+  const g = host.querySelector(".dg,.ps"), nar = !(host.dataset.slide==="1") && window.innerWidth<760; host.classList.toggle("narrow", nar);
   if(nar){ host.style.height = "auto"; host.style.setProperty("--fs","15px"); return; }
   if(host.dataset.slide!=="1"){ const top = host.getBoundingClientRect().top + window.scrollY; host.style.height = Math.max(420, window.innerHeight-top-12)+"px"; }
+  if(g.classList.contains("ps")){ // slajd zawodnika: tak duży, jak pozwala wysokość i liczba konkurencji
+    const k = +getComputedStyle(g).getPropertyValue("--k")||1; BD.fs = Math.max(9, Math.min(host.clientHeight/26.8, host.clientWidth/(Math.max(k,3)*12.2), 60)); host.style.setProperty("--fs", BD.fs.toFixed(1)+"px"); return; }
   const rows = g.querySelectorAll(".dgr").length-1; BD.fs = Math.max(9, Math.min(host.clientHeight/(rows*4.3+2.2), host.clientWidth/68, 36)); host.style.setProperty("--fs", BD.fs.toFixed(1)+"px");
 }
 function viewGroup(n){
   n = Math.max(1, Math.min(dgCount(), n || dgAuto())); const cur = dgPhase() ? dgAuto() : 0;
-  return `<h1>Runda 1 · grupa ${n}</h1><p class="sub">${esc(dgSub(n))} · miejsca tymczasowe</p><div class="chips">${Array.from({length:dgCount()},(_,i)=>`<a class="chip${i+1===n?" on":""}" href="#grupy-${i+1}">Grupa ${i+1}${i+1===cur?" · teraz":""}</a>`).join("")}</div><div class="dgv">${dgHtml(n)}</div>`;
+  return `<h1>Runda 1 · grupa ${n}</h1><p class="sub">${esc(dgTime(n))} · miejsca tymczasowe</p><div class="chips">${Array.from({length:dgCount()},(_,i)=>`<a class="chip${i+1===n?" on":""}" href="#grupy-${i+1}">Grupa ${i+1}${i+1===cur?" · teraz":""}</a>`).join("")}</div><div class="dgv">${dgHtml(n)}</div>`;
 }
 function roundInfo(evId, r, ri, count){
   const cfgR = (DATA.rounds.find(e=>e.id===evId)||{rounds:[]}).rounds[ri] || {};
@@ -1905,7 +1952,7 @@ function roundTable(ev, r, opts={}){
   const aSlot = r.results.some(x=>x.arec), sSlot = r.results.some(x=>x.srec);
   const dn = isDanish() && isShared(r.key) && !opts.slide, dc = dn ? dgCtx() : null;
   const dSt = x => { if(!x.attempts.length) return `<span class="tag">przed startem</span>`; if(!bdComplete(r,x)) return `<span class="tag">w trakcie ${x.attempts.length}/${n}</span>`; const q = dgStatus(ev,r,x,dc), w = r.number===r.count ? "medal" : "awans";
-    return q.cls==="in" ? `<span class="tag dgt in">pewny ${w}</span>` : q.cls==="out" ? `<span class="tag dgt out">bez szans</span>` : `<span class="tag dgt ${q.cls}">${w}${q.txt?" "+esc(q.txt):"?"}</span>`; };
+    return q.cls==="in" ? `<span class="tag dgt in">pewny ${w}</span>` : q.cls==="out" ? `<span class="tag dgt out">bez szans</span>` : q.cls==="neu" ? `<span class="tag">poza podium</span>` : `<span class="tag dgt ${q.cls}">${w}${q.txt?" "+esc(q.txt):"?"}</span>`; };
   let h = `<table><thead><tr><th>#</th><th class="l">Zawodnik</th>${dn?`<th class="l hide-s">Gr.</th><th class="l">Status</th>`:""}${Array.from({length:n},(_,i)=>`<th class="hide-s">${i+1}</th>`).join("")}
     ${avg?`<th class="c">Średnia</th>`:""}<th class="c">Best</th>${showPts?`<th title="Punkty ligowe w tej konkurencji (stan na teraz)">Pkt CFL</th>`:""}</tr></thead><tbody>`;
   for(const x of rows){
@@ -2066,9 +2113,10 @@ function bdPick(){
   const ord = schedIdx;
   const nk = nextRoundKey();
   // zakończona runda zostaje na tablicy jeszcze c.hold minut (domyślnie 5, panel Admin), także gdy ruszyła już kolejna
+  const it = dgNow(); if(it && it.t==="r"){ const h = all.find(([,r])=>r.key===it.key); if(h) return h; }
   if(+c.rot>0 && isDanish() && !S.comp.events.some(ev=>ev.rounds.some(r=>!isShared(r.key) && r.open))){ // R1: rankingi na zmianę z grupą; po komplecie same rankingi
     const rk = dgRounds().filter(([,r])=>r.numEntered>0).sort((a,b)=>ord(a[1].key)-ord(b[1].key));
-    if(rk.length) return rk[Math.floor(Date.now()/(+c.rot*1000*(dgPhase()?2:1))) % rk.length]; }
+    if(rk.length) return rk[Math.floor(Date.now()/(+c.rot*1000)) % rk.length]; }
   if(+c.rot>0){ // kilka rund naraz: co c.rot sekund kolejna z wpisanymi wynikami (także ta dopiero co zakończona)
     const h = bdHeldRound(all, nk, c), par = all.filter(x=>(h && x[1].key===h[1].key) || (roundActive(x[1], nk) && x[1].numEntered>0)).sort((a,b)=>ord(a[1].key)-ord(b[1].key));
     if(par.length>1) return par[Math.floor(Date.now()/(+c.rot*1000)) % par.length]; }
@@ -2092,7 +2140,7 @@ function bdHeldRound(all, nk, c){
   return null;
 }
 function bdHeld(r){ const c = bdCfg(); if(c.round!=="auto" || !r || !r.finished) return false; return bdHeldRound(bdRounds(), nextRoundKey(), c)?.[1]?.key===r.key; }
-function bdLive(){ if(!bdCfg().on) return false; if(dgShow() || (dgPhase() && bdCfg().round==="auto")) return true; const [,r]=bdPick(); if(!r) return false;
+function bdLive(){ if(!bdCfg().on) return false; if(dgNow()) return true; const [,r]=bdPick(); if(!r) return false;
   if(bdHeld(r)) return true;
   if(S.source==="demo" && BD.demo.key===r.key && BD.demo.seq && BD.demo.n<BD.demo.seq.length) return true;   // demo: odtwarzanie rundy na tablicy
   return roundActive(r); }
@@ -2300,7 +2348,7 @@ function bdDiff(ev, r, ord, cfl){
   if(+bdCfg().rot>0){ BD.st = BD.st||{}; BD.st[S.source+r.key] = {prev:BD.prev, hit:BD.hit, moved:BD.moved, feed:BD.feed}; }
 }
 function bdBuild(slide){
-  if(dgShow()) return dgBoard();
+  const it0 = dgNow(); if(it0 && it0.t==="g") return dgBoard(); if(it0 && it0.t==="p") return dgPersonBoard(it0);
   const c = bdCfg(), [ev, r0] = bdPick();
   if(!r0) return {title:"Tablica na żywo", sub:"", inner:`<div class="bd-empty">Tablica pokaże trwającą rundę, gdy tylko ruszy.</div>`};
   const r = bdData(ev, r0), last = r.number===r.count, avg = r.format.sortBy==="average", n = r.format.n;
@@ -2440,7 +2488,7 @@ function bdBuild(slide){
 }
 function bdCapture(){ const m=new Map(); document.querySelectorAll("#bd .bd-r[data-k]").forEach(e=>m.set(e.dataset.k, e.getBoundingClientRect())); return m; }
 function bdFit(host){
-  if(host.querySelector(".dg")){ dgFit(host); return; }
+  if(host.querySelector(".dg,.ps")){ dgFit(host); return; }
   const nar = !!host.querySelector(".bd-narrow"); host.classList.toggle("narrow", nar);
   if(nar){ host.style.height="auto"; host.style.setProperty("--fs","15px"); BD.fs=15; return; }
   if(!host.dataset.slide || host.dataset.slide==="0"){ const top = host.getBoundingClientRect().top + window.scrollY; host.style.height = Math.max(420, window.innerHeight - top - 12)+"px"; }
@@ -2462,6 +2510,7 @@ function bdFitNames(host){
 }
 function bdAfter(first){
   const host = $("#bd"); if(!host) return;
+  document.documentElement.classList.toggle("bdp", !!host.querySelector(".ps"));
   document.querySelectorAll("#bdWait,#slides .s-wait").forEach(e=>{ const on = e.id==="bdWait" || host.dataset.slide==="1"; e.innerHTML = on ? (BD.wait||"") : ""; });
   bdFit(host); bdBind();
   if(!first || !first.size || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2493,7 +2542,7 @@ function viewBoard(){
     <button type="button" class="btn ghost" id="bdFull" style="margin-left:auto">Pełny ekran</button></div>
     <div id="bd" class="bd" data-slide="0" style="--fs:${BD.fs}px">${v.inner}</div></div>`;
 }
-setInterval(()=>{ if(!(+bdCfg().rot>0) || !S.comp || !bdVisible()) return; const k = bdNowKey(); if(k && k!==BD.key) bdUpdate(); }, 1000);
+setInterval(()=>{ if(!(+bdCfg().rot>0 || isDanish()) || !S.comp || !bdVisible()) return; const k = bdNowKey(); if(k && k!==BD.key) bdUpdate(); }, 1000);
 /* szybkie odświeżanie jednej rundy z WCA Live, gdy tablica jest na ekranie */
 async function bdPoll(){
   clearTimeout(BD.timer); const c = bdCfg();
@@ -2530,7 +2579,7 @@ function renderAdmin(){
     <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Tablica na żywo</h3>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-bottom:8px"><input type="checkbox" id="bOn"${bdCfg().on?" checked":""} style="width:auto"> Włączona (zakładka „Tablica” i slajd)</label>
       <div class="row" style="gap:14px;flex-wrap:wrap">
-        <label>Runda <select id="bRound"><option value="auto">Automatycznie (trwająca runda)</option>${isDanish()?`<option value="group"${bdCfg().round==="group"?" selected":""}>Runda 1: tylko bieżąca grupa</option>`:""}${roundOrderKeys().map(k=>{ const [e,n]=k.split("-"); const ev = S.comp && S.comp.events.find(x=>x.id===e), cnt = ev ? ev.rounds.length : 3; return `<option value="${k}"${bdCfg().round===k?" selected":""}>${esc(evName(e))} · ${rShort(+n,cnt)}</option>`; }).join("")}</select></label>
+        <label>Runda <select id="bRound"><option value="auto">Automatycznie (trwająca runda)</option>${isDanish()?`<option value="group"${bdCfg().round==="group"?" selected":""}>Runda 1: tylko bieżąca grupa</option><option value="people"${bdCfg().round==="people"?" selected":""}>Runda 1: tylko slajdy zawodników</option>`:""}${roundOrderKeys().map(k=>{ const [e,n]=k.split("-"); const ev = S.comp && S.comp.events.find(x=>x.id===e), cnt = ev ? ev.rounds.length : 3; return `<option value="${k}"${bdCfg().round===k?" selected":""}>${esc(evName(e))} · ${rShort(+n,cnt)}</option>`; }).join("")}</select></label>
         <label>Odświeżanie co (s)<input id="bSec" type="number" min="2" max="60" value="${bdCfg().sec}" style="width:80px"></label>
         <label>Na slajdach w trakcie rundy <select id="bSlides"><option value="pin"${bdCfg().slides==="pin"?" selected":""}>tylko tablica</option><option value="alt"${bdCfg().slides==="alt"?" selected":""}>tablica co drugi slajd</option><option value="normal"${bdCfg().slides==="normal"?" selected":""}>tablica jako zwykły slajd</option></select></label>
         <label>Po zakończeniu rundy zostaw jej wyniki (min) <input id="bHold" type="number" min="0" max="60" value="${bdCfg().hold??5}" style="width:80px"></label>
@@ -2539,6 +2588,9 @@ function renderAdmin(){
         <label>Liczba osób na Tablicy <input id="bMax" type="number" min="4" max="200" value="${bdCfg().max||30}" style="width:80px"></label>
         <label>Finał (16 osób) <select id="bCols"><option value="2"${bdCfg().cols16!==1?" selected":""}>2 kolumny po 8</option><option value="1"${bdCfg().cols16===1?" selected":""}>1 kolumna</option></select></label>
       </div>
+      <div${isDanish()?"":" hidden"} style="margin-top:10px"><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="bPpl"${bdCfg().ppl?" checked":""} style="width:auto"> Slajdy zawodników z bieżącej grupy (R1): po kolei każdy zawodnik, potem „Teraz startują” i dwa rankingi</label>
+        <div class="row" style="gap:14px;flex-wrap:wrap;margin:6px 0 0 26px"><label>Czas na zawodnika (s) <input id="bPSec" type="number" min="3" max="120" value="${bdCfg().pSec||10}" style="width:80px"></label>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="bPAll"${bdCfg().pplAll?" checked":""} style="width:auto"> Pokazuj też osoby bez żadnego wyniku</label></div></div>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i medal (F)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bBorder"${bdCfg().border!==false?" checked":""} style="width:auto"> Prawa kolumna w R1/SF: granica awansu (pewni / niepewni / bez szans)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bStack"${bdCfg().stack!==false?" checked":""} style="width:auto"> Nazwisko wyśrodkowane, pod nim imię (odznaczone: „I. Nazwisko”)</label>
@@ -2595,8 +2647,8 @@ function renderAdmin(){
   slideCatalogBind();
   $("#aSlInt").onchange=e=>{ const v = Math.max(4, Math.min(120, +e.target.value||12)); e.target.value = v; LS.set("slInt", v); SL.interval = v; out("Zapisano długość slajdu: "+v+" s."); };
   main.querySelectorAll("input[data-duel]").forEach(c=>c.onchange=()=>{ const s=duelSel(); s[c.dataset.duel]=c.checked; LS.set("duelSlides",s); });
-  const bSave = ()=>{ LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, max:Math.max(4,Math.min(200,+$("#bMax").value||30)), hold:Math.max(0,Math.min(60,+$("#bHold").value||0)), rot:Math.max(0,Math.min(300,+$("#bRot").value||0)), grp:$("#bGrp").value, chances:$("#bCh").checked, need:$("#bNeed").checked, stack:$("#bStack").checked, border:$("#bBorder").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
-  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bMax","#bHold","#bRot","#bGrp","#bCh","#bNeed","#bStack","#bBorder"].forEach(id=>$(id).onchange=bSave);
+  const bSave = ()=>{ DGQ.q = []; DGQ.until = 0; LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, max:Math.max(4,Math.min(200,+$("#bMax").value||30)), hold:Math.max(0,Math.min(60,+$("#bHold").value||0)), rot:Math.max(0,Math.min(300,+$("#bRot").value||0)), grp:$("#bGrp").value, ppl:$("#bPpl").checked, pSec:Math.max(3,Math.min(120,+$("#bPSec").value||10)), pplAll:$("#bPAll").checked, chances:$("#bCh").checked, need:$("#bNeed").checked, stack:$("#bStack").checked, border:$("#bBorder").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
+  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bMax","#bHold","#bRot","#bGrp","#bPpl","#bPSec","#bPAll","#bCh","#bNeed","#bStack","#bBorder"].forEach(id=>$(id).onchange=bSave);
   $("#aSkipDec").onchange=e=>LS.set("duelSkipDecided", e.target.checked);
   $("#lGen").onclick=()=>{ const u = makeViewLink({route:$("#lRoute").value, pin:$("#lPin").value||null, hc:$("#lHc").checked, na:$("#lNa").checked});
     $("#lOut").value = u; $("#lCopy").disabled = false; $("#lOpen").href = u; $("#lOpen").hidden = false; $("#lOut").select(); };

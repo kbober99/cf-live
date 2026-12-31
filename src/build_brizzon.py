@@ -13,7 +13,7 @@ profile = dict(
     simOrder=['clock', 'sq1', '333bf', 'minx', '777'],       # założenie demo: najdłuższe konkurencje na koniec limitu
     publicUrl='https://kbober99.github.io/cf-live/brizzon/',
     config=dict(competitions=[{'wcaId': ID, 'liveId': '11950', 'name': NAME, 'search': 'BrizZon Sylwester', 'league': False, 'start': '2026-12-31'}],
-                schedule=sch['start'], extraMembers={}, duels=[], boardGroups={}, aliases={}, board={'rot': 20}))
+                schedule=sch['start'], extraMembers={}, duels=[], boardGroups={}, aliases={}, board={'rot': 20, 'ppl': True, 'pSec': 10}))
 data = dict(standings={}, roster=J('roster'), rounds=J('rounds'), profile=profile, icons=json.load(open(os.path.join(H, 'icons.json'))),
             groups=J('groups'), cflrec={}, pbavg=J('pbavg'), pbsgl=J('pbsgl'))
 dj = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -22,7 +22,8 @@ out = open(os.path.join(H, 'src.html'), encoding='utf-8').read().replace('/*DATA
 seed = int(os.environ.get('SEED') or random.randint(1000, 999999))
 out, n = re.subn(r'const DEMO_SEED = \d+;', 'const DEMO_SEED = %d;' % seed, out); assert n == 1
 LOGO = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(G, 'logo.webp'), 'rb').read()).decode()
-for a, b in [('<title>CF Live</title>', '<title>BrizZon Live</title>'), ('To nie są prawdziwe wyniki CFL FINAL.', 'To nie są prawdziwe wyniki zawodów.'),
+ICON = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(G, 'favicon.png'), 'rb').read()).decode()
+for a, b in [('<title>CF Live</title>', '<title>BrizZon Live</title>\n<link rel="icon" type="image/png" href="%s">' % ICON), ('To nie są prawdziwe wyniki CFL FINAL.', 'To nie są prawdziwe wyniki zawodów.'),
              ('modelem z dashboardu symulacji (KDE na czasach z WCA)', 'na podstawie historii zawodników z WCA'),
              ('lub z cube-factory.pl łączy', 'lub ze strony kbober99.github.io łączy'), ('lokalnie lub na cube-factory.pl', 'lokalnie lub na kbober99.github.io'),
              ('CF Live · ekran', 'BrizZon Live · ekran'), ('title="Miejsce w SF = stanowisko"', 'title="Miejsce w R1"'),

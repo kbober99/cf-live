@@ -547,6 +547,21 @@ html.hole #slides .s-bar{position:absolute;left:0;right:0;top:0;margin:0} html.h
 html.hole #rmFs{bottom:auto;top:16px} html.hole #rmDot{bottom:auto;top:0}
 html.hole.screen body{height:var(--hy);overflow:hidden} html.hole.screen main.wrap{max-height:var(--hy);overflow:hidden;padding-bottom:0}
 html.holeed #slides :is(.s-ctrl,.s-gear){display:none}
+/* Tablica: kafelki opływają plamę, zajęte są też boki */
+html.flow #slides{padding:calc(1.6*var(--vh)) 1.3vw 8px} html.flow #slides .s-body{overflow:visible} html.flow #slides .s-title{padding-right:var(--cor,0px);margin-bottom:calc(1.2*var(--vh));gap:0 1.6vw} html.flow #slides .s-title .s-sub{font-size:calc(1.9*var(--vh))}
+html.hole.flow.screen body{height:100vh} html.hole.flow.screen main.wrap{max-height:100vh;padding:calc(1.6*var(--vh)) 1.3vw 0} html.flow .bd-page:fullscreen{padding:calc(1.6*var(--vh)) 1.3vw 0} html.flow .bd-top{padding-right:var(--cor,0px);margin:0 0 8px} html.flow #bdFull{display:none}
+html.flow #holeCor{left:auto;right:1.3vw;top:calc(1.6*var(--vh));bottom:auto;height:calc(6.4*var(--vh));font-size:calc(2.2*var(--vh));display:flex;align-items:center;gap:.7em;white-space:nowrap}
+html.flow .bd-feed{order:-1;border-top:0;margin:0 0 .3em;padding-top:0} html.flow .bd-feed:not(:has(.fi:not(.dim))):not(:has(.bd-demo)){display:none}
+html.flow .bd-cols.one .bd-r.nar{grid-template-columns:2.2em minmax(7em,1fr) repeat(var(--n),4.1em) 5.2em var(--chw);column-gap:.5em}
+html.flow .bd-col{align-content:start;grid-template-columns:minmax(0,1fr)}
+.dg.fl,.fl .psg{display:block;position:relative;height:100%} .dg.fl .dgh,.fl .dgc.no{display:none}
+.dg.fl .dgr{position:absolute;box-sizing:border-box;grid-template-columns:repeat(var(--e),minmax(0,1fr));padding-top:1.75em;gap:.3em}
+.fl .dgn{position:absolute;left:.1em;top:0;height:1.7em;max-width:calc(100% - 5.6em);flex-direction:row;justify-content:flex-start;align-items:baseline;gap:.4em;line-height:1.7em} .fl .dgn b{flex:none;max-width:100%} .fl .dgn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl .dgl{position:absolute;right:.1em;top:0;height:1.7em;display:flex;align-items:center;gap:.5em} .fl .dgl small{display:none} .fl .dgl .bar{width:7em} .fl .n1 .bar,.fl .n1 .dgn small{display:none}
+.fl .dgc .dge{display:block;grid-area:e;font-style:normal;font-size:.76em;line-height:1.15;text-align:center;white-space:nowrap;opacity:.9} .fl .dge .evi{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.3em}
+.fl .dgc{grid-template:"e a" auto "m a" 1fr / minmax(0,1fr) 3.1em;row-gap:0} .fl .dgm{grid-area:m} .fl .dgc .dga{grid-area:a;align-self:center} .fl .dgc.todo{grid-template:"e" auto "m" 1fr / 1fr} .fl .dgc.todo small{grid-area:m}
+.fl .psc{position:absolute;box-sizing:border-box} .fl .psc.hz{grid-template:"h a" auto "v a" auto "b a" auto "p a" auto / minmax(0,1fr) auto;align-content:center;column-gap:.5em;padding:.4em .8em} .fl .hz h3{grid-area:h} .fl .hz .psv{grid-area:v} .fl .hz .psb{grid-area:b} .fl .hz .psp{grid-area:p} .fl .hz .dga{grid-area:a;align-self:center}
+.ps.fl{display:block} .fl .psl{position:absolute;font-size:var(--lf,24px)} .fl .psl .pst{font-size:1em} .fl .psl .bar{height:.7em;margin-top:.1em}
 #holeCor{position:fixed;left:0;right:0;top:var(--hy);bottom:0;z-index:55;pointer-events:none;color:#fff;font-family:var(--head);text-transform:uppercase;letter-spacing:.04em}
 #holeCor>div{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:.7em;overflow:hidden;white-space:nowrap;padding:0 .6em}
 #holeCor .s-logo{font-weight:800;display:flex;align-items:center;flex:none} #holeCor .s-logo img{height:2.3em;width:2.3em} #holeCor .s-logo b{background:var(--gold);color:var(--on-gold);padding:.1em .3em;margin-right:.25em}
@@ -902,24 +917,107 @@ function holeNow(){
 }
 function viewH(){ const h = holeNow(); return h ? Math.round(h.y*window.innerHeight) : window.innerHeight; }
 function holeVars(){
-  const h = holeNow(), W = window.innerWidth, H = window.innerHeight, el = document.documentElement, sig = h ? [h.x,h.y,h.w,h.h,W,H].join() : "";
+  const h = holeNow(), W = window.innerWidth, H = window.innerHeight, el = document.documentElement, sl = !$("#slides").hidden, bd = $(sl?"#slides #bd":"#bdPage #bd"), flow = !!(h && bd && (sl || W>=760));
+  const sig = h ? [h.x,h.y,h.w,h.h,W,H,flow].join() : ""; el.classList.toggle("flow", flow);
   const ch = sig!==HE.sig; HE.sig = sig; el.classList.toggle("hole", !!h); el.classList.toggle("holeed", HE.on);
   let cor = $("#holeCor"), rc = $("#holeRc"); const fe = document.fullscreenElement, host = fe && fe!==el ? fe : document.body;
   if(!h){ el.style.removeProperty("--hy"); el.style.removeProperty("--vh"); if(cor) cor.remove(); if(rc) rc.remove(); return ch; }
-  el.style.setProperty("--hy", Math.round(h.y*H)+"px"); el.style.setProperty("--vh", (Math.min(1, h.y/.88)*H/100).toFixed(3)+"px");
+  el.style.setProperty("--hy", Math.round(h.y*H)+"px"); el.style.setProperty("--vh", ((flow ? .92 : Math.min(1, h.y/.88))*H/100).toFixed(3)+"px");
   if(!cor || cor.parentNode!==host){ if(cor) cor.remove(); cor = document.createElement("div"); cor.id = "holeCor"; host.appendChild(cor); }
   const bh = (1-h.y)*H, side = (l, w, html, em) => { const fs = Math.min(bh*.34, w/em, 34); return w<110 || fs<9 ? "" : `<div style="left:${l.toFixed(0)}px;width:${w.toFixed(0)}px;font-size:${fs.toFixed(1)}px">${html}</div>`; };
   const grp = dgPhase() ? `<span class="n">grupa ${dgAuto()} z ${dgCount()}</span>` : "";
-  const html = side(0, h.x*W, `<div class="s-logo"><b>CF</b>LIVE</div><span class="n">${esc(S.comp?S.comp.name:compCfg().name)}</span>`, 13)
-    + side((h.x+h.w)*W, (1-h.x-h.w)*W, `${S.source==="demo"?`<span class="dm">Demo</span>`:""}${grp}<span class="ck">${new Date().toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})}</span>`, 18);
+  const demo = S.source==="demo" ? `<span class="dm">Demo</span>` : "", ck = `<span class="ck">${new Date().toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})}</span>`;
+  const html = flow ? `${demo}${ck}<span class="s-logo"><b>CF</b>LIVE</span>` : side(0, h.x*W, `<div class="s-logo"><b>CF</b>LIVE</div><span class="n">${esc(S.comp?S.comp.name:compCfg().name)}</span>`, 13)
+    + side((h.x+h.w)*W, (1-h.x-h.w)*W, `${demo}${grp}${ck}`, 18);
   if(cor._h!==html){ cor.innerHTML = html; cor._h = html; }
+  if(flow) el.style.setProperty("--cor", (cor.offsetWidth+24)+"px");
   if(HE.on || h.show){
     if(!rc || rc.parentNode!==host){ if(rc) rc.remove(); rc = document.createElement("div"); rc.id = "holeRc"; host.appendChild(rc); if(HE.on) holeBind(rc); }
     rc.style.left = h.x*100+"%"; rc.style.top = h.y*100+"%"; rc.style.width = h.w*100+"%"; rc.style.height = h.h*100+"%";
   } else if(rc) rc.remove();
   return ch;
 }
-function holeApply(){ if(holeVars()){ const b = $("#bd"); if(b) bdFit(b); } holeTb(); }
+function holeApply(){ const f0 = isFlow(); if(holeVars()){ const b = $("#bd"); if(b){ if(f0!==isFlow()) bdUpdate(); else bdFit(b); } } holeTb(); }
+const isFlow = () => document.documentElement.classList.contains("flow");
+/* plama we współrzędnych elementu (offset*, bo animacje slajdów zmieniają getBoundingClientRect); pas pod plamą traktujemy jak plamę */
+function holeIn(el){
+  const h = holeNow(), W = window.innerWidth, H = window.innerHeight, m = 10; let x = 0, y = 0;
+  for(let e=el;e;e=e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } if($("#slides").hidden && !document.fullscreenElement){ y -= window.scrollY; }
+  return {x:h.x*W-m-x, y:h.y*H-m-y, r:(h.x+h.w)*W+m-x, ox:x, oy:y};
+}
+/* karty zawodników grupy: półki od góry; półki na wysokości plamy dzielą się na lewą i prawą część. Szuka największej czcionki, przy której wszystkie karty się mieszczą */
+function dgFlow(host, g){
+  g.classList.add("fl"); g.querySelectorAll(".dgr").forEach(e=>{ e.style.cssText = ""; }); g.querySelectorAll(".dgc").forEach(e=>{ e.style.cssText = ""; });
+  const Z = holeIn(host), W = host.clientWidth, H = host.clientHeight, CH = 6;
+  const it = [...g.querySelectorAll(".dgr:not(.dgh)")].map(el=>{ const e = Math.max(1, el.querySelectorAll(".dgc:not(.no)").length); el.style.setProperty("--e", e); el.classList.toggle("n1", e===1); return {el, e, w:e===1?14:10.1*e+.3*(e-1)}; });
+  const n = it.length, G = .6, L = Math.max(0, Math.min(W, Z.x)), Rw = Math.max(0, W-Math.max(0, Z.r)), hy = Math.min(H, Z.y), gc = .4;
+  const pack = f => {
+    const S = (CH+gc)*f, a = Math.floor((hy+gc*f)/S), b = Math.max(0, Math.floor((H+gc*f)/S)-a), bins = [];
+    for(let i=0;i<a;i++) bins.push({x:0, w:W, s:i}); for(let i=0;i<b;i++) bins.push({x:0, w:L, s:a+i}, {x:W-Rw, w:Rw, s:a+i});
+    if(!bins.length) return null; // karta za szeroka na jeden bok może stanąć po obu stronach plamy: część kafelków z lewej, część z prawej
+    const mL = Math.floor((L/f+.3)/10.4), mR = Math.floor((Rw/f+.3)/10.4);
+    const put = (st, c) => { let [k,u] = st; const w = c.w; for(;k<bins.length;k++,u=0){ if(u+(u?G*f:0)+w*f<=bins[k].w) return [k, u+(u?G*f:0)+w*f, k]; if(k>=a && !u && (k-a)%2===0 && c.e>1 && mL && mR && mL+mR>=c.e) return [k+1, 1e9, k, true]; } return null; };
+    const res = bins.map(()=>[]);
+    if(n>12){ let st = [0,0]; for(const q of it){ st = put(st, q.w); if(!st) return null; res[st[2]].push(q); if(st[3]) bins[st[2]].two = true; } return {a, b, bins, res, f, mL, mR}; }
+    const N = 1<<n, dp = new Array(N), from = new Int8Array(N); dp[0] = [0,0];
+    for(let m=0;m<N;m++) if(dp[m]) for(let i=0;i<n;i++) if(!(m>>i&1)){ const t = put(dp[m], it[i]), q = m|1<<i, o = dp[q]; if(t && (!o || t[0]<o[0] || (t[0]===o[0] && t[1]<o[1]-.01))){ dp[q] = t; from[q] = i; } }
+    if(!dp[N-1]) return null; for(let m=N-1;m;m&=~(1<<from[m])){ res[dp[m][2]].push(it[from[m]]); if(dp[m][3]) bins[dp[m][2]].two = true; }
+    res.forEach(r=>r.sort((p,q)=>it.indexOf(p)-it.indexOf(q))); return {a, b, bins, res, f, mL, mR};
+  };
+  let P = null; for(let f=44;f>=7 && !P;f-=.5) P = pack(f); if(!P) return; const f = P.f, gy = gc*f;
+  const used = P.bins.filter((_,i)=>P.res[i].length), a = used.filter(q=>q.s<P.a).length, b = new Set(used.filter(q=>q.s>=P.a).map(q=>q.s)).size;
+  // pełne półki najwyżej do plamy, boczne do dołu ekranu
+  const hf = a ? Math.min(b ? (H+gy)/(a+b) : 1e9, (hy+gy)/a) : 0, hb = b ? (H+gy-a*hf)/b : 0, sh = [...new Set(used.map(q=>q.s))].sort((p,q)=>p-q);
+  P.bins.forEach((q,i)=>{ const r = P.res[i]; if(!r.length) return; const k = sh.indexOf(q.s), top = k<a ? k*hf : a*hf+(k-a)*hb, h = (k<a?hf:hb)-gy, k1 = (q.w-(r.length-1)*G*f)/r.reduce((z,c)=>z+c.w,0); let x = q.x;
+    if(q.two){ const c = r[0], g3 = .3*f, l = Math.max(c.e-P.mR, Math.min(P.mL, Math.round(c.e*L/(L+Rw)))), o = c.e-l, wl = (L-(l-1)*g3)/l, wr = (Rw-(o-1)*g3)/o;
+      Object.assign(c.el.style, {left:"0px", top:top+"px", width:W+"px", height:h+"px", fontSize:Math.min(wl/10.1, wr/10.1, h/CH, f*1.35).toFixed(1)+"px", columnGap:g3+"px", gridTemplateColumns:`repeat(${l},${wl}px) ${W-L-Rw-2*g3}px repeat(${o},${wr}px)`});
+      c.el.querySelectorAll(".dgc:not(.no)").forEach((t,j)=>{ t.style.gridColumn = j<l ? j+1 : j+2; }); return; }
+    for(const c of r){ const w = c.w*k1, cf = Math.min(k1, h/CH, f*1.35); Object.assign(c.el.style, {left:x+"px", top:top+"px", width:w+"px", height:h+"px", fontSize:cf.toFixed(1)+"px"});
+      // ostatnia półka nad plamą, a boki pod nią puste: kafelki obok plamy sięgają dołu ekranu
+      if(!b && k===a-1){ const tw = (w-.3*cf*(c.e-1))/c.e; c.el.querySelectorAll(".dgc:not(.no)").forEach((t,j)=>{ const tx = x+j*(tw+.3*cf); t.style.alignSelf = "start"; if(tx+tw>Z.x && tx<Z.r){ t.style.height = (h-1.75*cf)+"px"; return; } const th = H-top-1.75*cf; t.style.height = th+"px"; t.style.fontSize = Math.min(tw/10.1, th/4.3, f*1.6).toFixed(1)+"px"; }); }
+      x += w+G*f; } });
+  BD.fs = f;
+}
+/* slajd zawodnika: 1 albo 2 rzędy kafelków, dolny rząd obok i nad plamą; kafelek pionowy albo poziomy, zależnie od miejsca */
+function psFlow(host, g){
+  g.classList.add("fl"); const Z = holeIn(host), W = host.clientWidth, H = host.clientHeight, t = [...g.querySelectorAll(".psc")], k = t.length, gp = Math.max(8, W*.007), hy = Math.min(H, Z.y);
+  const fit = (w,h) => { const v = Math.min(w/12.4, h/19.8), z = Math.min(w/17.8, h/10.3); return v>=z*.97 ? [v,0] : [z,1]; };
+  const rowsOf = m => { // możliwe podziały szerokości rzędu m kafelków
+    const o = [], add = (x0,x1,c) => Array.from({length:c},(_,i)=>{ const w = (x1-x0-(c-1)*gp)/c; return [x0+i*(w+gp), w]; }); o.push(add(0,W,m));
+    for(let l=0;l<=m;l++) for(let r=0;r<=m-l;r++){ const c = m-l-r; if(!l && !r) continue; if((l && Z.x<80) || (r && W-Z.r<80)) continue;
+      for(const q of c?[1,.92,.84,.76,.68]:[1]){ const a = l?Z.x*q:0, b = r?W-(W-Z.r)*q:W; o.push([...(l?add(0,a,l):[]), ...(c?add(l?a+gp:0, r?b-gp:W, c):[]), ...(r?add(b,W,r):[])]); } }
+    return o; };
+  let best = null; const bot = (x,w) => x+w>Z.x && x<Z.r ? hy : H;
+  const tryIt = R => { const f = R.map(([x,y,w,h])=>w>0&&h>0?fit(w,h)[0]:0), mn = Math.min(...f), sc = mn*(1 + .3*R.reduce((a,q)=>a+q[2]*q[3],0)/(W*H)) + .05*f.reduce((a,b)=>a+Math.min(b,mn*1.3),0)/k; if(!best || sc>best.sc) best = {sc, mn, R}; };
+  for(const o of rowsOf(k)) tryIt(o.map(([x,w])=>[x,0,w,bot(x,w)]));
+  for(let m=1;m<k;m++){ const top = rowsOf(m)[0], lo = rowsOf(k-m); for(let i=6;i<=18;i++){ const y = H*i/24; if(y>hy) break; for(const o of lo) tryIt([...top.map(([x,w])=>[x,0,w,y-gp]), ...o.map(([x,w])=>[x,y,w,bot(x,w)-y])]); } }
+  // boczne kafelki na całą wysokość ekranu, reszta w 1–2 rzędach nad plamą
+  for(let l=0;l<=1;l++) for(let r=0;r<=1;r++){ const c = k-l-r; if(!l && !r || c<2 || (l && Z.x<80) || (r && W-Z.r<80)) continue;
+    for(const ql of l?[1,.9,.8,.7,.6]:[0]) for(const qr of r?[1,.9,.8,.7,.6]:[0]){ const a = Z.x*ql, b = W-(W-Z.r)*qr, x0 = l?a+gp:0, x1 = r?b-gp:W, row = (m,y,h) => Array.from({length:m},(_,i)=>{ const w = (x1-x0-(m-1)*gp)/m; return [x0+i*(w+gp), y, w, h]; });
+      for(let m=1;m<c;m++) for(const y of [.4,.45,.5,.55,.6]) tryIt([...(l?[[0,0,a,H]]:[]), ...row(m,0,hy*y-gp), ...row(c-m,hy*y,hy*(1-y)), ...(r?[[b,0,W-b,H]]:[])]); } }
+  if(best) t.forEach((e,i)=>{ const [x,y,w,h] = best.R[i], [f,z] = fit(w,h); e.classList.toggle("hz", !!z); Object.assign(e.style, {left:x+"px", top:y+"px", width:w+"px", height:h+"px", fontSize:Math.max(7, Math.min(f, best.mn*1.3, 72)).toFixed(1)+"px"}); });
+  // pasek limitu w wolnym miejscu obok nazwiska
+  const sl = host.dataset.slide==="1", ti = $(sl?"#slides .s-title":"#bdPage .bd-top"), sb = $(sl?"#slides .s-title .s-sub":"#bdSub"), l = g.querySelector(".psl"); if(!ti || !l) return;
+  const X = e => { let x = 0; for(;e;e=e.offsetParent) x += e.offsetLeft; return x; }, x0 = X(sb)+sb.offsetWidth+W*.025-Z.ox, x1 = X(ti)+ti.offsetWidth-(parseFloat(getComputedStyle(ti).paddingRight)||0)-Z.ox-10, th = ti.offsetHeight;
+  l.style.left = x0+"px"; l.style.width = Math.max(120, x1-x0)+"px"; l.style.top = (-th-(parseFloat(getComputedStyle(ti).marginBottom)||0))+"px"; g.style.setProperty("--lf", Math.max(9, Math.min((x1-x0)/27, th/3.1)).toFixed(1)+"px");
+}
+/* ranking: wiersze na wysokości plamy są węższe i stają obok niej; kolumna, której plama nie zostawia miejsca, kończy się nad nią */
+function bdFlow(host){
+  const box = host.querySelector(".bd-cols"), cols = [...box.querySelectorAll(".bd-col")], C = cols.length, all = [...box.querySelectorAll(".bd-r")]; if(!C) return;
+  const cs = getComputedStyle(box), n = +cs.getPropertyValue("--n")||5, one = box.classList.contains("one"), emW = (one?23:18.5) + n*(one?4:3.5) + (parseFloat(cs.getPropertyValue("--chw"))||0), emN = emW-1;
+  const per = BD.per||Math.ceil(all.length/C), W = box.clientWidth, cw = (W-(C-1)*16)/C, feed = host.querySelector(".bd-feed"), fsW = Math.min(cw/emW, 40);
+  let fs = BD.fs, A = null;
+  for(let pass=0;pass<2;pass++){ host.style.setProperty("--fs", fs.toFixed(1)+"px"); const Z = holeIn(box), H = host.clientHeight-box.offsetTop;
+    const c = cols.map((_,i)=>{ const x0 = i*(cw+16), x1 = x0+cw; if(x1<=Z.x || x0>=Z.r) return {bot:H}; const l = Z.x-x0, r = x1-Z.r, w = Math.max(l,r), ok = w/emN >= .62*fsW; return {bot:ok?H:Math.min(H,Z.y), w:ok?w:0, right:r>l, y:Z.y}; });
+    const cap = (q,h) => Math.max(0, Math.floor((q.bot-.8*h)/h+1e-6)), T = per*C; let rh = 0;
+    for(const q of c) for(let j=1;j<=T;j++){ const h = q.bot/(j+.8); if(h>rh && c.reduce((s,z)=>s+cap(z,h),0)>=T) rh = h; }
+    A = {c, rh, cap:c.map(q=>cap(q,rh))}; fs = Math.max(9, Math.min(rh*.47, fsW)); }
+  const hd = Math.min(.8*A.rh, 2.4*fs); BD.fs = fs; host.style.setProperty("--fs", fs.toFixed(1)+"px"); const even = A.cap.every(v=>v>=per); let i = 0;
+  cols.forEach((el,ci)=>{ const q = A.c[ci], m = even ? per : A.cap[ci], rows = all.slice(i, i+m); i += m; rows.forEach(r=>{ if(r.parentNode!==el) el.appendChild(r); }); if(!even) rows.forEach(r=>el.appendChild(r));
+    el.style.gridTemplateRows = `${hd.toFixed(2)}px repeat(${Math.max(1,m)},${A.rh.toFixed(2)}px)`;
+    rows.forEach((r,j)=>{ const nar = q.w && hd+(j+1)*A.rh>q.y; r.classList.toggle("nar", !!nar); r.style.marginLeft = nar && q.right ? (cw-q.w)+"px" : ""; r.style.marginRight = nar && !q.right ? (cw-q.w)+"px" : ""; r.style.fontSize = nar ? Math.min(fs, q.w/emN).toFixed(1)+"px" : ""; }); });
+  bdFitNames(host);
+}
 function holeClamp(h){ h.w = Math.max(.04, Math.min(1, h.w)); h.h = Math.max(.03, Math.min(.6, h.h)); h.x = Math.max(0, Math.min(1-h.w, h.x)); h.y = Math.max(.4, Math.min(1-h.h, h.y)); return h; }
 function holeSave(show=true){ if(!HE.cur) return; HE.cur.show = show; HE.cur.on = true; LS.set("hole", {...HE.cur}); }
 function holeStart(){
@@ -934,7 +1032,7 @@ function holeTb(){
   if(!t){ t = document.createElement("div"); t.id = "holeTb"; document.body.appendChild(t);
     t.innerHTML = `<button class="btn" type="button" id="hDone">Gotowe</button><button class="btn ghost" type="button" id="hOff">Wyłącz</button><button class="btn ghost" type="button" id="hDef">Od nowa</button><span>Zakryj plamę prostokątem. Strzałki przesuwają, Shift + strzałki zmieniają rozmiar, Enter kończy.${c.on&&c.key?" Telewizor zmienia się po puszczeniu.":""}</span><span class="w" id="hW"></span>`;
     $("#hDone").onclick = ()=>holeEnd(true); $("#hOff").onclick = ()=>holeEnd(false); $("#hDef").onclick = ()=>{ HE.cur = {...HOLE_DEF, on:true}; holeSave(); holeApply(); }; }
-  $("#hW").textContent = h.y<.75 ? "Prostokąt sięga powyżej 1/4 ekranu, tekst będzie mniejszy." : "";
+  $("#hW").textContent = h.y<.75 ? "Prostokąt sięga powyżej 1/4 ekranu, tekst może być mniejszy." : "";
 }
 function holeBind(rc){
   rc.className = "ed"; rc.innerHTML = [["nw",0,0],["n",50,0],["ne",100,0],["w",0,50],["e",100,50],["sw",0,100],["s",50,100],["se",100,100]].map(([d,x,y])=>`<i data-d="${d}" style="left:calc(${x}% - 11px);top:calc(${y}% - 11px);cursor:${d}-resize"></i>`).join("");
@@ -1078,6 +1176,7 @@ function dgBoard(){ const n = dgAuto(); BD.key = "grp:"+n; BD.sig = null; BD.wai
 function dgFit(host){
   const g = host.querySelector(".dg,.ps"), nar = !(host.dataset.slide==="1") && window.innerWidth<760; host.classList.toggle("narrow", nar);
   if(nar){ host.style.height = "auto"; host.style.setProperty("--fs","15px"); return; }
+  if(isFlow()){ flowHost(host); if(g.classList.contains("ps")) psFlow(host, g); else dgFlow(host, g); return; }
   if(host.dataset.slide!=="1"){ const top = host.getBoundingClientRect().top + window.scrollY; host.style.height = Math.max(holeNow()?160:420, viewH()-top-12)+"px"; }
   if(g.classList.contains("ps")){ // slajd zawodnika: tak duży, jak pozwala wysokość i liczba konkurencji
     const k = +getComputedStyle(g).getPropertyValue("--k")||1; BD.fs = Math.max(9, Math.min(host.clientHeight/26.8, host.clientWidth/(Math.max(k,3)*12.2), 60)); host.style.setProperty("--fs", BD.fs.toFixed(1)+"px"); return; }
@@ -1985,6 +2084,7 @@ function render(){
   else if(r==="kat" || r.startsWith("kat-")) main.innerHTML = errTop + viewCat(r.slice(4) || CAT0);
   else main.innerHTML = errTop + viewOverview();
   bindNames();
+  if(HE.sig) holeVars();
 }
 function errorBox(){
   return `<div class="notice"><b>Nie udało się pobrać wyników z WCA Live.</b> ${esc(S.err)}<br>
@@ -2500,7 +2600,7 @@ function bdBuild(slide){
   const doneN = rows.filter(x=>bdComplete(r,x)).length, NV = rows.length, LN = (grp || r.number===1) ? Math.max(NV, MAXR) : NV;
   const tieN = new Map(); ord.K.forEach(k=>tieN.set(k[0], (tieN.get(k[0])||0)+1));
   const narrow = !slide && window.innerWidth<760;
-  const cols = narrow ? 1 : LN<=16 ? (c.cols16===1 ? 1 : 2) : LN<=32 ? 2 : 3, per = Math.max(1, Math.ceil(LN/cols));
+  const cols = narrow ? 1 : LN<=16 ? (c.cols16===1 ? 1 : 2) : LN<=32 ? 2 : 3, per = BD.per = Math.max(1, Math.ceil(LN/cols));
   const chw = !showCh && !(r.finished && !last) ? "0" : last && showCh ? "6.2em" : "4.4em";
   const stack = c.stack!==false, one = cols===1 && !narrow;   // one: finał w 1 kolumnie, szerokie próby z paskiem względem PB
   const pbA = x => { const q = one && x.wcaId && DATA.pbavg && DATA.pbavg[x.wcaId]; return q && q[ev.id] > 0 ? q[ev.id] : 0; };
@@ -2570,8 +2670,10 @@ function bdBuild(slide){
   return {title:`${evName(ev.id)} · ${rShort(r.number, r.count)}${last ? "" : ` · awans top${X}`}`, sub, inner, ev, r};
 }
 function bdCapture(){ const m=new Map(); document.querySelectorAll("#bd .bd-r[data-k]").forEach(e=>m.set(e.dataset.k, e.getBoundingClientRect())); return m; }
+function flowHost(host){ if(host.dataset.slide!=="1"){ let y = 0; for(let e=host;e;e=e.offsetParent) y += e.offsetTop; host.style.height = (window.innerHeight-y-8)+"px"; } }
 function bdFit(host){
   if(host.querySelector(".dg,.ps")){ dgFit(host); return; }
+  if(isFlow() && host.querySelector(".bd-col") && !host.querySelector(".bd-narrow")){ flowHost(host); bdFlow(host); return; }
   const nar = !!host.querySelector(".bd-narrow"); host.classList.toggle("narrow", nar);
   if(nar){ host.style.height="auto"; host.style.setProperty("--fs","15px"); BD.fs=15; return; }
   if(!host.dataset.slide || host.dataset.slide==="0"){ const top = host.getBoundingClientRect().top + window.scrollY; host.style.height = Math.max(holeNow()?160:420, viewH() - top - 12)+"px"; }
@@ -2843,7 +2945,7 @@ function slideClass(kind, rows, n, from=0){
 function openSlides(){
   const el = $("#slides");
   if(el.hidden){ if(LINK && LINK.pin && !SL.linkPinUsed){ SL.linkPinUsed = true; SL.pin = LINK.pin; } else SL.pin = S.viewRound || null; }
-  el.hidden = false; document.body.style.overflow="hidden";
+  $("#bdPage")?.remove(); el.hidden = false; document.body.style.overflow="hidden";   // jedna #bd naraz
   SL.i = 0;
   if(SCREEN_KEY && RM.sl){ SL.pin = RM.sl.pin||null; SL.paused = !!RM.sl.p; SL.i = RM.sl.i||0; }
   drawSlide(); armSlide();
@@ -2852,7 +2954,7 @@ function openSlides(){
   try{ navigator.wakeLock && navigator.wakeLock.request("screen").catch(()=>{}); }catch(e){}
 }
 function closeSlides(){
-  const el = $("#slides"); el.hidden = true; setTimeout(holeApply, 0); document.body.style.overflow="";
+  const el = $("#slides"); el.hidden = true; el.innerHTML = ""; setTimeout(holeApply, 0); document.body.style.overflow="";
   clearTimeout(SL.timer); cancelAnimationFrame(SL.raf);
   if(document.fullscreenElement && !SCREEN_KEY) document.exitFullscreen().catch(()=>{});
 }

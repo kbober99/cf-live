@@ -124,7 +124,7 @@ td.c.hasrec{padding-left:3.4em;padding-right:3.4em}
 .rv{position:relative;display:inline-block}
 .rslot{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:6px;line-height:1}
 .rslot .tag{margin:0}
-#slides .tag.rec{font-size:1.6vh;background:#D4AF37;color:#0A0A0A;border-color:#D4AF37}
+#slides .tag.rec{font-size:calc(1.6*var(--vh,1vh));background:#D4AF37;color:#0A0A0A;border-color:#D4AF37}
 tr.adv td{background:var(--adv)}
 tr.adv td.pos{color:var(--adv-fg)}
 tr.advq td{background:rgba(212,175,55,.10)}
@@ -181,63 +181,64 @@ pre.out{background:var(--surface-2);padding:10px;font-size:12px;white-space:pre-
 
 /* SLAJDY (rzutnik) */
 #slides{position:fixed;inset:0;z-index:50;background:#050505;color:#fff;display:flex;flex-direction:column;
-  padding:max(2.2vh,env(safe-area-inset-top,0px)) max(3vw,env(safe-area-inset-right,0px)) max(2vh,env(safe-area-inset-bottom,0px)) max(3vw,env(safe-area-inset-left,0px))}
+  padding:max(calc(2.2*var(--vh,1vh)),env(safe-area-inset-top,0px)) max(3vw,env(safe-area-inset-right,0px)) max(calc(2*var(--vh,1vh)),env(safe-area-inset-bottom,0px)) max(3vw,env(safe-area-inset-left,0px))}
 #slides .s-top{display:flex;align-items:center;gap:2vw;font-family:var(--head);text-transform:uppercase;letter-spacing:.05em}
-#slides .s-logo{font-weight:800;font-size:2.6vh;display:flex;gap:.6vw;align-items:center}
-#slides .s-logo b{background:#D4AF37;color:#0A0A0A;padding:.2vh .6vw}
-#slides .s-comp{font-size:2vh;opacity:.75}
-#slides .s-right{margin-left:auto;display:flex;gap:1.2vw;align-items:center;font-size:1.7vh}
-#slides .s-title{margin:2.6vh 0 1.6vh;display:flex;align-items:baseline;gap:2vw;flex-wrap:wrap}
-#slides .s-title h1{font-size:5.2vh;font-weight:800;letter-spacing:.03em;border-bottom:.6vh solid #D4AF37;padding-bottom:.4vh}
-#slides .s-title .s-sub{font-size:2.4vh;opacity:.75;font-family:var(--head);text-transform:uppercase;letter-spacing:.06em}
+#slides .s-logo{font-weight:800;font-size:calc(2.6*var(--vh,1vh));display:flex;gap:.6vw;align-items:center}
+#slides .s-logo b{background:#D4AF37;color:#0A0A0A;padding:calc(.2*var(--vh,1vh)) .6vw}
+#slides .s-comp{font-size:calc(2*var(--vh,1vh));opacity:.75}
+#slides .s-right{margin-left:auto;display:flex;gap:1.2vw;align-items:center;font-size:calc(1.7*var(--vh,1vh))}
+#slides .s-title{margin:calc(2.6*var(--vh,1vh)) 0 calc(1.6*var(--vh,1vh));display:flex;align-items:baseline;gap:2vw;flex-wrap:wrap}
+#slides .s-title h1{font-size:calc(5.2*var(--vh,1vh));font-weight:800;letter-spacing:.03em;border-bottom:calc(.6*var(--vh,1vh)) solid #D4AF37;padding-bottom:calc(.4*var(--vh,1vh))}
+#slides .s-title .s-sub{font-size:calc(2.4*var(--vh,1vh));opacity:.75;font-family:var(--head);text-transform:uppercase;letter-spacing:.06em}
 #slides .s-body{flex:1;min-height:0;overflow:hidden}
-#slides table{font-size:3.6vh}
-#slides th{background:transparent;color:rgba(255,255,255,.6);border-bottom:.3vh solid rgba(255,255,255,.25);font-size:1.7vh;padding:.9vh .8vw}
-#slides td{border-bottom:1px solid rgba(255,255,255,.12);padding:1.35vh .8vw;color:#fff}
-#slides td.att{font-size:2.6vh;color:rgba(255,255,255,.85)}
+#slides table{font-size:calc(3.6*var(--vh,1vh))}
+#slides th{background:transparent;color:rgba(255,255,255,.6);border-bottom:calc(.3*var(--vh,1vh)) solid rgba(255,255,255,.25);font-size:calc(1.7*var(--vh,1vh));padding:calc(.9*var(--vh,1vh)) .8vw}
+#slides td{border-bottom:1px solid rgba(255,255,255,.12);padding:calc(1.35*var(--vh,1vh)) .8vw;color:#fff}
+#slides td.c.hasrec{padding-left:4.8vw;padding-right:4.8vw}
+#slides td.att{font-size:calc(2.6*var(--vh,1vh));color:rgba(255,255,255,.85)}
 #slides td.att.x{color:rgba(255,255,255,.4)}
-#slides td.res{font-size:4vh}
-#slides td.pre{font-size:2.3vh;color:rgba(255,255,255,.55)}
-#slides td.pos{font-size:3.1vh;width:6vw}
+#slides td.res{font-size:calc(4*var(--vh,1vh))}
+#slides td.pre{font-size:calc(2.3*var(--vh,1vh));color:rgba(255,255,255,.55)}
+#slides td.pos{font-size:calc(3.1*var(--vh,1vh));width:6vw}
 #slides td.name{min-width:0}
 #slides tr.adv td{background:rgba(76,199,127,.16)}
 #slides tr.adv td.pos{color:#7FD9A1}
 #slides tr.advq td{background:rgba(212,175,55,.14)}
 #slides tr.advq td.pos{color:#D4AF37}
-#slides .medal{width:4.4vh;height:4.4vh}
-#slides .mv{font-size:2vh}
+#slides .medal{width:calc(4.4*var(--vh,1vh));height:calc(4.4*var(--vh,1vh))}
+#slides .mv{font-size:calc(2*var(--vh,1vh))}
 #slides .mv.up{color:#4CC77F} #slides .mv.dn{color:#FF6B74} #slides .mv.eq{color:rgba(255,255,255,.4)}
 #slides .plus{color:#F2D27A}
-#slides small.alt{display:block;font-size:1.55vh;line-height:1;color:#9a9a9a;margin-top:.2vh}
+#slides small.alt{display:block;font-size:calc(1.55*var(--vh,1vh));line-height:1;color:#9a9a9a;margin-top:calc(.2*var(--vh,1vh))}
 #slides td.fin,#slides td.res{line-height:1}
-#slides .dt tr.sum .cell{flex-direction:column;gap:.3vh}
-#slides .tag{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.7);font-size:1.3vh}
+#slides .dt tr.sum .cell{flex-direction:column;gap:calc(.3*var(--vh,1vh))}
+#slides .tag{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.7);font-size:calc(1.3*var(--vh,1vh))}
 #slides .tag.wait{border-color:#6FA8E8;color:#6FA8E8}
-#slides .s-foot{display:flex;align-items:center;gap:1.5vw;font-size:1.6vh;opacity:.8;padding-top:1.2vh}
+#slides .s-foot{display:flex;align-items:center;gap:1.5vw;font-size:calc(1.6*var(--vh,1vh));opacity:.8;padding-top:calc(1.2*var(--vh,1vh))}
 #slides .s-dots{display:flex;gap:.4vw;flex-wrap:wrap}
-#slides .s-dots i{width:1.1vh;height:1.1vh;background:rgba(255,255,255,.25)}
+#slides .s-dots i{width:calc(1.1*var(--vh,1vh));height:calc(1.1*var(--vh,1vh));background:rgba(255,255,255,.25)}
 #slides .s-dots i.on{background:#D4AF37}
-#slides .s-bar{height:.4vh;background:rgba(255,255,255,.12);margin-top:1vh}
+#slides .s-bar{height:calc(.4*var(--vh,1vh));background:rgba(255,255,255,.12);margin-top:calc(1*var(--vh,1vh))}
 #slides .s-bar i{display:block;height:100%;background:#D4AF37;width:0}
-#slides .s-ctrl{position:absolute;right:max(3vw,env(safe-area-inset-right,0px));bottom:max(5vh,env(safe-area-inset-bottom,0px));background:rgba(10,10,10,.95);border:1px solid rgba(255,255,255,.2);padding:12px 14px;display:grid;gap:8px;font-size:13px;font-family:var(--body);transition:opacity .3s;width:min(320px,calc(100vw - 32px))}
+#slides .s-ctrl{position:absolute;right:max(3vw,env(safe-area-inset-right,0px));bottom:max(calc(5*var(--vh,1vh)),env(safe-area-inset-bottom,0px));background:rgba(10,10,10,.95);border:1px solid rgba(255,255,255,.2);padding:12px 14px;display:grid;gap:8px;font-size:13px;font-family:var(--body);transition:opacity .3s;width:min(320px,calc(100vw - 32px))}
 #slides.idle .s-ctrl{opacity:0;pointer-events:none}
 #slides .s-ctrl{padding-top:30px}
 #slides .s-x{position:absolute;top:4px;right:6px;background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:2px 8px}
 #slides .s-x:hover{color:#D4AF37}
-#slides .s-gear{position:absolute;right:max(3vw,env(safe-area-inset-right,0px));bottom:max(5vh,env(safe-area-inset-bottom,0px));background:rgba(10,10,10,.9);color:#fff;border:1px solid rgba(255,255,255,.25);padding:6px 12px;font-size:13px;transition:opacity .3s}
+#slides .s-gear{position:absolute;right:max(3vw,env(safe-area-inset-right,0px));bottom:max(calc(5*var(--vh,1vh)),env(safe-area-inset-bottom,0px));background:rgba(10,10,10,.9);color:#fff;border:1px solid rgba(255,255,255,.25);padding:6px 12px;font-size:13px;transition:opacity .3s}
 #slides.idle .s-gear{opacity:0;pointer-events:none}
 #slides.idle{cursor:none}
 #slides .s-ctrl label{display:flex;gap:8px;align-items:center}
 #slides .s-ctrl .row button{background:#D4AF37;color:#0A0A0A;border:0;padding:5px 10px;font-size:12px}
 #slides .s-ctrl input[type=number]{width:60px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:3px}
-#slides .s-demo{background:#E5484D;color:#fff;padding:.3vh .8vw;font-weight:800}
-#slides .s-empty{font-size:3vh;opacity:.7;margin-top:6vh}
+#slides .s-demo{background:#E5484D;color:#fff;padding:calc(.3*var(--vh,1vh)) .8vw;font-weight:800}
+#slides .s-empty{font-size:calc(3*var(--vh,1vh));opacity:.7;margin-top:calc(6*var(--vh,1vh))}
 #slides tr.out td{opacity:.42}
 #slides tr.done td{opacity:.72}
 #slides .s-stage{display:flex;flex-direction:column;flex:1;min-height:0}
 #slides .s-stage.enter{animation:sIn .7s ease-out}
-#slides .s-stage.leave{transition:opacity .4s ease-in,transform .4s ease-in;opacity:0;transform:translateY(-1vh)}
-@keyframes sIn{from{opacity:0;transform:translateY(1.5vh)}to{opacity:1;transform:none}}
+#slides .s-stage.leave{transition:opacity .4s ease-in,transform .4s ease-in;opacity:0;transform:translateY(-calc(1*var(--vh,1vh)))}
+@keyframes sIn{from{opacity:0;transform:translateY(calc(1.5*var(--vh,1vh)))}to{opacity:1;transform:none}}
 /* pojedynki */
 .slsel{display:grid;gap:12px}
 .slsel-h{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;font-size:13px}
@@ -301,21 +302,21 @@ pre.out{background:var(--surface-2);padding:10px;font-size:12px;white-space:pre-
 .chlg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-bottom:4px}
 .chlg span{display:inline-flex;align-items:center;gap:6px}
 .chlg i{display:inline-block;width:14px;height:3px}
-#slides .chlg{font-size:1.6vh}
+#slides .chlg{font-size:calc(1.6*var(--vh,1vh))}
 #slides .chch .yl,#slides .chch .xl{font-size:17px}
-#slides .chch{margin:.4vh 0}
-#slides .chch.big .chlg{font-size:2.2vh;gap:.6vh 2.4vw;margin-bottom:1vh}
-#slides .chch.big .chlg i{width:3vh;height:.5vh}
+#slides .chch{margin:calc(.4*var(--vh,1vh)) 0}
+#slides .chch.big .chlg{font-size:calc(2.2*var(--vh,1vh));gap:calc(.6*var(--vh,1vh)) 2.4vw;margin-bottom:calc(1*var(--vh,1vh))}
+#slides .chch.big .chlg i{width:calc(3*var(--vh,1vh));height:calc(.5*var(--vh,1vh))}
 #slides .chch.big .yl,#slides .chch.big .xl{font-size:inherit}
 .chch .xl.on{fill:rgba(255,255,255,.85)}
 .chch .xi{fill:var(--muted)} .chch .xi.on{fill:rgba(255,255,255,.85)}
-.cs-strip{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1.2vw;margin-bottom:2vh}
-.cs-p{background:#141414;padding:1.2vh 1.2vw;display:grid;grid-template-columns:auto 1fr;column-gap:.8vw;align-items:center}
-.cs-p i{grid-row:span 3;width:.6vh;align-self:stretch}
-.cs-p b{font-size:2.4vh;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cs-v{font-family:var(--head);font-weight:800;font-size:3.6vh;color:#D4AF37}
-.cs-v .pps{display:flex;gap:1.2vw}.cs-v .pp i{font-style:normal;font-size:1.6vh;color:rgba(255,255,255,.6);margin-left:.4vw;font-weight:500}
-.cs-l{font-size:1.4vh;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.cs-strip{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1.2vw;margin-bottom:calc(2*var(--vh,1vh))}
+.cs-p{background:#141414;padding:calc(1.2*var(--vh,1vh)) 1.2vw;display:grid;grid-template-columns:auto 1fr;column-gap:.8vw;align-items:center}
+.cs-p i{grid-row:span 3;width:calc(.6*var(--vh,1vh));align-self:stretch}
+.cs-p b{font-size:calc(2.4*var(--vh,1vh));color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-v{font-family:var(--head);font-weight:800;font-size:calc(3.6*var(--vh,1vh));color:#D4AF37}
+.cs-v .pps{display:flex;gap:1.2vw}.cs-v .pp i{font-style:normal;font-size:calc(1.6*var(--vh,1vh));color:rgba(255,255,255,.6);margin-left:.4vw;font-weight:500}
+.cs-l{font-size:calc(1.4*var(--vh,1vh));letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 #slides .chlg{margin-bottom:0}
 .people .tot small{font-size:12px;color:var(--muted);font-weight:500}
 .mono{font-family:var(--mono)}
@@ -335,63 +336,63 @@ pre.out{background:var(--surface-2);padding:10px;font-size:12px;white-space:pre-
 .pgt b{color:var(--fg);font-family:var(--head)}
 .pgt .lv b{color:var(--rasp)}
 tr.sum td{border-top:2px solid var(--line)}
-#slides .chance.now b{font-size:4.4vh;color:#D4AF37}
-#slides .chance.now i{font-size:1.8vh;color:rgba(255,255,255,.6)}
-#slides .chance.pre{font-size:2.2vh}
-#slides .chance span{font-size:1.4vh;color:rgba(255,255,255,.55)}
+#slides .chance.now b{font-size:calc(4.4*var(--vh,1vh));color:#D4AF37}
+#slides .chance.now i{font-size:calc(1.8*var(--vh,1vh));color:rgba(255,255,255,.6)}
+#slides .chance.pre{font-size:calc(2.2*var(--vh,1vh))}
+#slides .chance span{font-size:calc(1.4*var(--vh,1vh));color:rgba(255,255,255,.55)}
 #slides .chances{gap:2vw}
 #slides .dt{border-color:rgba(255,255,255,.15)}
 #slides .dt th{background:#141414}
-#slides .dt td.rlab{font-size:1.8vh;color:rgba(255,255,255,.6)}
-#slides .plb{min-width:3.6vh;height:3.2vh;font-size:1.9vh}
-#slides .dt .stg,#slides .brk{font-size:1.6vh;color:rgba(255,255,255,.6)}
-#slides .dt .cell.g3{grid-template-columns:4.2vh 4.6vh 4vh;gap:1.2vh}
+#slides .dt td.rlab{font-size:calc(1.8*var(--vh,1vh));color:rgba(255,255,255,.6)}
+#slides .plb{min-width:calc(3.6*var(--vh,1vh));height:calc(3.2*var(--vh,1vh));font-size:calc(1.9*var(--vh,1vh))}
+#slides .dt .stg,#slides .brk{font-size:calc(1.6*var(--vh,1vh));color:rgba(255,255,255,.6)}
+#slides .dt .cell.g3{grid-template-columns:calc(4.2*var(--vh,1vh)) calc(4.6*var(--vh,1vh)) calc(4*var(--vh,1vh));gap:calc(1.2*var(--vh,1vh))}
 #slides .ptsb{color:#D4AF37}
-#slides .dim{font-size:1.7vh}
-#slides .dfoot{font-size:1.6vh}
-#slides .people .tot{font-size:4.6vh!important;color:#fff}
-#slides .people .tot small{font-size:2vh;color:rgba(255,255,255,.6)}
-#slides .duel-ev .small{font-size:1.9vh;color:rgba(255,255,255,.6)}
-#slides .dense .people .side{padding:1.5vh 1.6vw}
-#slides .dense .people .nm{font-size:2.8vh}
-#slides .dense .chance{margin:.4vh 0}
-#slides .dense .chance.now b{font-size:3.2vh}
-#slides .dense .plb{min-width:2.8vh;height:2.5vh;font-size:1.5vh}
-#slides .dense .people .tot{font-size:3.4vh!important}
-#slides .dense .people .meta{font-size:1.7vh}
-#slides .dense .duel-ev{margin-top:1.6vh}
-#slides .dense .duel-ev td,#slides .dense .duel-ev th{font-size:2vh;padding:.5vh .8vw}
-#slides .dense .duel-ev .small{font-size:1.6vh}
-#slides .dense .also{margin-top:1vh;font-size:1.8vh}
+#slides .dim{font-size:calc(1.7*var(--vh,1vh))}
+#slides .dfoot{font-size:calc(1.6*var(--vh,1vh))}
+#slides .people .tot{font-size:calc(4.6*var(--vh,1vh))!important;color:#fff}
+#slides .people .tot small{font-size:calc(2*var(--vh,1vh));color:rgba(255,255,255,.6)}
+#slides .duel-ev .small{font-size:calc(1.9*var(--vh,1vh));color:rgba(255,255,255,.6)}
+#slides .dense .people .side{padding:calc(1.5*var(--vh,1vh)) 1.6vw}
+#slides .dense .people .nm{font-size:calc(2.8*var(--vh,1vh))}
+#slides .dense .chance{margin:calc(.4*var(--vh,1vh)) 0}
+#slides .dense .chance.now b{font-size:calc(3.2*var(--vh,1vh))}
+#slides .dense .plb{min-width:calc(2.8*var(--vh,1vh));height:calc(2.5*var(--vh,1vh));font-size:calc(1.5*var(--vh,1vh))}
+#slides .dense .people .tot{font-size:calc(3.4*var(--vh,1vh))!important}
+#slides .dense .people .meta{font-size:calc(1.7*var(--vh,1vh))}
+#slides .dense .duel-ev{margin-top:calc(1.6*var(--vh,1vh))}
+#slides .dense .duel-ev td,#slides .dense .duel-ev th{font-size:calc(2*var(--vh,1vh));padding:calc(.5*var(--vh,1vh)) .8vw}
+#slides .dense .duel-ev .small{font-size:calc(1.6*var(--vh,1vh))}
+#slides .dense .also{margin-top:calc(1*var(--vh,1vh));font-size:calc(1.8*var(--vh,1vh))}
 #slides .dense .dfoot{display:none}
-#slides .dense .duel-ev td,#slides .dense .duel-ev th{padding:.4vh .8vw}
+#slides .dense .duel-ev td,#slides .dense .duel-ev th{padding:calc(.4*var(--vh,1vh)) .8vw}
 #slides .people{gap:1.4vw;grid-template-columns:repeat(var(--n),1fr)}
-#slides .people .side.in{box-shadow:inset 0 .5vh 0 #D4AF37}
+#slides .people .side.in{box-shadow:inset 0 calc(.5*var(--vh,1vh)) 0 #D4AF37}
 #slides .people .nm{overflow-wrap:anywhere}
-#slides .people[style*="--n:4"] .nm,#slides .people[style*="--n:5"] .nm,#slides .people[style*="--n:6"] .nm{font-size:2.6vh}
-#slides .people[style*="--n:4"] .tot,#slides .people[style*="--n:5"] .tot,#slides .people[style*="--n:6"] .tot{font-size:4.6vh}
-#slides .people[style*="--n:4"] .meta,#slides .people[style*="--n:5"] .meta,#slides .people[style*="--n:6"] .meta{font-size:1.8vh}
-#slides .people[style*="--n:4"] .side,#slides .people[style*="--n:5"] .side,#slides .people[style*="--n:6"] .side{padding:2vh 1.2vw}
-#slides .people .side{background:#141414;padding:3vh 2vw}
-#slides .people .nm{font-size:4.4vh}
-#slides .people .tot{font-size:7vh;color:#D4AF37}
-#slides .people .meta{font-size:2.2vh;color:rgba(255,255,255,.65)}
-#slides .vs .mid{font-size:3vh;color:#D4AF37}
-#slides .duel-ev{margin-top:3vh}
-#slides .duel-ev td,#slides .duel-ev th{font-size:2.6vh}
-#slides .also{font-size:2.2vh;color:rgba(255,255,255,.65);margin-top:2vh}
+#slides .people[style*="--n:4"] .nm,#slides .people[style*="--n:5"] .nm,#slides .people[style*="--n:6"] .nm{font-size:calc(2.6*var(--vh,1vh))}
+#slides .people[style*="--n:4"] .tot,#slides .people[style*="--n:5"] .tot,#slides .people[style*="--n:6"] .tot{font-size:calc(4.6*var(--vh,1vh))}
+#slides .people[style*="--n:4"] .meta,#slides .people[style*="--n:5"] .meta,#slides .people[style*="--n:6"] .meta{font-size:calc(1.8*var(--vh,1vh))}
+#slides .people[style*="--n:4"] .side,#slides .people[style*="--n:5"] .side,#slides .people[style*="--n:6"] .side{padding:calc(2*var(--vh,1vh)) 1.2vw}
+#slides .people .side{background:#141414;padding:calc(3*var(--vh,1vh)) 2vw}
+#slides .people .nm{font-size:calc(4.4*var(--vh,1vh))}
+#slides .people .tot{font-size:calc(7*var(--vh,1vh));color:#D4AF37}
+#slides .people .meta{font-size:calc(2.2*var(--vh,1vh));color:rgba(255,255,255,.65)}
+#slides .vs .mid{font-size:calc(3*var(--vh,1vh));color:#D4AF37}
+#slides .duel-ev{margin-top:calc(3*var(--vh,1vh))}
+#slides .duel-ev td,#slides .duel-ev th{font-size:calc(2.6*var(--vh,1vh))}
+#slides .also{font-size:calc(2.2*var(--vh,1vh));color:rgba(255,255,255,.65);margin-top:calc(2*var(--vh,1vh))}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 /* tablica na żywo */
 .bd-page{display:flex;flex-direction:column}
-.bd-page:fullscreen{background:#050505;padding:2vh 2vw}
+.bd-page:fullscreen{background:#050505;padding:calc(2*var(--vh,1vh)) 2vw}
 .bd-top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:6px 0 10px}
 .bd-top h1{margin:0}
 .bd-wait,#slides .s-wait{font-size:12px;color:var(--muted);line-height:1.35;flex:1 1 20em;min-width:0;max-height:2.7em;overflow:hidden}
 .bd-wait b,#slides .s-wait b{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.9em;margin-right:.2em}
 .bd-wait span,#slides .s-wait span{white-space:nowrap}
 .bd-wait i,#slides .s-wait i{font-style:normal;color:var(--gold);font-weight:600}
-#slides .s-wait{font-size:1.5vh;align-self:center;opacity:.8}
-.bd-page:fullscreen .bd-wait{font-size:1.5vh}
+#slides .s-wait{font-size:calc(1.5*var(--vh,1vh));align-self:center;opacity:.8}
+.bd-page:fullscreen .bd-wait{font-size:calc(1.5*var(--vh,1vh))}
 .bd-sub{font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-size:14px}
 .bd{--fs:18px;font-size:var(--fs);display:flex;flex-direction:column;min-height:0;height:100%;position:relative}
 .bd-cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0 16px}
@@ -499,6 +500,77 @@ html.screen.idle #rmFs{opacity:0;pointer-events:none}
 #rmDot{position:fixed;left:12px;bottom:12px;z-index:70;background:#5a1a2a;color:#fff;font-size:12px;padding:4px 10px;font-family:var(--head);letter-spacing:.06em;text-transform:uppercase}
 #rmDot[hidden]{display:none}
 @media (prefers-reduced-motion: reduce){.bd-r.hit,.bd-r .a.nw,.bd-feed .fi.new{animation:none}}
+.dg{display:grid;grid-template-rows:auto repeat(var(--rows),1fr);height:100%;font-size:var(--fs,15px);gap:.28em}
+.dgr{display:grid;grid-template-columns:10em repeat(var(--ev),minmax(0,1fr)) 8.6em;gap:.35em;min-height:0;align-items:stretch}
+.dgh{font-size:.62em;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);align-items:end;grid-template-columns:16.13em repeat(var(--ev),minmax(0,1fr)) 13.87em}
+.dgh .c{text-align:center} .dgh .evi{width:1.4em;height:1.4em;vertical-align:-.3em}
+.dgn{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.15}
+.dgn b{font-size:1.2em;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .dgn small{font-size:.7em;color:var(--muted)}
+.dgn button{all:unset;cursor:pointer} .dgn button:focus-visible{outline:2px solid var(--gold)}
+.dgc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 3.1em;align-items:center;gap:.2em;padding:.2em .45em;background:var(--surface);min-width:0;overflow:hidden}
+.dgm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;min-width:0;text-align:center}
+.dgc b{font-size:1.4em;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dgc small{font-size:.8em;color:var(--fg);white-space:nowrap;line-height:1.2} .dgc u{text-decoration:none;font-weight:700;font-size:1.15em}
+.dgc em{font-style:normal;font-size:.8em;background:var(--gold);color:var(--on-gold);padding:0 .35em;font-weight:700}
+.dga{display:grid;grid-auto-rows:1fr;text-align:right;font-variant-numeric:tabular-nums;font-size:.68em;line-height:1.1;color:var(--fg);opacity:.86} .dga s{text-decoration:none;white-space:nowrap} .dga s.b{font-weight:700} .dga s.x{opacity:.35}
+.dge{display:none}
+.dgc.no{background:none} .dgc.todo{grid-template-columns:1fr;text-align:center} .dgc.todo small{color:var(--muted);font-size:.74em}
+.dgc.in,.psc.in{background:#175C38} .dgc.mid,.psc.mid{background:#6A5A12} .dgc.out,.psc.out{background:#7A2330} .dgc.neu,.psc.neu{background:#3B434C}
+.dgc.run b{opacity:.75}
+.dgc.hot,.psc.hot{box-shadow:inset 0 0 0 .14em var(--fg)}
+.ps{height:100%;font-size:var(--fs,15px);display:flex;flex-direction:column;gap:.9em}
+html.bdp #bdTitle{font-size:clamp(28px,calc(6*var(--vh,1vh)),72px);line-height:1.05}
+.pst span{white-space:nowrap} .pst{display:flex;justify-content:space-between;align-items:baseline;font-size:1.15em;color:var(--muted)} .pst b{font-size:1.75em;color:var(--fg);font-variant-numeric:tabular-nums;margin-left:.2em}
+.psl .bar{position:relative;height:1.3em;background:var(--surface-2);margin-top:.35em} .psl .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold)} .psl .bar .e{opacity:.4} .psl.hi .bar i{background:var(--down)}
+.psg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--k),minmax(0,17em));justify-content:center;gap:.6em}
+.psc{background:var(--surface);display:grid;grid-template-rows:auto auto auto auto 1fr;justify-items:center;align-items:center;gap:.25em;padding:.7em .4em;text-align:center;min-width:0;overflow:hidden}
+.psc h3{display:flex;align-items:center;gap:.4em;font-size:1.05em;margin:0;white-space:nowrap} .psc h3 .evi{width:1.4em;height:1.4em}
+.psv{position:relative;font-size:2.75em;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.psb{font-size:1.1em;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.9} .psp{font-size:1.1em;white-space:nowrap;height:2.3em;display:flex;align-items:center;gap:.3em} .psp b{font-size:1.7em}
+.psc em{font-style:normal;font-weight:700;background:var(--gold);color:var(--on-gold);padding:0 .35em;margin-left:.35em}
+.psc .dga{font-size:1.4em;line-height:1.3;opacity:1;align-self:start} .psc.todo{color:var(--muted)}
+.dgl{display:grid;grid-template:"t l" auto "b b" auto / auto auto;justify-content:center;align-content:center;gap:.2em .35em;align-items:baseline;font-variant-numeric:tabular-nums} .dgl b{font-size:1.05em} .dgl small{font-size:.68em;color:var(--muted)}
+.dgl .bar{grid-area:b;width:8em;position:relative;height:.5em;background:var(--surface-2)} .dgl .bar i{position:absolute;left:0;top:0;bottom:0} .dgl .k{background:var(--gold)} .dgl .e{background:var(--gold);opacity:.4}
+.dgl.hi .k,.dgl.hi .e{background:var(--down)}
+.dgt.in{background:var(--adv);color:var(--adv-fg)} .dgt.out{color:var(--down)} .dgt.mid{color:var(--gold)}
+.dgv .dg{height:auto;--fs:14px;grid-template-rows:auto} .dgv .dgr:not(.dgh){min-height:4em}
+@media(max-width:759px){
+ .dg{height:auto;grid-template-rows:none;gap:1em} .dgh{display:none}
+ .dgr{grid-template-columns:1fr 1fr;gap:.35em;padding-bottom:1em;border-bottom:1px solid var(--line)} .dgn{grid-column:1;grid-row:1} .dgl{grid-column:2;grid-row:1}
+ .dgc{grid-template:"e e" auto "m a" 1fr / minmax(0,1fr) 3.4em;min-height:5em} .dgm{grid-area:m} .dge{display:block;grid-area:e;font-style:normal;font-size:.75em} .dge .evi{width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:.3em}
+ .dgl .bar{width:auto} .psg{grid-template-columns:1fr 1fr} .ps{height:auto} .psv{font-size:2em} .pst{font-size:.85em}
+ .dgc.no{display:none} .dgc.todo{grid-template:"e" auto "m" 1fr / 1fr} .dgc.todo small{grid-area:m}
+}
+/* dopasowanie do plamy na telewizorze: treść kończy się nad prostokątem, w rogach logo i zegar */
+html.hole #slides{padding-bottom:calc(100vh - var(--hy) + 6px)} html.hole #slides :is(.s-top,.s-foot){display:none} html.hole #slides .s-title{margin-top:0}
+html.hole #slides .s-bar{position:absolute;left:0;right:0;top:0;margin:0} html.hole #slides .s-ctrl,html.hole #slides .s-gear{bottom:auto;top:16px}
+html.hole #rmFs{bottom:auto;top:16px} html.hole #rmDot{bottom:auto;top:0}
+html.hole.screen body{height:var(--hy);overflow:hidden} html.hole.screen main.wrap{max-height:var(--hy);overflow:hidden;padding-bottom:0}
+html.holeed #slides :is(.s-ctrl,.s-gear){display:none}
+/* Tablica: kafelki opływają plamę, zajęte są też boki */
+html.flow #slides{padding:calc(1.6*var(--vh)) 1.3vw 8px} html.flow #slides .s-body{overflow:visible} html.flow #slides .s-title{padding-right:var(--cor,0px);margin-bottom:calc(1.2*var(--vh));gap:0 1.6vw} html.flow #slides .s-title .s-sub{font-size:calc(1.9*var(--vh))}
+html.hole.flow.screen body{height:100vh} html.hole.flow.screen main.wrap{max-height:100vh;padding:calc(1.6*var(--vh)) 1.3vw 0} html.flow .bd-page:fullscreen{padding:calc(1.6*var(--vh)) 1.3vw 0} html.flow .bd-top{padding-right:var(--cor,0px);margin:0 0 8px} html.flow #bdFull{display:none}
+html.flow #holeCor{left:auto;right:1.3vw;top:calc(1.6*var(--vh));bottom:auto;height:calc(6.4*var(--vh));font-size:calc(2.2*var(--vh));display:flex;align-items:center;gap:.7em;white-space:nowrap}
+html.flow .bd-feed{order:-1;border-top:0;margin:0 0 .3em;padding-top:0} html.flow .bd-feed:not(:has(.fi:not(.dim))):not(:has(.bd-demo)){display:none}
+html.flow .bd-cols.one .bd-r.nar{grid-template-columns:2.2em minmax(7em,1fr) repeat(var(--n),4.1em) 5.2em var(--chw);column-gap:.5em}
+html.flow .bd-col{align-content:start;grid-template-columns:minmax(0,1fr)}
+.dg.fl,.fl .psg{display:block;position:relative;height:100%} .dg.fl .dgh,.fl .dgc.no{display:none}
+.dg.fl .dgr{position:absolute;box-sizing:border-box;grid-template-columns:repeat(var(--e),minmax(0,1fr));padding-top:1.75em;gap:.3em}
+.fl .dgn{position:absolute;left:.1em;top:0;height:1.7em;max-width:calc(100% - 5.6em);flex-direction:row;justify-content:flex-start;align-items:baseline;gap:.4em;line-height:1.7em} .fl .dgn b{flex:none;max-width:100%} .fl .dgn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl .dgl{position:absolute;right:.1em;top:0;height:1.7em;display:flex;align-items:center;gap:.5em} .fl .dgl small{display:none} .fl .dgl .bar{width:7em} .fl .n1 .bar,.fl .n1 .dgn small{display:none}
+.fl .dgc .dge{display:block;grid-area:e;font-style:normal;font-size:.76em;line-height:1.15;text-align:center;white-space:nowrap;opacity:.9} .fl .dge .evi{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.3em}
+.fl .dgc{grid-template:"e a" auto "m a" 1fr / minmax(0,1fr) 3.1em;row-gap:0} .fl .dgm{grid-area:m} .fl .dgc .dga{grid-area:a;align-self:center} .fl .dgc.todo{grid-template:"e" auto "m" 1fr / 1fr} .fl .dgc.todo small{grid-area:m}
+.fl .psc{position:absolute;box-sizing:border-box} .fl .psc.hz{grid-template:"h a" auto "v a" auto "b a" auto "p a" auto / minmax(0,1fr) auto;align-content:center;column-gap:.5em;padding:.4em .8em} .fl .hz h3{grid-area:h} .fl .hz .psv{grid-area:v} .fl .hz .psb{grid-area:b} .fl .hz .psp{grid-area:p} .fl .hz .dga{grid-area:a;align-self:center}
+.ps.fl{display:block} .fl .psl{position:absolute;font-size:var(--lf,24px)} .fl .psl .pst{font-size:1em} .fl .psl .bar{height:.7em;margin-top:.1em}
+#holeCor{position:fixed;left:0;right:0;top:var(--hy);bottom:0;z-index:55;pointer-events:none;color:#fff;font-family:var(--head);text-transform:uppercase;letter-spacing:.04em}
+#holeCor>div{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:.7em;overflow:hidden;white-space:nowrap;padding:0 .6em}
+#holeCor .s-logo{font-weight:800;display:flex;align-items:center;flex:none} #holeCor .s-logo img{height:2.3em;width:2.3em} #holeCor .s-logo b{background:var(--gold);color:var(--on-gold);padding:.1em .3em;margin-right:.25em}
+#holeCor .n{font-size:.8em;white-space:normal;line-height:1.15;opacity:.85} #holeCor .ck{font-weight:800;font-size:1.5em;font-variant-numeric:tabular-nums} #holeCor .dm{background:#E5484D;padding:.15em .5em;font-size:.7em}
+#holeRc{position:fixed;z-index:88;background:#000;outline:3px dashed #fff;outline-offset:-3px;color:#fff;display:flex;align-items:center;justify-content:center;font:700 14px var(--body);touch-action:none;user-select:none;overflow:visible}
+#holeRc.ed{cursor:move} #holeRc i{display:none} #holeRc.ed i{display:block;position:absolute;width:22px;height:22px;background:#fff;border:3px solid #000;touch-action:none}
+#holeTb{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:89;background:#000;border:1px solid rgba(255,255,255,.5);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font:14px var(--body);max-width:calc(100vw - 24px)}
+#holeTb .w{color:#FFC45C}
+html.noleague .lgonly{display:none!important}
 </style>
 
 <header class="brand">
@@ -598,15 +670,16 @@ const LINK = (()=>{ try{
   return j && j.v===1 ? j : null;
 }catch(e){ return null; } })();
 const LS_OV = (LINK && LINK.ls) || {};
+const LS_NS = LG.lsPrefix || "cflive:";   // osobna przestrzeń ustawień, gdy kilka instancji stoi na jednej domenie
 const LS = {
   get(k,d){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)){ const v=LS_OV[k]; return v==null?d:v; }
-    try{const v=localStorage.getItem("cflive:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    try{const v=localStorage.getItem(LS_NS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   raw(k){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)) return LS_OV[k]==null?null:LS_OV[k];
-    try{const v=localStorage.getItem("cflive:"+k);return v==null?null:JSON.parse(v)}catch(e){return null} },
-  set(k,v){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)) LS_OV[k]=v; try{localStorage.setItem("cflive:"+k,JSON.stringify(v))}catch(e){}
+    try{const v=localStorage.getItem(LS_NS+k);return v==null?null:JSON.parse(v)}catch(e){return null} },
+  set(k,v){ if(Object.prototype.hasOwnProperty.call(LS_OV,k)) LS_OV[k]=v; try{localStorage.setItem(LS_NS+k,JSON.stringify(v))}catch(e){}
     try{ rmOnSet(k); }catch(e){} }
 };
-const LINK_KEYS = ["cfg","comp","ptsMode","charts","duelSlides","slideSel","duelSkipDecided","board","slInt","slTypes","slSmooth","demoStep2"];
+const LINK_KEYS = ["cfg","comp","ptsMode","charts","duelSlides","slideSel","duelSkipDecided","board","slInt","slTypes","slSmooth","dnfUrl","hole","demoStep2"];
 function makeViewLink(o){
   const ls = {}; LINK_KEYS.concat(["src:"+S.compId]).forEach(k=>{ ls[k] = LS.raw(k); });
   if(ls.cfg && !Object.keys(ls.cfg).length) ls.cfg = null;
@@ -634,7 +707,7 @@ const S = {
   comp: null,             // znormalizowane zawody
   cfl: null,              // wynik obliczeń
   err: null, updated: null, loading: false,
-  demoStep: LS.get("demoStep2", 20), demoPlay: null,
+  demoStep: LS.get("demoStep2", LG.demoStart ?? 20), demoPlay: null,
   prevTotals: {}, roundCache: {}, liveId: {}, timer: null, showAll: {}
 };
 const compCfg = () => cfg.competitions.find(c=>c.wcaId===S.compId) || cfg.competitions[0];
@@ -675,7 +748,7 @@ function fmtTime(cs, ev){
 function evIcon(id, cls=""){ const p = DATA.icons && DATA.icons[id]; return p ? `<svg class="evi ${cls}" viewBox="0 0 500 500" fill="currentColor" aria-hidden="true">${p}</svg>` : ""; }
 function evLabel(id){ return `<span class="evl">${evIcon(id)}<span>${esc(evName(id))}</span></span>`; }
 function rShort(num, count){ if(num===count) return "F"; if(count===3&&num===2) return "SF"; return "R"+num; }
-const EV_SHORT = {"333":"3x3","222":"2x2","444":"4x4","333bf":"BLD","333oh":"OH","clock":"Clock","minx":"Mega","pyram":"Pyra","skewb":"Skewb"};
+const EV_SHORT = {"333":"3x3","222":"2x2","444":"4x4","333bf":"BLD","333oh":"OH","clock":"Clock","minx":"Mega","pyram":"Pyra","skewb":"Skewb","sq1":"SQ-1","555":"5x5","666":"6x6","777":"7x7"};
 function roundName(num, count){ if(num===count) return "Finał"; if(count===3&&num===2) return "Półfinał"; return "Runda "+num; }
 const evName = (id, fallback) => EV_NAME[id] || fallback || id;
 const plural = (n, a, b, c) => n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
@@ -783,6 +856,336 @@ function simAttempts(m, evId, rd, seq, rnd, gauss){
   if(rd.cutoff){ const nc = rd.cutoff.numberOfAttempts; if(!att.slice(0,nc).some(x=>x>0 && x<rd.cutoff.attemptResult)) att = att.slice(0,nc); }
   return att;
 }
+/* wspólny limit na kilka rund (np. 35:00 na wszystkie konkurencje R1): czasu DNF nie ma w WCA Live, więc liczymy go z mediany zawodnika */
+const isShared = key => !!(LG.shared && LG.shared.rounds.includes(key));
+function applyBudget(att, left, md, from=0){
+  const out = att.slice(0, from); let over = left<=0;
+  for(let k=from;k<att.length;k++){
+    if(over){ out.push(-2); continue; }
+    left -= att[k]>0 ? att[k] : att[k]===-1 ? (md||0) : 0;
+    if(left<0){ out.push(-1); over = true; } else out.push(att[k]);
+  }
+  return {att:out, left:Math.max(0,left)};
+}
+/* zużycie wspólnego limitu: cs = wpisane czasy, dnfT = czasy DNF z arkusza (Admin), est = szacunek DNF, których arkusz nie ma */
+function sharedUsed(comp, key){
+  let cs = 0, dnf = 0, md = 0;
+  for(const ev of comp.events) for(const r of ev.rounds){ if(!isShared(r.key)) continue;
+    const x = r.results.find(y=>y.key===key); if(!x) continue;
+    for(const a of x.attempts){ if(a>0) cs += a; else if(a===-1){ dnf++; const m = getModel(key, ev.id); md += m && m.md ? m.md : 0; } } }
+  const kn = S.source==="live" ? (dnfTimes().get(key)||[]) : [], dnfT = kn.reduce((a,b)=>a+b,0);
+  const est = dnf>kn.length ? Math.min(md*(dnf-kn.length)/dnf, Math.max(0, LG.shared.cs-cs-dnfT)) : 0;   // szacunek nie przekracza limitu
+  return {cs, dnf, dnfT, est, tot:cs+dnfT+est, approx:est>0};
+}
+/* arkusz z czasami DNF: wiersz = zawodnik i dowolna liczba czasów; nazwy konkurencji, nagłówki i puste komórki są pomijane */
+const DNFQ = {src:null, map:new Map(), csv:"", err:"", at:null};
+function parseSheetTime(c){
+  const t = String(c).trim().replace(/^DNF\s*\(?/i,"").replace(/\)$/,"").replace(",",".");
+  if(/^(777|7x7(x7)?|333bf|3x3.*|bld|clock|minx|mega.*|sq-?1|square.*)$/i.test(t)) return 0;
+  const m = t.match(/^(?:(\d+):)?(?:(\d+):)?(\d+(?:\.\d+)?)$/); if(!m) return 0;
+  const h = m[2]!=null ? +m[1] : 0, mi = m[2]!=null ? +m[2] : +(m[1]||0);
+  return Math.round((h*3600 + mi*60 + +m[3])*100);
+}
+function parseSheet(txt){
+  const out = new Map(), names = new Set(DATA.roster.map(p=>aliasKey(p.name)));
+  for(const line of String(txt||"").split(/\r?\n/)){
+    const sep = line.includes("\t") ? "\t" : line.includes(";") ? ";" : ",";
+    const cells = sep==="," ? (line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[]).map(c=>c.replace(/,$/,"")) : line.split(sep);
+    const cl = cells.map(c=>c.trim().replace(/^"|"$/g,"").trim()), i = cl.findIndex(c=>names.has(aliasKey(c))); if(i<0) continue;
+    const k = aliasKey(cl[i]), ts = cl.filter((_,j)=>j!==i).map(parseSheetTime).filter(v=>v>0);
+    out.set(k, (out.get(k)||[]).concat(ts));
+  }
+  return out;
+}
+function dnfTimes(){ const src = (LS.get("dnfPaste","")||"")+"\n"+DNFQ.csv; if(DNFQ.src!==src){ DNFQ.src = src; DNFQ.map = parseSheet(src); } return DNFQ.map; }
+async function loadDnfSheet(){
+  const u = LS.get("dnfUrl","") || cfg.dnfUrl; if(!u){ DNFQ.csv = ""; DNFQ.err = ""; return; }
+  if(DNFQ.u===u && DNFQ.at && Date.now()-DNFQ.at<25000) return;
+  try{ const r = await fetch(u); if(!r.ok) throw new Error("HTTP "+r.status); const t = await r.text(); if(/^\s*</.test(t)) throw new Error("link nie zwraca CSV"); DNFQ.csv = t; DNFQ.err = ""; }
+  catch(e){ DNFQ.err = e.message||String(e); }
+  DNFQ.u = u; DNFQ.at = Date.now();
+}
+/* ---------- plama na telewizorze: prostokąt w ułamkach ekranu {on,x,y,w,h,show}; treść układa się nad nim ---------- */
+const HOLE_DEF = {on:false, x:.35, y:.86, w:.3, h:.14, show:false};
+const HE = {on:false, cur:null, sig:""};
+const holeCfg = () => Object.assign({}, HOLE_DEF, LS.get("hole",null)||{});
+/* działa na ekranie zdalnym albo tu na slajdach i pełnym ekranie; laptop, który tylko steruje, i telefon zostają bez zmian */
+function holeNow(){
+  if(HE.on) return HE.cur; const h = holeCfg(); if(!h.on) return null; if(SCREEN_KEY) return h;
+  const c = rmCfg(); if((c.on && c.key) || window.innerWidth<760) return null;
+  return !$("#slides").hidden || document.fullscreenElement ? h : null;
+}
+function viewH(){ const h = holeNow(); return h ? Math.round(h.y*window.innerHeight) : window.innerHeight; }
+function holeVars(){
+  const h = holeNow(), W = window.innerWidth, H = window.innerHeight, el = document.documentElement, sl = !$("#slides").hidden, bd = $(sl?"#slides #bd":"#bdPage #bd"), flow = !!(h && bd && (sl || W>=760));
+  const sig = h ? [h.x,h.y,h.w,h.h,W,H,flow].join() : ""; el.classList.toggle("flow", flow);
+  const ch = sig!==HE.sig; HE.sig = sig; el.classList.toggle("hole", !!h); el.classList.toggle("holeed", HE.on);
+  let cor = $("#holeCor"), rc = $("#holeRc"); const fe = document.fullscreenElement, host = fe && fe!==el ? fe : document.body;
+  if(!h){ el.style.removeProperty("--hy"); el.style.removeProperty("--vh"); if(cor) cor.remove(); if(rc) rc.remove(); return ch; }
+  el.style.setProperty("--hy", Math.round(h.y*H)+"px"); el.style.setProperty("--vh", ((flow ? .92 : Math.min(1, h.y/.88))*H/100).toFixed(3)+"px");
+  if(!cor || cor.parentNode!==host){ if(cor) cor.remove(); cor = document.createElement("div"); cor.id = "holeCor"; host.appendChild(cor); }
+  const bh = (1-h.y)*H, side = (l, w, html, em) => { const fs = Math.min(bh*.34, w/em, 34); return w<110 || fs<9 ? "" : `<div style="left:${l.toFixed(0)}px;width:${w.toFixed(0)}px;font-size:${fs.toFixed(1)}px">${html}</div>`; };
+  const grp = dgPhase() ? `<span class="n">grupa ${dgAuto()} z ${dgCount()}</span>` : "";
+  const demo = S.source==="demo" ? `<span class="dm">Demo</span>` : "", ck = `<span class="ck">${new Date().toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})}</span>`;
+  const html = flow ? `${demo}${ck}<span class="s-logo"><b>CF</b>LIVE</span>` : side(0, h.x*W, `<div class="s-logo"><b>CF</b>LIVE</div><span class="n">${esc(S.comp?S.comp.name:compCfg().name)}</span>`, 13)
+    + side((h.x+h.w)*W, (1-h.x-h.w)*W, `${demo}${grp}${ck}`, 18);
+  if(cor._h!==html){ cor.innerHTML = html; cor._h = html; }
+  if(flow) el.style.setProperty("--cor", (cor.offsetWidth+24)+"px");
+  if(HE.on || h.show){
+    if(!rc || rc.parentNode!==host){ if(rc) rc.remove(); rc = document.createElement("div"); rc.id = "holeRc"; host.appendChild(rc); if(HE.on) holeBind(rc); }
+    rc.style.left = h.x*100+"%"; rc.style.top = h.y*100+"%"; rc.style.width = h.w*100+"%"; rc.style.height = h.h*100+"%";
+  } else if(rc) rc.remove();
+  return ch;
+}
+function holeApply(){ const f0 = isFlow(); if(holeVars()){ const b = $("#bd"); if(b){ if(f0!==isFlow()) bdUpdate(); else bdFit(b); } } holeTb(); }
+const isFlow = () => document.documentElement.classList.contains("flow");
+/* plama we współrzędnych elementu (offset*, bo animacje slajdów zmieniają getBoundingClientRect); pas pod plamą traktujemy jak plamę */
+function holeIn(el){
+  const h = holeNow(), W = window.innerWidth, H = window.innerHeight, m = 10; let x = 0, y = 0;
+  for(let e=el;e;e=e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } if($("#slides").hidden && !document.fullscreenElement){ y -= window.scrollY; }
+  return {x:h.x*W-m-x, y:h.y*H-m-y, r:(h.x+h.w)*W+m-x, ox:x, oy:y};
+}
+/* karty zawodników grupy: półki od góry; półki na wysokości plamy dzielą się na lewą i prawą część. Szuka największej czcionki, przy której wszystkie karty się mieszczą */
+function dgFlow(host, g){
+  g.classList.add("fl"); g.querySelectorAll(".dgr").forEach(e=>{ e.style.cssText = ""; }); g.querySelectorAll(".dgc").forEach(e=>{ e.style.cssText = ""; });
+  const Z = holeIn(host), W = host.clientWidth, H = host.clientHeight, CH = 6;
+  const it = [...g.querySelectorAll(".dgr:not(.dgh)")].map(el=>{ const e = Math.max(1, el.querySelectorAll(".dgc:not(.no)").length); el.style.setProperty("--e", e); el.classList.toggle("n1", e===1); return {el, e, w:e===1?14:10.1*e+.3*(e-1)}; });
+  const n = it.length, G = .6, L = Math.max(0, Math.min(W, Z.x)), Rw = Math.max(0, W-Math.max(0, Z.r)), hy = Math.min(H, Z.y), gc = .4;
+  const pack = f => {
+    const S = (CH+gc)*f, a = Math.floor((hy+gc*f)/S), b = Math.max(0, Math.floor((H+gc*f)/S)-a), bins = [];
+    for(let i=0;i<a;i++) bins.push({x:0, w:W, s:i}); for(let i=0;i<b;i++) bins.push({x:0, w:L, s:a+i}, {x:W-Rw, w:Rw, s:a+i});
+    if(!bins.length) return null; // karta za szeroka na jeden bok może stanąć po obu stronach plamy: część kafelków z lewej, część z prawej
+    const mL = Math.floor((L/f+.3)/10.4), mR = Math.floor((Rw/f+.3)/10.4);
+    const put = (st, c) => { let [k,u] = st; const w = c.w; for(;k<bins.length;k++,u=0){ if(u+(u?G*f:0)+w*f<=bins[k].w) return [k, u+(u?G*f:0)+w*f, k]; if(k>=a && !u && (k-a)%2===0 && c.e>1 && mL && mR && mL+mR>=c.e) return [k+1, 1e9, k, true]; } return null; };
+    const res = bins.map(()=>[]);
+    if(n>12){ let st = [0,0]; for(const q of it){ st = put(st, q.w); if(!st) return null; res[st[2]].push(q); if(st[3]) bins[st[2]].two = true; } return {a, b, bins, res, f, mL, mR}; }
+    const N = 1<<n, dp = new Array(N), from = new Int8Array(N); dp[0] = [0,0];
+    for(let m=0;m<N;m++) if(dp[m]) for(let i=0;i<n;i++) if(!(m>>i&1)){ const t = put(dp[m], it[i]), q = m|1<<i, o = dp[q]; if(t && (!o || t[0]<o[0] || (t[0]===o[0] && t[1]<o[1]-.01))){ dp[q] = t; from[q] = i; } }
+    if(!dp[N-1]) return null; for(let m=N-1;m;m&=~(1<<from[m])){ res[dp[m][2]].push(it[from[m]]); if(dp[m][3]) bins[dp[m][2]].two = true; }
+    res.forEach(r=>r.sort((p,q)=>it.indexOf(p)-it.indexOf(q))); return {a, b, bins, res, f, mL, mR};
+  };
+  let P = null; for(let f=44;f>=7 && !P;f-=.5) P = pack(f); if(!P) return; const f = P.f, gy = gc*f;
+  const used = P.bins.filter((_,i)=>P.res[i].length), a = used.filter(q=>q.s<P.a).length, b = new Set(used.filter(q=>q.s>=P.a).map(q=>q.s)).size;
+  // pełne półki najwyżej do plamy, boczne do dołu ekranu
+  const hf = a ? Math.min(b ? (H+gy)/(a+b) : 1e9, (hy+gy)/a) : 0, hb = b ? (H+gy-a*hf)/b : 0, sh = [...new Set(used.map(q=>q.s))].sort((p,q)=>p-q);
+  P.bins.forEach((q,i)=>{ const r = P.res[i]; if(!r.length) return; const k = sh.indexOf(q.s), top = k<a ? k*hf : a*hf+(k-a)*hb, h = (k<a?hf:hb)-gy, k1 = (q.w-(r.length-1)*G*f)/r.reduce((z,c)=>z+c.w,0); let x = q.x;
+    if(q.two){ const c = r[0], g3 = .3*f, l = Math.max(c.e-P.mR, Math.min(P.mL, Math.round(c.e*L/(L+Rw)))), o = c.e-l, wl = (L-(l-1)*g3)/l, wr = (Rw-(o-1)*g3)/o;
+      Object.assign(c.el.style, {left:"0px", top:top+"px", width:W+"px", height:h+"px", fontSize:Math.min(wl/10.1, wr/10.1, h/CH, f*1.35).toFixed(1)+"px", columnGap:g3+"px", gridTemplateColumns:`repeat(${l},${wl}px) ${W-L-Rw-2*g3}px repeat(${o},${wr}px)`});
+      c.el.querySelectorAll(".dgc:not(.no)").forEach((t,j)=>{ t.style.gridColumn = j<l ? j+1 : j+2; }); return; }
+    for(const c of r){ const w = c.w*k1, cf = Math.min(k1, h/CH, f*1.35); Object.assign(c.el.style, {left:x+"px", top:top+"px", width:w+"px", height:h+"px", fontSize:cf.toFixed(1)+"px"});
+      // ostatnia półka nad plamą, a boki pod nią puste: kafelki obok plamy sięgają dołu ekranu
+      if(!b && k===a-1){ const tw = (w-.3*cf*(c.e-1))/c.e; c.el.querySelectorAll(".dgc:not(.no)").forEach((t,j)=>{ const tx = x+j*(tw+.3*cf); t.style.alignSelf = "start"; if(tx+tw>Z.x && tx<Z.r){ t.style.height = (h-1.75*cf)+"px"; return; } const th = H-top-1.75*cf; t.style.height = th+"px"; t.style.fontSize = Math.min(tw/10.1, th/4.3, f*1.6).toFixed(1)+"px"; }); }
+      x += w+G*f; } });
+  BD.fs = f;
+}
+/* slajd zawodnika: 1 albo 2 rzędy kafelków, dolny rząd obok i nad plamą; kafelek pionowy albo poziomy, zależnie od miejsca */
+function psFlow(host, g){
+  g.classList.add("fl"); const Z = holeIn(host), W = host.clientWidth, H = host.clientHeight, t = [...g.querySelectorAll(".psc")], k = t.length, gp = Math.max(8, W*.007), hy = Math.min(H, Z.y);
+  const fit = (w,h) => { const v = Math.min(w/12.4, h/19.8), z = Math.min(w/17.8, h/10.3); return v>=z*.97 ? [v,0] : [z,1]; };
+  const rowsOf = m => { // możliwe podziały szerokości rzędu m kafelków
+    const o = [], add = (x0,x1,c) => Array.from({length:c},(_,i)=>{ const w = (x1-x0-(c-1)*gp)/c; return [x0+i*(w+gp), w]; }); o.push(add(0,W,m));
+    for(let l=0;l<=m;l++) for(let r=0;r<=m-l;r++){ const c = m-l-r; if(!l && !r) continue; if((l && Z.x<80) || (r && W-Z.r<80)) continue;
+      for(const q of c?[1,.92,.84,.76,.68]:[1]){ const a = l?Z.x*q:0, b = r?W-(W-Z.r)*q:W; o.push([...(l?add(0,a,l):[]), ...(c?add(l?a+gp:0, r?b-gp:W, c):[]), ...(r?add(b,W,r):[])]); } }
+    return o; };
+  let best = null; const bot = (x,w) => x+w>Z.x && x<Z.r ? hy : H;
+  const tryIt = R => { const f = R.map(([x,y,w,h])=>w>0&&h>0?fit(w,h)[0]:0), mn = Math.min(...f), sc = mn*(1 + .3*R.reduce((a,q)=>a+q[2]*q[3],0)/(W*H)) + .05*f.reduce((a,b)=>a+Math.min(b,mn*1.3),0)/k; if(!best || sc>best.sc) best = {sc, mn, R}; };
+  for(const o of rowsOf(k)) tryIt(o.map(([x,w])=>[x,0,w,bot(x,w)]));
+  for(let m=1;m<k;m++){ const top = rowsOf(m)[0], lo = rowsOf(k-m); for(let i=6;i<=18;i++){ const y = H*i/24; if(y>hy) break; for(const o of lo) tryIt([...top.map(([x,w])=>[x,0,w,y-gp]), ...o.map(([x,w])=>[x,y,w,bot(x,w)-y])]); } }
+  // boczne kafelki na całą wysokość ekranu, reszta w 1–2 rzędach nad plamą
+  for(let l=0;l<=1;l++) for(let r=0;r<=1;r++){ const c = k-l-r; if(!l && !r || c<2 || (l && Z.x<80) || (r && W-Z.r<80)) continue;
+    for(const ql of l?[1,.9,.8,.7,.6]:[0]) for(const qr of r?[1,.9,.8,.7,.6]:[0]){ const a = Z.x*ql, b = W-(W-Z.r)*qr, x0 = l?a+gp:0, x1 = r?b-gp:W, row = (m,y,h) => Array.from({length:m},(_,i)=>{ const w = (x1-x0-(m-1)*gp)/m; return [x0+i*(w+gp), y, w, h]; });
+      for(let m=1;m<c;m++) for(const y of [.4,.45,.5,.55,.6]) tryIt([...(l?[[0,0,a,H]]:[]), ...row(m,0,hy*y-gp), ...row(c-m,hy*y,hy*(1-y)), ...(r?[[b,0,W-b,H]]:[])]); } }
+  if(best) t.forEach((e,i)=>{ const [x,y,w,h] = best.R[i], [f,z] = fit(w,h); e.classList.toggle("hz", !!z); Object.assign(e.style, {left:x+"px", top:y+"px", width:w+"px", height:h+"px", fontSize:Math.max(7, Math.min(f, best.mn*1.3, 72)).toFixed(1)+"px"}); });
+  // pasek limitu w wolnym miejscu obok nazwiska
+  const sl = host.dataset.slide==="1", ti = $(sl?"#slides .s-title":"#bdPage .bd-top"), sb = $(sl?"#slides .s-title .s-sub":"#bdSub"), l = g.querySelector(".psl"); if(!ti || !l) return;
+  const X = e => { let x = 0; for(;e;e=e.offsetParent) x += e.offsetLeft; return x; }, x0 = X(sb)+sb.offsetWidth+W*.025-Z.ox, x1 = X(ti)+ti.offsetWidth-(parseFloat(getComputedStyle(ti).paddingRight)||0)-Z.ox-10, th = ti.offsetHeight;
+  l.style.left = x0+"px"; l.style.width = Math.max(120, x1-x0)+"px"; l.style.top = (-th-(parseFloat(getComputedStyle(ti).marginBottom)||0))+"px"; g.style.setProperty("--lf", Math.max(9, Math.min((x1-x0)/27, th/3.1)).toFixed(1)+"px");
+}
+/* ranking: wiersze na wysokości plamy są węższe i stają obok niej; kolumna, której plama nie zostawia miejsca, kończy się nad nią */
+function bdFlow(host){
+  const box = host.querySelector(".bd-cols"), cols = [...box.querySelectorAll(".bd-col")], C = cols.length, all = [...box.querySelectorAll(".bd-r")]; if(!C) return;
+  const cs = getComputedStyle(box), n = +cs.getPropertyValue("--n")||5, one = box.classList.contains("one"), emW = (one?23:18.5) + n*(one?4:3.5) + (parseFloat(cs.getPropertyValue("--chw"))||0), emN = emW-1;
+  const per = BD.per||Math.ceil(all.length/C), W = box.clientWidth, cw = (W-(C-1)*16)/C, feed = host.querySelector(".bd-feed"), fsW = Math.min(cw/emW, 40);
+  let fs = BD.fs, A = null;
+  for(let pass=0;pass<2;pass++){ host.style.setProperty("--fs", fs.toFixed(1)+"px"); const Z = holeIn(box), H = host.clientHeight-box.offsetTop;
+    const c = cols.map((_,i)=>{ const x0 = i*(cw+16), x1 = x0+cw; if(x1<=Z.x || x0>=Z.r) return {bot:H}; const l = Z.x-x0, r = x1-Z.r, w = Math.max(l,r), ok = w/emN >= .62*fsW; return {bot:ok?H:Math.min(H,Z.y), w:ok?w:0, right:r>l, y:Z.y}; });
+    const cap = (q,h) => Math.max(0, Math.floor((q.bot-.8*h)/h+1e-6)), T = per*C; let rh = 0;
+    for(const q of c) for(let j=1;j<=T;j++){ const h = q.bot/(j+.8); if(h>rh && c.reduce((s,z)=>s+cap(z,h),0)>=T) rh = h; }
+    A = {c, rh, cap:c.map(q=>cap(q,rh))}; fs = Math.max(9, Math.min(rh*.47, fsW)); }
+  const hd = Math.min(.8*A.rh, 2.4*fs); BD.fs = fs; host.style.setProperty("--fs", fs.toFixed(1)+"px"); const even = A.cap.every(v=>v>=per); let i = 0;
+  cols.forEach((el,ci)=>{ const q = A.c[ci], m = even ? per : A.cap[ci], rows = all.slice(i, i+m); i += m; rows.forEach(r=>{ if(r.parentNode!==el) el.appendChild(r); }); if(!even) rows.forEach(r=>el.appendChild(r));
+    el.style.gridTemplateRows = `${hd.toFixed(2)}px repeat(${Math.max(1,m)},${A.rh.toFixed(2)}px)`;
+    rows.forEach((r,j)=>{ const nar = q.w && hd+(j+1)*A.rh>q.y; r.classList.toggle("nar", !!nar); r.style.marginLeft = nar && q.right ? (cw-q.w)+"px" : ""; r.style.marginRight = nar && !q.right ? (cw-q.w)+"px" : ""; r.style.fontSize = nar ? Math.min(fs, q.w/emN).toFixed(1)+"px" : ""; }); });
+  bdFitNames(host);
+}
+function holeClamp(h){ h.w = Math.max(.04, Math.min(1, h.w)); h.h = Math.max(.03, Math.min(.6, h.h)); h.x = Math.max(0, Math.min(1-h.w, h.x)); h.y = Math.max(.4, Math.min(1-h.h, h.y)); return h; }
+function holeSave(show=true){ if(!HE.cur) return; HE.cur.show = show; HE.cur.on = true; LS.set("hole", {...HE.cur}); }
+function holeStart(){
+  HE.on = true; HE.cur = {...holeCfg(), on:true}; holeClamp(HE.cur); const rc = $("#holeRc"); if(rc) rc.remove();
+  document.documentElement.requestFullscreen?.().catch(()=>{});
+  if(route()!=="slajdy") location.hash = "#slajdy"; holeSave(); holeApply();
+}
+function holeEnd(on){ if(!HE.on) return; HE.cur.on = on; HE.on = false; LS.set("hole", {...HE.cur, on, show:false}); HE.cur = null; const rc = $("#holeRc"); if(rc) rc.remove(); if($("#holeTb")) $("#holeTb").remove();
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); location.hash = "#admin"; holeApply(); }
+function holeTb(){
+  let t = $("#holeTb"); if(!HE.on){ if(t) t.remove(); return; } const h = HE.cur, c = rmCfg();
+  if(!t){ t = document.createElement("div"); t.id = "holeTb"; document.body.appendChild(t);
+    t.innerHTML = `<button class="btn" type="button" id="hDone">Gotowe</button><button class="btn ghost" type="button" id="hOff">Wyłącz</button><button class="btn ghost" type="button" id="hDef">Od nowa</button><span>Zakryj plamę prostokątem. Strzałki przesuwają, Shift + strzałki zmieniają rozmiar, Enter kończy.${c.on&&c.key?" Telewizor zmienia się po puszczeniu.":""}</span><span class="w" id="hW"></span>`;
+    $("#hDone").onclick = ()=>holeEnd(true); $("#hOff").onclick = ()=>holeEnd(false); $("#hDef").onclick = ()=>{ HE.cur = {...HOLE_DEF, on:true}; holeSave(); holeApply(); }; }
+  $("#hW").textContent = h.y<.75 ? "Prostokąt sięga powyżej 1/4 ekranu, tekst może być mniejszy." : "";
+}
+function holeBind(rc){
+  rc.className = "ed"; rc.innerHTML = [["nw",0,0],["n",50,0],["ne",100,0],["w",0,50],["e",100,50],["sw",0,100],["s",50,100],["se",100,100]].map(([d,x,y])=>`<i data-d="${d}" style="left:calc(${x}% - 11px);top:calc(${y}% - 11px);cursor:${d}-resize"></i>`).join("");
+  let st = null, raf = 0;
+  rc.onpointerdown = e=>{ e.preventDefault(); rc.setPointerCapture(e.pointerId); st = {x:e.clientX, y:e.clientY, h:{...HE.cur}, d:e.target.dataset.d||""}; };
+  rc.onpointermove = e=>{ if(!st) return; const dx = (e.clientX-st.x)/window.innerWidth, dy = (e.clientY-st.y)/window.innerHeight, o = st.h, n = {...o}, d = st.d;
+    if(!d){ n.x = o.x+dx; n.y = o.y+dy; }
+    if(d.includes("e")) n.w = Math.max(.04, Math.min(1-o.x, o.w+dx)); if(d.includes("s")) n.h = Math.max(.03, Math.min(1-o.y, o.h+dy));
+    if(d.includes("w")){ n.x = Math.max(0, Math.min(o.x+o.w-.04, o.x+dx)); n.w = o.x+o.w-n.x; } if(d.includes("n")){ n.y = Math.max(.4, Math.min(o.y+o.h-.03, o.y+dy)); n.h = o.y+o.h-n.y; }
+    HE.cur = holeClamp(n); if(!raf) raf = requestAnimationFrame(()=>{ raf = 0; if(HE.on) holeApply(); }); };
+  rc.onpointerup = rc.onpointercancel = ()=>{ if(!st) return; st = null; holeApply(); holeSave(); };
+}
+window.addEventListener("keydown", e=>{
+  if(!HE.on) return; const a = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!a && e.target.closest && e.target.closest("#holeTb")){ e.stopImmediatePropagation(); return; }   // przyciski paska działają normalnie
+  e.stopImmediatePropagation(); if(e.key==="Enter"){ e.preventDefault(); holeEnd(true); return; } if(!a) return; e.preventDefault();
+  const h = HE.cur, q = .005; if(e.shiftKey){ h.w = Math.min(1-h.x, h.w+a[0]*q); h.h = Math.min(1-h.y, h.h+a[1]*q); } else { h.x += a[0]*q; h.y += a[1]*q; }
+  holeClamp(h); holeApply(); holeSave();
+}, true);
+document.addEventListener("fullscreenchange", ()=>setTimeout(holeApply, 60));
+window.addEventListener("resize", ()=>holeApply());
+setInterval(()=>{ if(HE.sig) holeVars(); }, 5000);
+
+/* ---------- system duński (R1): grupa = zestaw osób, każdy robi wszystkie swoje konkurencje w dowolnej kolejności ---------- */
+const DG = {of:null, times:LG.groupTimes||[], T:300, prev:new Map(), hit:new Map(), at:0};
+const isDanish = () => !!(LG.shared && DATA.groups && isFinalComp());
+function dgOf(){ if(!DG.of){ DG.of = new Map(); for(const e in DATA.groups) for(const n in DATA.groups[e]) DG.of.set(aliasKey(n), DATA.groups[e][n]); } return DG.of; }
+const dgCount = () => Math.max(1, ...dgOf().values());
+const dgRounds = () => S.comp ? S.comp.events.flatMap(ev=>ev.rounds.filter(r=>isShared(r.key)).map(r=>[ev,r])) : [];
+/* przydział do grup i godziny prosto z WCA (gdyby się zmieniły); bez połączenia zostają dane z pliku */
+async function loadGroups(){
+  if(!isDanish() || Date.now()-DG.at<10*60000) return; DG.at = Date.now();
+  try{
+    const w = await (await fetch(`https://www.worldcubeassociation.org/api/v0/competitions/${compCfg().wcaId}/wcif/public`)).json(), act = new Map(), tm = {};
+    w.schedule.venues.forEach(v=>v.rooms.forEach(ro=>ro.activities.forEach(a=>(a.childActivities||[]).forEach(c=>{ const m = c.activityCode.match(/^(\w+)-r1-g(\d+)$/); if(!m || !isShared(m[1]+"-1")) return;
+      const g = +m[2]; act.set(c.id, g); const t = tm[g] = tm[g]||{n:g, start:c.startTime, end:c.endTime}; if(c.startTime<t.start) t.start=c.startTime; if(c.endTime>t.end) t.end=c.endTime; }))));
+    const of = new Map(); w.persons.forEach(p=>{ if(!p.registration || p.registration.status!=="accepted") return; const a = (p.assignments||[]).find(q=>q.assignmentCode==="competitor" && act.has(q.activityId)); if(a) of.set(aliasKey(p.name), act.get(a.activityId)); });
+    if(of.size>5){ DG.of = of; DG.times = Object.values(tm).sort((a,b)=>a.n-b.n); }
+  }catch(e){ /* zostają dane z pliku */ }
+}
+/* osoby grupy z wynikami R1: [{key,name,cells:[{ev,r,x,done}]}]; przed otwarciem rundy zapisy z listy startowej */
+function dgPeople(n){
+  const of = dgOf(), rs = dgRounds(), ps = new Map();
+  const ros = rosterByKey();
+  for(const [ev,r] of rs) for(const x of r.results) if(of.get(x.key)===n && !ps.has(x.key)) ps.set(x.key, {key:x.key, name:x.name});
+  for(const [k,p] of ros) if(of.get(k)===n && !ps.has(k) && rs.some(([ev,r])=>!r.open && p.events.includes(ev.id))) ps.set(k, {key:k, name:p.name});
+  for(const p of ps.values()) p.cells = rs.map(([ev,r])=>{ const x = r.results.find(y=>y.key===p.key), reg = x || (!r.results.length && (ros.get(p.key)||{events:[]}).events.includes(ev.id));
+    return {ev, r, x:x||null, reg:!!reg, done:!!(x && bdComplete(r,x))}; });
+  const sn = q => bdSplit(q.name).join(" ");
+  return [...ps.values()].sort((a,b)=>sn(a).localeCompare(sn(b),"pl"));
+}
+/* bieżąca grupa: ręcznie z Admina albo automatycznie wg godzin i wpisanych wyników */
+function dgAuto(){
+  const N = dgCount();
+  if(S.source==="demo"){ const st = DEMO_STEPS[Math.min(S.demoStep, DEMO_MAX-1)]; return S.demoStep<DEMO_MAX && st.par ? Math.min(N, st.sub+1) : N; }
+  const g = bdCfg().grp; if(g && g!=="auto") return Math.max(1, Math.min(N, +g||1));
+  let cur = 1; const now = Date.now();
+  for(let n=1;n<N;n++){
+    const nxt = DG.times.find(t=>t.n===n+1), t = nxt ? Date.parse(nxt.start) : Infinity;
+    const c = dgPeople(n).flatMap(p=>p.cells).filter(q=>q.reg), all = c.length>0 && c.every(q=>q.done), most = c.filter(q=>q.done).length >= 0.8*c.length;
+    const begun = dgPeople(n+1).filter(p=>p.cells.some(q=>q.x && q.x.attempts.length)).length>=2;
+    // następna grupa: jej godzina i prawie komplet poprzedniej, albo już ma wyniki, albo 15 min po planowanym starcie
+    if(begun || (now>=t-5*60000 && (all||most)) || now>=t+15*60000) cur = n+1; else break;
+  }
+  return cur;
+}
+/* faza R1: do otwarcia którejkolwiek rundy drugiego dnia albo zakończenia wszystkich rund R1 */
+function dgPhase(){
+  if(!isDanish() || !S.comp) return false; const rs = dgRounds();
+  return !!rs.length && !rs.every(([,r])=>r.finished) && !S.comp.events.some(ev=>ev.rounds.some(r=>!isShared(r.key) && r.open));
+}
+/* kolejka Tablicy w R1: slajdy zawodników bieżącej grupy → „Teraz startują” → dwa kolejne rankingi; bez slajdów: grupa i ranking na zmianę */
+const DGQ = {q:[], cur:null, until:0, rk:0};
+function dgNow(){
+  if(!isDanish() || !S.comp) return null; const c = bdCfg(), rot = +c.rot||0, ps = Math.max(3, +c.pSec||10);
+  if(c.round==="group") return dgRounds().length ? {t:"g"} : null;
+  if(c.round!=="people" && (c.round!=="auto" || !dgPhase())) return null;
+  const now = Date.now(), n = dgAuto(), ok = i => i && (i.t==="p" ? i.n===n && (!i.src || i.src===S.source) : i.t==="g" || (findRound(i.key)[1]||{}).numEntered>0);
+  if(DGQ.cur && now<DGQ.until && ok(DGQ.cur)) return DGQ.cur;
+  for(let k=0;k<40;k++){
+    if(!DGQ.q.length){
+      const ppl = (c.ppl || c.round==="people") ? dgPeople(n).filter(p=>c.pplAll || p.cells.some(q=>q.x && q.x.attempts.length)).map(p=>({t:"p", key:p.key, n, src:S.source})) : [];
+      if(c.round==="people") DGQ.q = ppl.length ? ppl : [{t:"g"}];
+      else { DGQ.q = [...ppl, {t:"g"}]; const rk = rot>0 ? dgRounds().map(q=>q[1]).filter(r=>r.numEntered>0).sort((a,b)=>schedIdx(a.key)-schedIdx(b.key)) : [];
+        for(let j=0;j<Math.min(rk.length, ppl.length?2:1);j++) DGQ.q.push({t:"r", key:rk[DGQ.rk++ % rk.length].key}); }
+    }
+    const i = DGQ.q.shift(); if(ok(i)){ DGQ.cur = i; DGQ.until = now + (i.t==="p" ? ps : rot||20)*1000; return i; }
+  }
+  return {t:"g"};
+}
+const bdNowKey = () => { const i = dgNow(); return i && i.t==="g" ? "grp:"+dgAuto() : i && i.t==="p" ? "p:"+i.key : ((bdPick()[1])||{}).key; };
+function dgLimit(key){ const u = sharedUsed(S.comp, key), L = LG.shared.cs, w = v => Math.max(0, Math.min(100, 100*v/L)).toFixed(1)+"%", t = v => fmtTime(Math.max(1,Math.round(v))).replace(/\.\d+$/,"");
+  const a = w(u.cs+u.dnfT), b = w(u.tot);
+  return `<span class="dgl${u.tot>=L*0.9?" hi":""}" title="Wpisane czasy ${esc(t(u.cs))}${u.dnf?` · DNF: ${u.dnf}${u.dnfT?`, z arkusza ${esc(t(u.dnfT))}`:""}${u.est?`, szacunek ${esc(t(u.est))}`:""}`:""}"><b>${u.tot?(u.approx?"≈ ":"")+esc(t(u.tot)):"0:00"}</b><small>/ ${esc(t(L))}</small><i class="bar"><i class="e" style="width:${b}"></i><i class="k" style="width:${a}"></i></i></span>`; }
+/* kolor kafelka: in = pewny awans (7x7: pewny medal), mid = nadal szanse, out = odpadł, neu = 7x7 poza podium (jedna runda, więc nikt nie odpada) */
+function dgStatus(ev, r, x, ctx){
+  const c = ctx.get(r.key), rk = c.ord.rank.get(x.key), ce = c.cert.get(x.key), q = c.ch && c.ch.get(x.key);
+  let cls = r.finished ? (c.last ? (rk<=3 && x.best>0?"in":"out") : x.advancing?"in":"out") : ce==="in" ? "in" : ce==="out" ? "out" : "mid";
+  if(c.last && cls==="out") cls = "neu";
+  const w = c.last ? "medal" : "awans", pc = q ? bdPct(q.x) : "";
+  return {rk, cls, txt: cls==="in" ? w : cls==="mid" ? pc : "", long: cls==="in" ? "pewny "+w : cls==="mid" ? w+" "+(pc||"możliwy") : cls==="out" ? "bez awansu" : "poza podium"};
+}
+function dgCtx(){ return new Map(dgRounds().map(([ev,r])=>{ const last = r.number===r.count, X = last?3:advCount(r.adv, r.results.length);
+  return [r.key, {last, ord:bdOrder(ev,r), cert:r.finished?new Map():bdCert(r,X), ch:!r.finished && bdCfg().chances && r.numEntered>0 ? bdChances(ev,r) : null}]; })); }
+function dgNotice(){ // nowe próby od poprzedniego stanu (także gdy grupa nie była na ekranie)
+  const now = Date.now(); for(const [,r] of dgRounds()) for(const x of r.results){ const k = r.key+"|"+x.key, n = x.attempts.length, p = DG.prev.get(S.source+k); if(p!=null && n>p) DG.hit.set(k, now); DG.prev.set(S.source+k, n); } }
+function dgHtml(n, o={}){
+  const ps = dgPeople(n), ctx = dgCtx(), rs = dgRounds(), now = Date.now(); dgNotice();
+  if(!ps.length) return `<div class="bd-empty">Brak zawodników w tej grupie.</div>`;
+  const cell = (p,q)=>{ const {ev,r,x} = q; if(!q.reg) return `<span class="dgc no"></span>`;
+    const lab = `<i class="dge">${evIcon(ev.id)}${esc(EV_SHORT[ev.id]||ev.id)}</i>`, d = dgCell(ev, r, x, q.done, ctx);
+    if(!d) return `<span class="dgc todo">${lab}<small>przed startem</small></span>`;
+    return `<span class="dgc ${d.cls}${o.board && now-(DG.hit.get(r.key+"|"+p.key)||0)<20000?" hot":""}">${lab}<span class="dgm"><b>${esc(d.v)}</b><small class="dgp">${q.done?`<u>${d.st.rk}.</u>${d.st.txt?` ${esc(d.st.txt)}`:""}`:"best"}${d.tag?` <em>${esc(d.tag)}</em>`:""}</small></span>${dgAtt(ev, r, x)}</span>`; };
+  return `<div class="dg" style="--ev:${rs.length};--rows:${ps.length}"><div class="dgr dgh"><span>Zawodnik</span>${rs.map(([ev])=>`<span class="c">${evIcon(ev.id)} ${esc(evName(ev.id,ev.name))}</span>`).join("")}<span class="c">Limit</span></div>${ps.map(p=>{
+    const nm = bdSplit(p.name);
+    return `<div class="dgr"><span class="dgn">${o.board?`<b>${esc(nm[0])}</b>`:`<button type="button" data-key="${esc(p.key)}"><b>${esc(nm[0])}</b></button>`}<small>${esc(nm[1])}</small></span>${p.cells.map(q=>cell(p,q)).join("")}${dgLimit(p.key)}</div>`; }).join("")}</div>`;
+}
+/* wspólne dla kafelka grupy i slajdu zawodnika: wynik (średnia albo best), kolor, status, znaczniki rekordów */
+function dgCell(ev, r, x, done, ctx){
+  if(!x || !x.attempts.length) return null; const avg = r.format.sortBy==="average", st = dgStatus(ev, r, x, ctx);
+  const v = done ? (avg ? (x.average>0?fmtTime(x.average,ev.id):x.average===-1||x.best<=0?"DNF":fmtTime(x.best,ev.id)) : fmtTime(x.best>0?x.best:-1,ev.id)) : (x.best>0?fmtTime(x.best,ev.id):"DNF");
+  return {v, st, avg, cls:done?st.cls:"run", tag:[...new Set([x.srec, done&&x.arec].filter(Boolean).map(t=>REC_LBL[t]||t))].join("·")};
+}
+function dgAtt(ev, r, x){ const bi = x && x.best>0 ? x.attempts.indexOf(x.best) : -1;   // stałe miejsce każdej próby, jedna pod drugą
+  return `<span class="dga">${Array.from({length:r.format.n},(_,i)=>{ const a = x && x.attempts[i]; return `<s class="${i===bi?"b":a==null?"x":""}">${a==null?"·":esc(fmtTime(a,ev.id))}</s>`; }).join("")}</span>`; }
+/* slajd jednego zawodnika z bieżącej grupy: limit na górze, pod nim jego konkurencje */
+function dgPersonBoard(it){
+  const p = dgPeople(it.n).find(q=>q.key===it.key), ctx = dgCtx(), now = Date.now(); dgNotice(); BD.key = "p:"+it.key; BD.sig = null; BD.wait = "";
+  if(!p) return {title:"", sub:"", inner:`<div class="bd-empty">Brak danych zawodnika.</div>`};
+  const u = sharedUsed(S.comp, p.key), L = LG.shared.cs, w = v => Math.max(0, Math.min(100, 100*v/L)).toFixed(1)+"%", t = v => v>0 ? fmtTime(Math.max(100,Math.round(v))).replace(/\.\d+$/,"").replace(/^(\d+)$/,(_,q)=>"0:"+q.padStart(2,"0")) : "0:00", ap = u.approx?"≈ ":"";
+  const cs = p.cells.filter(q=>q.reg);
+  const card = q => { const {ev,r,x} = q, d = dgCell(ev, r, x, q.done, ctx), hot = now-(DG.hit.get(r.key+"|"+p.key)||0)<20000;
+    const m = k => k ? `<em>${esc(REC_LBL[k]||k)}</em>` : "", avgTxt = d && d.avg && q.done;   // znacznik głównego wyniku przy nazwie, singla przy „best”
+    const hd = `<h3>${evIcon(ev.id)}<span>${esc(evName(ev.id,ev.name))}</span>${d?m(avgTxt?x.arec:x.srec):""}</h3>`;
+    if(!d) return `<div class="psc todo">${hd}<div class="psv">–</div><div class="psb">&nbsp;</div><div class="psp">przed startem</div>${dgAtt(ev,r,null)}</div>`;
+    return `<div class="psc ${d.cls}${hot?" hot":""}">${hd}<div class="psv">${esc(d.v)}</div><div class="psb">${avgTxt?(x.average>0||x.average===-1?`best ${esc(fmtTime(x.best>0?x.best:-1,ev.id))}${m(x.srec)}`:"single"):"best"}</div><div class="psp">${q.done?`<b>${d.st.rk}.</b> ${esc(d.st.long)}`:"w trakcie"}</div>${dgAtt(ev,r,x)}</div>`; };
+  return {title:p.name, sub:`grupa ${it.n} z ${dgCount()}`, inner:`<div class="ps" style="--k:${cs.length}"><div class="psl${u.tot>=L*0.9?" hi":""}"><div class="pst"><span>Zużyte <b>${u.tot?ap:""}${esc(t(u.tot))}</b></span><span>Zostało <b>${u.tot?ap:""}${esc(t(L-u.tot))}</b></span></div><div class="bar"><i class="e" style="width:${w(u.tot)}"></i><i class="k" style="width:${w(u.cs+u.dnfT)}"></i></div></div><div class="psg">${cs.map(card).join("")}</div></div>`};
+}
+function dgTime(n){ const t = DG.times.find(q=>q.n===n), h = v => new Date(v).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"}); return t ? h(t.start)+"–"+h(t.end) : ""; }
+function dgBoard(){ const n = dgAuto(); BD.key = "grp:"+n; BD.sig = null; BD.wait = ""; return {title:`${S.source==="live" && DG.times[n-1] && Date.now()<Date.parse(DG.times[n-1].start)-5*60000 ? "Następni" : "Teraz startują"} · grupa ${n} z ${dgCount()}`, sub:dgTime(n), inner:dgHtml(n,{board:true}), grp:n}; }
+function dgFit(host){
+  const g = host.querySelector(".dg,.ps"), nar = !(host.dataset.slide==="1") && window.innerWidth<760; host.classList.toggle("narrow", nar);
+  if(nar){ host.style.height = "auto"; host.style.setProperty("--fs","15px"); return; }
+  if(isFlow()){ flowHost(host); if(g.classList.contains("ps")) psFlow(host, g); else dgFlow(host, g); return; }
+  if(host.dataset.slide!=="1"){ const top = host.getBoundingClientRect().top + window.scrollY; host.style.height = Math.max(holeNow()?160:420, viewH()-top-12)+"px"; }
+  if(g.classList.contains("ps")){ // slajd zawodnika: tak duży, jak pozwala wysokość i liczba konkurencji
+    const k = +getComputedStyle(g).getPropertyValue("--k")||1; BD.fs = Math.max(9, Math.min(host.clientHeight/26.8, host.clientWidth/(Math.max(k,3)*12.2), 60)); host.style.setProperty("--fs", BD.fs.toFixed(1)+"px"); return; }
+  const rows = g.querySelectorAll(".dgr").length-1; BD.fs = Math.max(9, Math.min(host.clientHeight/(rows*4.3+2.2), host.clientWidth/68, 36)); host.style.setProperty("--fs", BD.fs.toFixed(1)+"px");
+}
+function viewGroup(n){
+  n = Math.max(1, Math.min(dgCount(), n || dgAuto())); const cur = dgPhase() ? dgAuto() : 0;
+  return `<h1>Runda 1 · grupa ${n}</h1><p class="sub">${esc(dgTime(n))} · miejsca tymczasowe</p><div class="chips">${Array.from({length:dgCount()},(_,i)=>`<a class="chip${i+1===n?" on":""}" href="#grupy-${i+1}">Grupa ${i+1}${i+1===cur?" · teraz":""}</a>`).join("")}</div><div class="dgv">${dgHtml(n)}</div>`;
+}
 function roundInfo(evId, r, ri, count){
   const cfgR = (DATA.rounds.find(e=>e.id===evId)||{rounds:[]}).rounds[ri] || {};
   return {format:r.format, cutoff:r.cutoff||null, adv:r.adv||null, tl: cfgR.timeLimit ?? null, cumulative: !!cfgR.cumulative, last: ri===count-1};
@@ -807,7 +1210,8 @@ function simRound(evId, rd, people, entered, rnd, gauss){
     if(entered && entered.has(p.key)) return {...entered.get(p.key)};
     const m = getModel(p.key, evId);
     const seq = bp && rd.format.id==="a" ? {safe: safeSet ? safeSet[i] : false, alpha:bp.alpha, beta:bp.beta, gamma:bp.gamma} : null;
-    const att = simAttempts(m, evId, rd, seq, rnd, gauss);
+    let att = simAttempts(m, evId, rd, seq, rnd, gauss);
+    if(rd.budget){ const q = applyBudget(att, rd.budget.get(p.key) ?? LG.shared.cs, m && m.md); att = q.att; rd.budget.set(p.key, q.left); }
     const c = calcResult(att, rd.format.id);
     return {key:p.key, name:p.name, attempts:att, best:c.best, average:c.average, ranking:null};
   });
@@ -844,18 +1248,19 @@ const DEMO_SEED = 3141;   // losowanie demo; build.py wstawia nowe ziarno przy k
 let DEMO_FULL = null;
 function simulateDemo(seed){
   const rnd = mulberry(seed), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
-  const roster = DATA.roster, pbs = {};
-  return DATA.rounds.map(e=>{
+  const roster = DATA.roster, pbs = {}, budget = LG.shared ? new Map() : null;
+  const ord = LG.simOrder ? LG.simOrder.map(id=>DATA.rounds.find(e=>e.id===id)) : DATA.rounds;
+  const sim = ord.map(e=>{
     const ev = {id:e.id, name:evName(e.id), rounds:[]};
     let people = roster.filter(p=>p.events.includes(e.id)).map(p=>({key:aliasKey(p.name), name:p.name, id:p.id}));
     const byKey = new Map(people.map(p=>[p.key,p]));
     e.rounds.forEach((rc,ri)=>{
       const fmt = rc.format, nAtt = fmt==="a"?5:fmt==="5"?5:fmt==="3"?3:fmt==="m"?3:1;
       const format = {id:fmt, n:nAtt, sortBy: fmt==="a"||fmt==="m" ? "average" : "best"};
-      const rd = {format, cutoff:rc.cutoff||null, adv:rc.advancementCondition||null, tl:rc.timeLimit??null, cumulative:!!rc.cumulative, last: ri===e.rounds.length-1};
+      const rd = {format, cutoff:rc.cutoff||null, adv:rc.advancementCondition||null, tl:rc.timeLimit??null, cumulative:!!rc.cumulative, last: ri===e.rounds.length-1, budget: isShared(e.id+"-"+(ri+1)) ? budget : null};
       const results = simRound(e.id, rd, people, null, rnd, gauss);
       results.forEach(r=>{ const p=byKey.get(r.key); r.wcaId = p && !/^(NOWY|NOID_)/.test(p.id) ? p.id : null; r.country="PL"; r.advancing=false;
-        const k=e.id+"|"+r.key; if(!(k in pbs)){ const m=getModel(r.key,e.id); pbs[k]= m&&m.n ? m.pb : Infinity; }
+        const k=e.id+"|"+r.key; if(!(k in pbs)){ const m=getModel(r.key,e.id); const ps = p && DATA.pbsgl && DATA.pbsgl[p.id]; pbs[k]= ps && ps[e.id] ? ps[e.id] : m&&m.n ? m.pb : Infinity; }
         r.srec = null; if(r.best>0 && r.best<pbs[k]){ r.srec="PR"; pbs[k]=r.best; }
         const ka="a|"+k; if(!(ka in pbs)){ const pa = p && DATA.pbavg && DATA.pbavg[p.id]; pbs[ka] = pa && pa[e.id] ? pa[e.id] : Infinity; }   // PB średniej z WCA
         r.arec = null; if(r.average>0 && r.average<pbs[ka]){ r.arec="PR"; pbs[ka]=r.average; } });
@@ -865,26 +1270,43 @@ function simulateDemo(seed){
     });
     return ev;
   });
+  return DATA.rounds.map(e=>sim.find(x=>x.id===e.id));
 }
 function shuffle(a, rnd){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 /* kroki demo: R1 = kolejne grupy z planu (G1, G2, …), SF i F wpisywane jednym krokiem */
 const DEMO_GROUPS = (()=>{ const g = {}; for(const e in (DATA.groups||{})){ g[e] = {}; for(const n in DATA.groups[e]) g[e][norm(n)] = DATA.groups[e][n]; } return g; })();
 const nGroups = e => Math.max(1, ...Object.values(DEMO_GROUPS[e]||{}).concat([1]));
-const DEMO_STEPS = SCHEDULE.flatMap((key,idx)=>{ const [e,n] = key.split("-"); const k = n==="1" ? nGroups(e) : 1; return Array.from({length:k},(_,sub)=>({idx, sub, of:k})); });
+const PAR = LG.parallel || [];
+const DEMO_STEPS = SCHEDULE.flatMap((key,idx)=>{ if(PAR.includes(key)){ if(key!==PAR[0]) return []; const k = Math.max(...PAR.map(q=>nGroups(q.split("-")[0]))); return Array.from({length:k},(_,sub)=>({idx, sub, of:k, par:true})); } const [e,n] = key.split("-"); const k = n==="1" ? nGroups(e) : 1; return Array.from({length:k},(_,sub)=>({idx, sub, of:k})); });
 const DEMO_MAX = DEMO_STEPS.length;
 function demoGroupOf(e, key){ const g = DEMO_GROUPS[e] && DEMO_GROUPS[e][key]; return g || nGroups(e); }  // spoza planu: ostatnia grupa
+/* demo systemu duńskiego: próby grupy odsłaniane według zużytego czasu (kolejność konkurencji każdego zawodnika losowa) */
+function demoParTimes(){
+  if(DEMO_FULL.dgT) return DEMO_FULL.dgT; const out = new Map(), by = {};
+  for(const e of DEMO_FULL) for(const r of e.rounds) if(PAR.includes(r.key)) for(const x of r.full) (by[x.key]=by[x.key]||[]).push([e.id,r,x]);
+  for(const k in by){ const rnd = mulberry(parseInt(strHash(k),36)%2147483647), so = LG.simOrder||[], short = by[k].some(([,,x])=>x.attempts.includes(-2));
+    const l = short ? by[k].sort((a,b)=>so.indexOf(a[0])-so.indexOf(b[0])) : shuffle(by[k], rnd); let t = 0;
+    for(const [id,r,x] of l) out.set(r.key+"|"+k, x.attempts.map(a=>{ if(a===-2) return LG.shared.cs/100; const m = getModel(k,id); t += (a>0?a:(m&&m.md)||0)/100 + 12; return Math.min(t, LG.shared.cs/100); })); }
+  return DEMO_FULL.dgT = out;
+}
 function demoSnapshot(step){
   if(!DEMO_FULL) DEMO_FULL = simulateDemo(DEMO_SEED);
   const st = DEMO_STEPS[Math.min(step, DEMO_MAX-1)], cur = step>=DEMO_MAX ? SCHEDULE.length : st.idx;
   const events = DEMO_FULL.map(ev=>({id:ev.id, name:ev.name, rounds: ev.rounds.map(r=>{
     const idx = SCHEDULE.indexOf(r.key);
     let open=false, finished=false, results=[];
-    if(idx<cur){ open=true; finished=true; results=r.full.map(x=>({...x, attempts:x.attempts.slice()})); }
-    else if(idx===cur && step<DEMO_MAX){
+    const parNow = step<DEMO_MAX && st.par && PAR.includes(r.key);
+    if(idx<cur && !parNow){ open=true; finished=true; results=r.full.map(x=>({...x, attempts:x.attempts.slice()})); }
+    else if(parNow || (idx===cur && step<DEMO_MAX)){
       open=true;
       // R1: wpisane wszystkie grupy przed bieżącą; SF/F: runda otwarta, jeszcze bez wyników
-      const inSet = new Set(r.number===1 ? r.full.filter(x=>demoGroupOf(ev.id, x.key) <= st.sub).map(x=>x.key) : []);
-      results = r.full.map(x=>inSet.has(x.key) ? {...x, attempts:x.attempts.slice(), advancing:false} : {...x, attempts:[], best:0, average:0, ranking:null, advancing:false});
+      if(parNow){ const T = demoParTimes(), g = st.sub+1;
+        results = r.full.map(x=>{ const gg = demoGroupOf(ev.id, x.key), tt = T.get(r.key+"|"+x.key)||[], m = gg<g ? x.attempts.length : gg>g ? 0 : tt.filter(t=>t<=DG.T).length;
+          if(m>=x.attempts.length) return {...x, attempts:x.attempts.slice(), advancing:false};
+          const a = x.attempts.slice(0,m), c = calcResult(a, r.format.id); return {...x, attempts:a, best:a.length?c.best:0, average:0, ranking:null, advancing:false, srec:x.srec&&a.includes(x.best)?x.srec:null, arec:null}; });
+      }
+      const inSet = parNow ? null : new Set(r.number===1 ? r.full.filter(x=>demoGroupOf(ev.id, x.key) <= st.sub).map(x=>x.key) : []);
+      if(!parNow) results = r.full.map(x=>inSet.has(x.key) ? {...x, attempts:x.attempts.slice(), advancing:false} : {...x, attempts:[], best:0, average:0, ranking:null, advancing:false});
       rankResults(results, r.format.sortBy);
       if(r.adv) results.forEach(x=>{ x.advancing = x.best>0 && x.ranking!=null && x.ranking<=r.adv.level; });
     }
@@ -895,7 +1317,8 @@ function demoSnapshot(step){
 }
 function demoStageLabel(step){
   if(step>=DEMO_MAX) return "Zawody zakończone";
-  const st = DEMO_STEPS[step], [e,n] = SCHEDULE[st.idx].split("-"), day = st.idx<LG.dayBreak?"Sobota":"Niedziela";
+  const st = DEMO_STEPS[step], [e,n] = SCHEDULE[st.idx].split("-"), day = (LG.days||["Sobota","Niedziela"])[st.idx<LG.dayBreak?0:1];
+  if(st.par) return `${day}: Runda 1 wszystkich konkurencji (${st.sub ? `wpisane grupy G1${st.sub>1?"–G"+st.sub:""} z ${st.of}` : "start, grupa G1"})`;
   const what = n==="1" ? (st.sub ? `wpisane grupy G1${st.sub>1?"–G"+st.sub:""} z ${st.of}` : "start, grupa G1") : "start rundy";
   const rc = (DATA.rounds.find(x=>x.id===e)||{rounds:[0,0,0]}).rounds.length;
   return `${day}: ${evName(e)} ${roundName(+n,rc)} (${what})`;
@@ -911,6 +1334,7 @@ async function gql(query, variables){
 }
 async function findLiveId(cc){
   if(S.liveId[cc.wcaId]) return S.liveId[cc.wcaId];
+  if(cc.liveId) return cc.liveId;
   const q = `query($f:String){competitions(filter:$f,limit:50){id wcaId name}}`;
   const tries = [cc.search, cc.name, cc.wcaId].filter(Boolean);
   for(const f of tries){
@@ -1295,9 +1719,9 @@ function evChanceChart(d, slide){
   const {pts, rounds} = evDuelHistory(d);
   if(!pts.length) return "";
   const big = slide==="big", total = rounds.length;
-  const fs = big ? Math.max(11, Math.round(window.innerHeight*0.017)) : slide ? 15 : 10;
+  const fs = big ? Math.max(11, Math.round(viewH()*0.017)) : slide ? 15 : 10;
   const W = big ? Math.round(window.innerWidth*0.93) : slide?1500:600;
-  const H = big ? Math.round(window.innerHeight*0.50) : slide?105:120;
+  const H = big ? Math.round(viewH()*0.50) : slide?105:120;
   const L = big ? fs*3.6 : slide?52:30, R = big ? fs*4 : slide?40:22, T = 8, B = big ? fs*2 : slide?22:16;
   const X = x => L + (W-L-R) * x / total, Y = v => T + (H-T-B) * (1-v);
   let g = "";
@@ -1333,9 +1757,9 @@ function chanceChart(d, slide){
   if(!pts.length) return "";
   const big = slide==="big";
   // duży wykres: wymiary w pikselach ekranu, żeby zawsze mieścił się na slajdzie bez zniekształceń
-  const fs = big ? Math.max(11, Math.round(window.innerHeight*0.017)) : 10;
+  const fs = big ? Math.max(11, Math.round(viewH()*0.017)) : 10;
   const W = big ? Math.round(window.innerWidth*0.93) : slide?1500:600;
-  const H = big ? Math.round(window.innerHeight*0.50) : slide?105:120;
+  const H = big ? Math.round(viewH()*0.50) : slide?105:120;
   const L = big ? fs*3.6 : slide?52:30, R = big ? fs : 8, T = big ? fs*1.6 : 8, B = big ? fs*3 : 18;
   const X = x => L + (W-L-R) * x / Math.max(total,1), Y = v => T + (H-T-B) * (1-v);
   let g = "";
@@ -1418,10 +1842,11 @@ function placesTxt(pl){ const n={2:"srebro",3:"brąz"};
 const duelKey = d => d.table+"|"+d.places.join(",");
 function duelSel(){ return LS.get("duelSlides", {}); }
 function duelOnSlides(d){ if(duelSel()[duelKey(d)]===false) return false; return !(d.decided && LS.get("duelSkipDecided", true)); }
-window.addEventListener("storage", e=>{ if(e.key==="cflive:slInt"){ SL.interval = LS.get("slInt",12); if(!$("#slides").hidden) armSlide(); }
-  if(e.key && (e.key.startsWith("cflive:duel") || e.key==="cflive:slideSel" || e.key==="cflive:charts" || e.key==="cflive:board") && !$("#slides").hidden) drawSlide();
-  if(e.key==="cflive:board" && route()==="tablica") render();
-  if(e.key==="cflive:ptsMode"){ recalcCFL(); if(!$("#slides").hidden) drawSlide(); else if(route()!=="admin") render(); } });
+window.addEventListener("storage", e=>{ if(e.key===LS_NS+"slInt"){ SL.interval = LS.get("slInt",12); if(!$("#slides").hidden) armSlide(); }
+  if(e.key && (e.key.startsWith(LS_NS+"duel") || e.key===LS_NS+"slideSel" || e.key===LS_NS+"charts" || e.key===LS_NS+"board") && !$("#slides").hidden) drawSlide();
+  if(e.key===LS_NS+"board" && route()==="tablica") render();
+  if(e.key===LS_NS+"hole") holeApply();
+  if(e.key===LS_NS+"ptsMode"){ recalcCFL(); if(!$("#slides").hidden) drawSlide(); else if(route()!=="admin") render(); } });
 function ctxAlive(k,e){ return S.cfl && S.cfl.aliveEv ? S.cfl.aliveEv(k,e) : false; }
 function recalcCFL(){ if(!S.comp) return; S.cfl = computeCFL(S.comp); attachLive(); }
 function computeDuels(cfl){
@@ -1532,7 +1957,7 @@ function renderChrome(){
   const cc = compCfg();
   $("#compSel").innerHTML = cfg.competitions.map(c=>`<option value="${esc(c.wcaId)}"${c.wcaId===S.compId?" selected":""}>${esc(c.name)}</option>`).join("");
   const r = route(), league = cc.league;
-  const tabs = [["wyniki","Wyniki"]].concat(bdCfg().on?[["tablica","Tablica"]]:[]).concat(league?(IS_GLS?[["open","Generalka OPEN"],["kat",Object.keys(CATS).length===1?CATS[CAT0].name:"Kategorie"]].concat((cfg.duels||[]).length?[["pojedynki","Pojedynki"]]:[]):[["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]]):[]).concat(LINK && LINK.na ? [] : [["admin","Admin"]]);
+  const tabs = [["wyniki","Wyniki"]].concat(isDanish()?[["grupy","Grupy"]]:[]).concat(bdCfg().on?[["tablica","Tablica"]]:[]).concat(league?(IS_GLS?[["open","Generalka OPEN"],["kat",Object.keys(CATS).length===1?CATS[CAT0].name:"Kategorie"]].concat((cfg.duels||[]).length?[["pojedynki","Pojedynki"]]:[]):[["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]]):[]).concat(LINK && LINK.na ? [] : [["admin","Admin"]]);
   $("#tabs").innerHTML = tabs.map(([h,l])=>`<a href="#${h}" class="${(r===h||r.startsWith(h+"-")||(h==="wyniki"&&r.startsWith("runda-")))?"on":""}">${l}</a>`).join("")
     + `<a href="#slajdy" class="slides-link">▶ Slajdy</a>`;
   const pill = S.source==="demo" ? `<span class="pill demo">Demo · symulacja</span>`
@@ -1547,7 +1972,7 @@ function renderChrome(){
       <input type="range" id="demoRange" min="0" max="${DEMO_MAX}" value="${S.demoStep}" aria-label="Postęp zawodów w symulacji">
       <span class="stage" id="demoStage">${esc(demoStageLabel(S.demoStep))}</span>
       <button type="button" id="demoPlay">${S.demoPlay?"❚❚ Pauza":"▶ Odtwarzaj"}</button></div></div>`;
-    $("#demoRange").oninput = e=>{ S.demoStep=+e.target.value; LS.set("demoStep2",S.demoStep); refresh(); rmPush(); };
+    $("#demoRange").oninput = e=>{ S.demoStep=+e.target.value; DG.T=300; LS.set("demoStep2",S.demoStep); refresh(); rmPush(); };
     $("#demoPlay").onclick = ()=>{ if(S.demoPlay){clearInterval(S.demoPlay);S.demoPlay=null;} else { S.demoPlay=setInterval(()=>{ if(S.demoStep>=DEMO_MAX){clearInterval(S.demoPlay);S.demoPlay=null;} else S.demoStep++; LS.set("demoStep2",S.demoStep); refresh(); },2500);} renderChrome(); rmPush(); };
   } else $("#demobar").innerHTML = "";
 }
@@ -1617,6 +2042,14 @@ td.big.em{color:var(--fg)}
 #slides .s-logo img{height:4.2vh;width:4.2vh;display:block}
 #slides .s-logo b{background:none;color:#F5922F;padding:0}
 `]];
+/* BrizZon Sylwester Open: granat i żółty z logo zawodów */
+THEMES.brizzon = [["--m1:#D4AF37","--m1:#F2C230"],["#D4AF37","#F7DF4B"],["rgba(212,175,55,","rgba(247,223,75,"],["#E6C352","#FBEA85"],["#E2C25A","#FBEA85"],
+  ["#0A0A0A","#0A1826"],["#000000","#081420"],[/#000(?![0-9A-Fa-f])/g,"#081420"],["#050505","#081420"],["#141414","#11263A"],["#1D1C1A","#18334D"],["#2C2A25","#2B4C6C"],
+  ["#F3EFE6","#F4F8FB"],["#A39E92","#9FB6CA"],["rgba(243,239,230,","rgba(244,248,251,"],["#B9B3A6","#AFC3D4"],["#2e260c","#2b3a1c"],["#16130a","#142a33"],
+  [/$/, `
+.logo img{width:42px;height:42px;display:block}
+#slides .s-logo img{height:5vh;width:5vh;display:block}
+`]];
 let THEME_CUR = "gold", THEME_CSS0 = null;
 function applyTheme(){
   const cc = compCfg(), t = cc.theme || ((isFinalComp() || LG.id!=="cfl") ? LG.theme : "cf");
@@ -1627,6 +2060,7 @@ function applyTheme(){
 }
 function render(){
   applyTheme();
+  document.documentElement.classList.toggle("noleague", !cfg.competitions.some(c=>c.league));
   renderChrome();
   const r = route();
   if(r==="slajdy"){ openSlides(); return; }
@@ -1643,12 +2077,14 @@ function render(){
     $("#bdFull").onclick = ()=>{ const el=$("#bdPage"); (document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{}); };
     return; }
   if(r.startsWith("runda-")) main.innerHTML = errTop + viewRound(r.slice(6));
+  else if((r==="grupy" || r.startsWith("grupy-")) && isDanish()) main.innerHTML = errTop + viewGroup(+r.slice(6)||0);
   else if(r==="open") main.innerHTML = errTop + viewOpen();
   else if(r==="liga" || r.startsWith("liga-")) main.innerHTML = errTop + viewLeague(r.slice(5) || S.cfl.leagueEvents[0]);
   else if(r==="pojedynki" || r.startsWith("pojedynki-")) main.innerHTML = errTop + viewDuels();
   else if(r==="kat" || r.startsWith("kat-")) main.innerHTML = errTop + viewCat(r.slice(4) || CAT0);
   else main.innerHTML = errTop + viewOverview();
   bindNames();
+  if(HE.sig) holeVars();
 }
 function errorBox(){
   return `<div class="notice"><b>Nie udało się pobrać wyników z WCA Live.</b> ${esc(S.err)}<br>
@@ -1697,14 +2133,17 @@ function roundTable(ev, r, opts={}){
   const rows = opts.rows || r.results;
   const showPts = compCfg().league && LEAGUE.includes(ev.id) && !opts.slide;
   const aSlot = r.results.some(x=>x.arec), sSlot = r.results.some(x=>x.srec);
-  let h = `<table><thead><tr><th>#</th><th class="l">Zawodnik</th>${Array.from({length:n},(_,i)=>`<th class="hide-s">${i+1}</th>`).join("")}
+  const dn = isDanish() && isShared(r.key) && !opts.slide, dc = dn ? dgCtx() : null;
+  const dSt = x => { if(!x.attempts.length) return `<span class="tag">przed startem</span>`; if(!bdComplete(r,x)) return `<span class="tag">w trakcie ${x.attempts.length}/${n}</span>`; const q = dgStatus(ev,r,x,dc), w = r.number===r.count ? "medal" : "awans";
+    return q.cls==="in" ? `<span class="tag dgt in">pewny ${w}</span>` : q.cls==="out" ? `<span class="tag dgt out">bez szans</span>` : q.cls==="neu" ? `<span class="tag">poza podium</span>` : `<span class="tag dgt ${q.cls}">${w}${q.txt?" "+esc(q.txt):"?"}</span>`; };
+  let h = `<table><thead><tr><th>#</th><th class="l">Zawodnik</th>${dn?`<th class="l hide-s">Gr.</th><th class="l">Status</th>`:""}${Array.from({length:n},(_,i)=>`<th class="hide-s">${i+1}</th>`).join("")}
     ${avg?`<th class="c">Średnia</th>`:""}<th class="c">Best</th>${showPts?`<th title="Punkty ligowe w tej konkurencji (stan na teraz)">Pkt CFL</th>`:""}</tr></thead><tbody>`;
   for(const x of rows){
     const p = S.cfl.P.get(x.key), e = p && p.ev[ev.id];
     const zn = zones.get(x.key), cls = zn==="sure" ? "adv" : zn==="maybe" ? "advq" : "";
     const atts = Array.from({length:n},(_,i)=>{ const a=x.attempts[i]; return `<td class="att hide-s${a==null?" x":""}">${a==null?(x.attempts.length?"":""):esc(fmtTime(a,ev.id))}</td>`; }).join("");
     const rec = (v,t)=> `<span class="rv">${v}${t?`<span class="rslot"><span class="tag rec">${esc(t)}</span></span>`:""}</span>`;
-    h += `<tr class="${cls}"><td class="pos">${x.ranking??""}</td><td class="name">${nameBtn(x)}</td>${atts}
+    h += `<tr class="${cls}"><td class="pos">${x.ranking??""}</td><td class="name">${nameBtn(x)}</td>${dn?`<td class="l hide-s">${dgOf().get(x.key)||""}</td><td class="l">${dSt(x)}</td>`:""}${atts}
       ${avg?`<td class="res c${aSlot?" hasrec":""}">${rec(esc(fmtTime(x.average,ev.id)),x.arec)}</td>`:""}<td class="${avg?"att":"res"} c${sSlot?" hasrec":""}">${rec(esc(fmtTime(x.best,ev.id)),x.srec)}</td>
       ${showPts?`<td class="pts-s">${e&&x.attempts.length?"+"+e.pts:""}</td>`:""}</tr>`;
   }
@@ -1715,9 +2154,10 @@ function viewRound(key){
   if(!r) return `<p>Nie ma takiej rundy.</p>`;
   const tabs = ev.rounds.map(x=>`<a class="chip${x.key===key?" on":""}" href="#runda-${x.key}">${esc(x.name)}</a>`).join("");
   let h = `<div class="row" style="justify-content:space-between"><h1>${esc(ev.name)} · ${esc(r.name)}</h1>${r.open?`<a class="btn" href="#slajdy" style="text-decoration:none">▶ Ta runda na slajdach</a>`:""}</div>
-    <p class="sub">${esc(fmtLabel(r))}${r.cutoff?` · cutoff ${esc(fmtTime(r.cutoff.attemptResult,ev.id))} w ${r.cutoff.numberOfAttempts} próbach`:""}${r.adv?` · awans: ${r.adv.type==="ranking"?"top "+r.adv.level:r.adv.type==="percent"?r.adv.level+"%":"wynik lepszy niż "+fmtTime(r.adv.level,ev.id)}`:""} · ${roundStatus(r).replace(/<[^>]+>/g,"")}</p>
+    <p class="sub">${esc(fmtLabel(r))}${r.cutoff?` · cutoff ${esc(fmtTime(r.cutoff.attemptResult,ev.id))} w ${r.cutoff.numberOfAttempts} próbach`:""}${r.adv?` · awans: ${r.adv.type==="ranking"?"top "+r.adv.level:r.adv.type==="percent"?r.adv.level+"%":"wynik lepszy niż "+fmtTime(r.adv.level,ev.id)}`:""}${isShared(r.key)?` · wspólny limit ${esc(fmtTime(LG.shared.cs).replace(/\.00$/,""))} na wszystkie konkurencje R1`:""} · ${roundStatus(r).replace(/<[^>]+>/g,"")}</p>
     <div class="chips">${tabs}</div>`;
   if(!r.open) return h + `<div class="card" style="padding:18px">Runda jeszcze się nie rozpoczęła.</div>`;
+  if(isDanish() && isShared(r.key) && !r.finished) h += `<p class="sub"><b>Miejsca tymczasowe</b> · ukończyło ${r.results.filter(x=>bdComplete(r,x)).length} z ${r.results.length}</p>`;
   h += `<div class="card tblwrap">${roundTable(ev,r)}</div>`;
   return h;
 }
@@ -1810,7 +2250,20 @@ function bindNames(){
   main.querySelectorAll("button[data-key]").forEach(b=>b.onclick=()=>openPerson(b.dataset.key));
   main.querySelectorAll("button[data-showall]").forEach(b=>b.onclick=()=>{ S.showAll[b.dataset.showall]=!S.showAll[b.dataset.showall]; render(); });
 }
+function openPersonPlain(key){
+  const rs = S.comp.events.flatMap(ev=>ev.rounds.map(r=>[ev,r,r.results.find(x=>x.key===key)])).filter(q=>q[2]); if(!rs.length) return;
+  const x0 = rs[0][2], id = x0.wcaId, pb = (t,e)=>{ const q = id && DATA[t] && DATA[t][id]; return q && q[e] ? fmtTime(q[e], e) : "–"; };
+  let h = `<div class="dlg-h"><h3>${esc(x0.name)}</h3><button type="button" id="dlgClose">Zamknij</button></div><div class="dlg-b">`;
+  if(LG.shared && rs.some(([,r])=>isShared(r.key))){ const u = sharedUsed(S.comp, key);
+    h += `<div class="kpis"><div class="kpi"><span>Zużyty limit R1${u.approx?" (przybliżony)":""}</span><b>${u.approx?"≈ ":""}${u.tot?fmtTime(Math.round(u.tot)).replace(/\.\d+$/,""):"0:00"} / ${fmtTime(LG.shared.cs).replace(/\.00$/,"")}</b></div>${u.dnf?`<div class="kpi"><span>Próby DNF</span><b>${u.dnf}</b></div>`:""}</div>`; }
+  h += `<div class="tblwrap"><table><thead><tr><th class="l">Konkurencja</th><th class="l">Runda</th><th>Msc</th><th>Best</th><th>Średnia</th>${DATA.pbsgl?`<th>PB single</th><th>PB średnia</th>`:""}</tr></thead><tbody>`;
+  for(const [ev,r,x] of rs) h += `<tr><td class="l"><a href="#runda-${r.key}">${esc(evName(ev.id, ev.name))}</a></td><td class="l">${esc(rShort(r.number,r.count))}</td><td>${x.ranking??"–"}</td><td>${esc(fmtTime(x.best,ev.id))||"–"}${x.srec?` <span class="tag rec">${esc(x.srec)}</span>`:""}</td><td>${r.format.sortBy==="average"?(esc(fmtTime(x.average,ev.id))||"–"):""}${x.arec?` <span class="tag rec">${esc(x.arec)}</span>`:""}</td>${DATA.pbsgl?`<td>${pb("pbsgl",ev.id)}</td><td>${pb("pbavg",ev.id)}</td>`:""}</tr>`;
+  h += `</tbody></table></div>${id?`<p class="small"><a href="https://www.worldcubeassociation.org/persons/${esc(id)}" target="_blank" rel="noopener">Profil WCA ${esc(id)}</a></p>`:""}</div>`;
+  const d = $("#dlg"); d.innerHTML = h; d.showModal(); $("#dlgClose").onclick=()=>d.close();
+  d.querySelectorAll("a[href^='#']").forEach(a=>a.onclick=()=>d.close());
+}
 function openPerson(key){
+  if(!compCfg().league){ openPersonPlain(key); return; }
   const p = S.cfl.P.get(key); if(!p) return;
   const o = S.cfl.tables.open.find(r=>r.key===key);
   const cats = Object.keys(CATS).filter(c=>S.cfl.members[c].has(key));
@@ -1831,7 +2284,7 @@ function openPerson(key){
 /* =====================================================================
    TABLICA NA ŻYWO (SF i F): wszyscy zawodnicy rundy, próba po próbie
    ===================================================================== */
-const BD_DEF = {on:true, round:"auto", sec:5, slides:"pin", cols16:2, chances:true, need:true, max:30, hold:5, stack:true, border:true};   // border: prawa kolumna = granica awansu (Krzysztof 6.12)   // stack: nazwisko, pod nim imię (Krzysztof 6.12)
+const BD_DEF = {on:true, round:"auto", sec:5, slides:"pin", cols16:2, chances:true, need:true, max:30, hold:5, stack:true, border:true, rot:0};   // border: prawa kolumna = granica awansu (Krzysztof 6.12)   // stack: nazwisko, pod nim imię (Krzysztof 6.12)
 const bdCfg = () => Object.assign({}, BD_DEF, CONFIG.board||{}, LS.get("board",{}));
 const BD = {key:null, sig:null, prev:new Map(), hit:new Map(), moved:new Map(), feed:[], ch:{sig:null, res:null}, timer:null, fs:18,
             demo:{key:null, n:0, seq:null, play:false}};
@@ -1843,6 +2296,13 @@ function bdPick(){
   const ord = schedIdx;
   const nk = nextRoundKey();
   // zakończona runda zostaje na tablicy jeszcze c.hold minut (domyślnie 5, panel Admin), także gdy ruszyła już kolejna
+  const it = dgNow(); if(it && it.t==="r"){ const h = all.find(([,r])=>r.key===it.key); if(h) return h; }
+  if(+c.rot>0 && isDanish() && !S.comp.events.some(ev=>ev.rounds.some(r=>!isShared(r.key) && r.open))){ // R1: rankingi na zmianę z grupą; po komplecie same rankingi
+    const rk = dgRounds().filter(([,r])=>r.numEntered>0).sort((a,b)=>ord(a[1].key)-ord(b[1].key));
+    if(rk.length) return rk[Math.floor(Date.now()/(+c.rot*1000)) % rk.length]; }
+  if(+c.rot>0){ // kilka rund naraz: co c.rot sekund kolejna z wpisanymi wynikami (także ta dopiero co zakończona)
+    const h = bdHeldRound(all, nk, c), par = all.filter(x=>(h && x[1].key===h[1].key) || (roundActive(x[1], nk) && x[1].numEntered>0)).sort((a,b)=>ord(a[1].key)-ord(b[1].key));
+    if(par.length>1) return par[Math.floor(Date.now()/(+c.rot*1000)) % par.length]; }
   const held = bdHeldRound(all, nk, c); if(held) return held;
   const live = all.filter(([,r])=>roundActive(r, nk)).sort((a,b)=>((a[1].numEntered>0?0:1)-(b[1].numEntered>0?0:1)) || ord(a[1].key)-ord(b[1].key));   // najpierw rundy z wpisywanymi wynikami
   if(live.length) return live[0];
@@ -1863,7 +2323,7 @@ function bdHeldRound(all, nk, c){
   return null;
 }
 function bdHeld(r){ const c = bdCfg(); if(c.round!=="auto" || !r || !r.finished) return false; return bdHeldRound(bdRounds(), nextRoundKey(), c)?.[1]?.key===r.key; }
-function bdLive(){ if(!bdCfg().on) return false; const [,r]=bdPick(); if(!r) return false;
+function bdLive(){ if(!bdCfg().on) return false; if(dgNow()) return true; const [,r]=bdPick(); if(!r) return false;
   if(bdHeld(r)) return true;
   if(S.source==="demo" && BD.demo.key===r.key && BD.demo.seq && BD.demo.n<BD.demo.seq.length) return true;   // demo: odtwarzanie rundy na tablicy
   return roundActive(r); }
@@ -1900,6 +2360,7 @@ function bdDemoRound(ev, r){
   const full = DEMO_FULL && DEMO_FULL.find(e=>e.id===ev.id), fr = full && full.rounds.find(x=>x.key===r.key);
   if(!fr) return r;
   const D = BD.demo;
+  if(PAR.includes(r.key)) return r;   // system duński: stan pochodzi z demoSnapshot (próby bieżącej grupy)
   if(D.key!==r.key){ D.key=r.key; D.seq=bdSeq(fr, bdGroups(ev, r)); D.n = r.finished ? D.seq.length : 0; D.play = !r.finished; }
   if(D.n>=D.seq.length) return {...r, open:true, finished:true, results:fr.full.map(x=>({...x, attempts:x.attempts.slice()}))};
   const cnt = new Map(); for(let i=0;i<D.n;i++){ const k=D.seq[i]; cnt.set(k,(cnt.get(k)||0)+1); }
@@ -1912,6 +2373,10 @@ function bdDemoRound(ev, r){
 function bdData(ev, r){ return S.source==="demo" ? bdDemoRound(ev, r) : r; }
 setInterval(()=>{ const D=BD.demo; if(S.source!=="demo" || !D.play || !D.seq || !bdVisible()) return; const k0=D.seq[D.n]; D.n++; if(D.key && D.key.endsWith("-1")) while(D.n<D.seq.length && D.seq[D.n]===k0) D.n++; if(D.n>=D.seq.length) D.play=false; bdUpdate(); }, 1500);
 
+setInterval(()=>{ // demo systemu duńskiego: czas grupy płynie, gdy widać Tablicę, slajdy albo grupy
+  if(S.source!=="demo" || !PAR.length || !S.comp || S.demoStep>=DEMO_MAX || !DEMO_STEPS[S.demoStep].par) return;
+  const gr = route().startsWith("grupy"); if(!gr && !bdVisible()) return; if(DG.T>LG.shared.cs/100) return;
+  DG.T += 30; S.comp = demoSnapshot(S.demoStep); S.cfl = computeCFL(S.comp); if(gr) render(); else bdUpdate(); }, 1500);
 /* kolejność na tablicy: komplet wyników wg rankingu, potem zawodnicy w trakcie (wg najlepszej próby), potem czekający (wg poprzedniej rundy) */
 /* mediana dotychczasowych prób (DNF = najgorszy czas); przy parzystej liczbie średnia z dwóch środkowych */
 /* wartość do rankingu rund ze średnią: średnia, a bez średniej (cutoff, DNF) za wszystkimi średnimi według singla */
@@ -1962,20 +2427,24 @@ function bdCert(r, X, rank){
 }
 /* Monte Carlo reszty rundy: znane próby zostają, brakujące losuje model zawodnika */
 function bdChances(ev, r){
-  const sig = r.key+"|"+r.results.map(x=>x.key+":"+x.attempts.join(",")).join(";");
-  if(BD.ch.sig===sig) return BD.ch.res;
+  const used = isShared(r.key) ? r.results.map(x=>sharedUsed(S.comp, x.key).tot) : null;
+  const sig = r.key+"|"+r.results.map(x=>x.key+":"+x.attempts.join(",")).join(";")+(used?"|"+used.map(v=>Math.round(v/100)).join(","):""), CM = BD.chM = BD.chM||{};
+  if(CM[r.key] && CM[r.key].sig===sig) return CM[r.key].res;
   const last = r.number===r.count, rd = {...roundInfo(ev.id, r, r.number-1, r.count), cutoff:null};
   const P = r.results, n = P.length, avg = r.format.sortBy==="average", inf=v=>v>0?v:Infinity, cut = r.cutoff;
   const X = last ? 3 : advCount(r.adv, n), N = n>40 ? 600 : 1000;
   const rnd = mulberry(4242), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
   const models = P.map(x=>getModel(x.key, ev.id)), done = P.map(x=>bdComplete(r,x));
   const fixed = P.map((x,i)=>{ if(!done[i]) return null; const c = calcResult(x.attempts, r.format.id); return [avg ? avV(c.average, c.best) : inf(c.best), inf(c.best)]; });
+  // wspólny limit: zostało po próbach z innych konkurencji i już wpisanych w tej
+  const left = used ? used.map(v=>LG.shared.cs-v) : null;
   const c1 = new Float64Array(n), cX = new Float64Array(n), pr = new Float64Array(n), se = new Float64Array(n);
   for(let it=0; it<N; it++){
     for(let i=0;i<n;i++){
       if(fixed[i]){ pr[i]=fixed[i][0]; se[i]=fixed[i][1]; continue; }
       const sim = simAttempts(models[i], ev.id, rd, null, rnd, gauss);
       let att = P[i].attempts.concat(sim.slice(P[i].attempts.length));
+      if(left) att = applyBudget(att, left[i], models[i] && models[i].md, P[i].attempts.length).att;
       if(cut){ const nc=cut.numberOfAttempts; if(att.length>nc && !att.slice(0,nc).some(a=>a>0 && a<cut.attemptResult)) att = att.slice(0,nc); }
       const c = calcResult(att, r.format.id); pr[i] = avg ? avV(c.average, c.best) : inf(c.best); se[i] = inf(c.best);
     }
@@ -1986,7 +2455,7 @@ function bdChances(ev, r){
     }
   }
   const res = new Map(P.map((x,i)=>[x.key, {x:cX[i]/N, g:c1[i]/N}]));
-  BD.ch = {sig, res}; return res;
+  CM[r.key] = {sig, res}; return res;
 }
 function bdPct(p, cert){
   if(cert==="in") return "100%"; if(cert==="out") return "0%";
@@ -2036,7 +2505,11 @@ function bdNeed(r, x, X, last, K){
 function bdDiff(ev, r, ord, cfl){
   const sig = r.key+"|"+r.results.map(x=>x.key+":"+x.attempts.length).join(";");
   if(BD.sig===sig) return; const now = Date.now();
-  const fresh = BD.key!==r.key; BD.key = r.key; BD.sig = sig;
+  let fresh = BD.key!==r.key; BD.sig = sig;
+  if(fresh && +bdCfg().rot>0){ BD.st = BD.st||{}; const sk = S.source+r.key, o = BD.st[sk]; BD.key = r.key;
+    if(o){ BD.prev=o.prev; BD.hit=o.hit; BD.moved=o.moved; BD.feed=o.feed; fresh = false; }
+  }
+  BD.key = r.key;
   if(fresh){ BD.prev = new Map(); BD.hit = new Map(); BD.moved = new Map(); BD.feed = []; }
   const nxt = new Map();
   for(const x of r.results){
@@ -2055,8 +2528,10 @@ function bdDiff(ev, r, ord, cfl){
     if(x.attempts.length>p.n && p.rk!=null && rk!=null && p.rk!==rk) BD.moved.set(x.key, {d:p.rk-rk, t:now});
   }
   BD.feed = BD.feed.slice(0,5); BD.prev = nxt;
+  if(+bdCfg().rot>0){ BD.st = BD.st||{}; BD.st[S.source+r.key] = {prev:BD.prev, hit:BD.hit, moved:BD.moved, feed:BD.feed}; }
 }
 function bdBuild(slide){
+  const it0 = dgNow(); if(it0 && it0.t==="g") return dgBoard(); if(it0 && it0.t==="p") return dgPersonBoard(it0);
   const c = bdCfg(), [ev, r0] = bdPick();
   if(!r0) return {title:"Tablica na żywo", sub:"", inner:`<div class="bd-empty">Tablica pokaże trwającą rundę, gdy tylko ruszy.</div>`};
   const r = bdData(ev, r0), last = r.number===r.count, avg = r.format.sortBy==="average", n = r.format.n;
@@ -2125,7 +2600,7 @@ function bdBuild(slide){
   const doneN = rows.filter(x=>bdComplete(r,x)).length, NV = rows.length, LN = (grp || r.number===1) ? Math.max(NV, MAXR) : NV;
   const tieN = new Map(); ord.K.forEach(k=>tieN.set(k[0], (tieN.get(k[0])||0)+1));
   const narrow = !slide && window.innerWidth<760;
-  const cols = narrow ? 1 : LN<=16 ? (c.cols16===1 ? 1 : 2) : LN<=32 ? 2 : 3, per = Math.max(1, Math.ceil(LN/cols));
+  const cols = narrow ? 1 : LN<=16 ? (c.cols16===1 ? 1 : 2) : LN<=32 ? 2 : 3, per = BD.per = Math.max(1, Math.ceil(LN/cols));
   const chw = !showCh && !(r.finished && !last) ? "0" : last && showCh ? "6.2em" : "4.4em";
   const stack = c.stack!==false, one = cols===1 && !narrow;   // one: finał w 1 kolumnie, szerokie próby z paskiem względem PB
   const pbA = x => { const q = one && x.wcaId && DATA.pbavg && DATA.pbavg[x.wcaId]; return q && q[ev.id] > 0 ? q[ev.id] : 0; };
@@ -2191,14 +2666,17 @@ function bdBuild(slide){
   }
   const demoCtl = S.source==="demo" && !slide ? `<span class="bd-demo"><button type="button" id="bdPlay">${BD.demo.play?"❚❚":"▶"}</button><button type="button" id="bdRestart" title="Od początku">⟲</button><button type="button" id="bdEnd" title="Do końca">⏭</button></span>` : "";
   const inner = `${narrow?'<i class="bd-narrow"></i>':""}<div class="bd-cols${one?" one":""}" style="--cols:${cols};--n:${n};--chw:${chw}">${colsH}</div><div class="bd-feed">${demoCtl}${feed}</div>`;
-  const sub = r.finished ? "wyniki" : `na żywo · ukończone ${r.results.filter(x=>bdComplete(r,x)).length}/${N}`;
+  const sub = r.finished ? "wyniki" : `na żywo · ukończone ${r.results.filter(x=>bdComplete(r,x)).length}/${N}${isShared(r.key)?" · miejsca tymczasowe":""}`;
   return {title:`${evName(ev.id)} · ${rShort(r.number, r.count)}${last ? "" : ` · awans top${X}`}`, sub, inner, ev, r};
 }
 function bdCapture(){ const m=new Map(); document.querySelectorAll("#bd .bd-r[data-k]").forEach(e=>m.set(e.dataset.k, e.getBoundingClientRect())); return m; }
+function flowHost(host){ if(host.dataset.slide!=="1"){ let y = 0; for(let e=host;e;e=e.offsetParent) y += e.offsetTop; host.style.height = (window.innerHeight-y-8)+"px"; } }
 function bdFit(host){
+  if(host.querySelector(".dg,.ps")){ dgFit(host); return; }
+  if(isFlow() && host.querySelector(".bd-col") && !host.querySelector(".bd-narrow")){ flowHost(host); bdFlow(host); return; }
   const nar = !!host.querySelector(".bd-narrow"); host.classList.toggle("narrow", nar);
   if(nar){ host.style.height="auto"; host.style.setProperty("--fs","15px"); BD.fs=15; return; }
-  if(!host.dataset.slide || host.dataset.slide==="0"){ const top = host.getBoundingClientRect().top + window.scrollY; host.style.height = Math.max(420, window.innerHeight - top - 12)+"px"; }
+  if(!host.dataset.slide || host.dataset.slide==="0"){ const top = host.getBoundingClientRect().top + window.scrollY; host.style.height = Math.max(holeNow()?160:420, viewH() - top - 12)+"px"; }
   const col = host.querySelector(".bd-col"); if(!col) return;
   const rows = col.querySelectorAll(".bd-r").length || 1, cols = host.querySelectorAll(".bd-col").length;
   const feedH = 2.2; // em
@@ -2217,6 +2695,8 @@ function bdFitNames(host){
 }
 function bdAfter(first){
   const host = $("#bd"); if(!host) return;
+  holeVars();
+  document.documentElement.classList.toggle("bdp", !!host.querySelector(".ps"));
   document.querySelectorAll("#bdWait,#slides .s-wait").forEach(e=>{ const on = e.id==="bdWait" || host.dataset.slide==="1"; e.innerHTML = on ? (BD.wait||"") : ""; });
   bdFit(host); bdBind();
   if(!first || !first.size || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2234,7 +2714,8 @@ function bdBind(){
 }
 function bdUpdate(){
   const host = $("#bd"); if(!host) return;
-  const first = bdCapture(), v = bdBuild(host.dataset.slide==="1");
+  const k0 = BD.key; let first = bdCapture(); const v = bdBuild(host.dataset.slide==="1");
+  if(BD.key!==k0) first = null;   // zmiana rundy: bez animacji przesuwania
   host.innerHTML = v.inner;
   if($("#bdTitle")) $("#bdTitle").textContent = v.title;
   if($("#bdSub")) $("#bdSub").textContent = v.sub;
@@ -2247,11 +2728,19 @@ function viewBoard(){
     <button type="button" class="btn ghost" id="bdFull" style="margin-left:auto">Pełny ekran</button></div>
     <div id="bd" class="bd" data-slide="0" style="--fs:${BD.fs}px">${v.inner}</div></div>`;
 }
+setInterval(()=>{ if(!(+bdCfg().rot>0 || isDanish()) || !S.comp || !bdVisible()) return; const k = bdNowKey(); if(k && k!==BD.key) bdUpdate(); }, 1000);
 /* szybkie odświeżanie jednej rundy z WCA Live, gdy tablica jest na ekranie */
 async function bdPoll(){
   clearTimeout(BD.timer); const c = bdCfg();
   try{
     if(c.on && S.source==="live" && S.comp && bdVisible()){
+      if(dgPhase()){ // system duński: wszystkie otwarte rundy R1 jednym zapytaniem
+        const rs = dgRounds().map(q=>q[1]).filter(r=>r.open && r.id);
+        if(rs.length){ const d = await gql("query{"+rs.map((r,k)=>`r${k}:round(id:"${r.id}"){${RESULT_FIELDS}}`).join(" ")+"}",{});
+          rs.forEach((r,k)=>{ r.results = mapResults(d["r"+k].results); r.numEntered = r.results.filter(x=>x.attempts.length).length; S.roundCache[r.id] = {results:d["r"+k].results, numEntered:r.numEntered}; });
+          bdUpdate(); }
+        BD.timer = setTimeout(bdPoll, Math.max(10, +c.sec||5)*1000); return;
+      }
       const [,r] = bdPick();
       if(r && r.open && !r.finished && r.id){
         const d = await gql(`query{round(id:"${r.id}"){${RESULT_FIELDS}}}`,{});
@@ -2268,7 +2757,7 @@ async function bdPoll(){
 function renderAdmin(){
   main.innerHTML = `<h1>Panel admina</h1><p class="sub">Wybór obsługiwanych zawodów i ustawienia. Zmiany działają od razu w tej przeglądarce. Żeby zobaczyli je wszyscy, skopiuj JSON poniżej do sekcji CONFIG w pliku HTML.</p>
   <div class="form">
-    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Punkty LIVE w klasyfikacjach</h3>
+    <div class="card lgonly" style="padding:14px 16px"><h3 style="margin-bottom:8px">Punkty LIVE w klasyfikacjach</h3>
       <p class="small" style="margin:0 0 10px">Decyduje o liczeniu i sortowaniu tabel LIVE, pojedynków i slajdów. Druga wartość jest zawsze widoczna małym dopiskiem w kolumnach „CFL FINAL” i „Razem”.</p>
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="radio" name="ptsMode" value="prognoza"${SURE()?"":" checked"} style="width:auto;margin-top:3px"> <span><b>Prognoza</b>: punkty tak, jakby zawody skończyły się teraz. Tabela żyje po każdej rundzie, ale punkty mogą też spadać.</span></label>
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:6px"><input type="radio" name="ptsMode" value="pewne"${SURE()?" checked":""} style="width:auto;margin-top:3px"> <span><b>Pewne</b>: tylko punkty już zagwarantowane, rosną wyłącznie w górę. Bazowe za najgorsze możliwe miejsce (ostatnie miejsce rundy, do której zawodnik wszedł), bonus R1 po zakończeniu R1, single po zakończeniu konkurencji, bonus ogólny po każdej zakończonej rundzie.</span></label>
@@ -2276,13 +2765,18 @@ function renderAdmin(){
     <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Tablica na żywo</h3>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-bottom:8px"><input type="checkbox" id="bOn"${bdCfg().on?" checked":""} style="width:auto"> Włączona (zakładka „Tablica” i slajd)</label>
       <div class="row" style="gap:14px;flex-wrap:wrap">
-        <label>Runda <select id="bRound"><option value="auto">Automatycznie (trwająca runda)</option>${roundOrderKeys().map(k=>{ const [e,n]=k.split("-"); const ev = S.comp && S.comp.events.find(x=>x.id===e), cnt = ev ? ev.rounds.length : 3; return `<option value="${k}"${bdCfg().round===k?" selected":""}>${esc(evName(e))} · ${rShort(+n,cnt)}</option>`; }).join("")}</select></label>
+        <label>Runda <select id="bRound"><option value="auto">Automatycznie (trwająca runda)</option>${isDanish()?`<option value="group"${bdCfg().round==="group"?" selected":""}>Runda 1: tylko bieżąca grupa</option><option value="people"${bdCfg().round==="people"?" selected":""}>Runda 1: tylko slajdy zawodników</option>`:""}${roundOrderKeys().map(k=>{ const [e,n]=k.split("-"); const ev = S.comp && S.comp.events.find(x=>x.id===e), cnt = ev ? ev.rounds.length : 3; return `<option value="${k}"${bdCfg().round===k?" selected":""}>${esc(evName(e))} · ${rShort(+n,cnt)}</option>`; }).join("")}</select></label>
         <label>Odświeżanie co (s)<input id="bSec" type="number" min="2" max="60" value="${bdCfg().sec}" style="width:80px"></label>
         <label>Na slajdach w trakcie rundy <select id="bSlides"><option value="pin"${bdCfg().slides==="pin"?" selected":""}>tylko tablica</option><option value="alt"${bdCfg().slides==="alt"?" selected":""}>tablica co drugi slajd</option><option value="normal"${bdCfg().slides==="normal"?" selected":""}>tablica jako zwykły slajd</option></select></label>
         <label>Po zakończeniu rundy zostaw jej wyniki (min) <input id="bHold" type="number" min="0" max="60" value="${bdCfg().hold??5}" style="width:80px"></label>
+        <label>Kilka rund naraz: zmieniaj co (s), 0 = nie zmieniaj <input id="bRot" type="number" min="0" max="300" value="${bdCfg().rot||0}" style="width:80px"></label>
+        <label${isDanish()?"":" hidden"}>Bieżąca grupa (R1) <select id="bGrp"><option value="auto">Automatycznie</option>${isDanish()?Array.from({length:dgCount()},(_,i)=>`<option value="${i+1}"${String(bdCfg().grp)===String(i+1)?" selected":""}>Grupa ${i+1}</option>`).join(""):""}</select></label>
         <label>Liczba osób na Tablicy <input id="bMax" type="number" min="4" max="200" value="${bdCfg().max||30}" style="width:80px"></label>
         <label>Finał (16 osób) <select id="bCols"><option value="2"${bdCfg().cols16!==1?" selected":""}>2 kolumny po 8</option><option value="1"${bdCfg().cols16===1?" selected":""}>1 kolumna</option></select></label>
       </div>
+      <div${isDanish()?"":" hidden"} style="margin-top:10px"><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="bPpl"${bdCfg().ppl?" checked":""} style="width:auto"> Slajdy zawodników z bieżącej grupy (R1): po kolei każdy zawodnik, potem „Teraz startują” i dwa rankingi</label>
+        <div class="row" style="gap:14px;flex-wrap:wrap;margin:6px 0 0 26px"><label>Czas na zawodnika (s) <input id="bPSec" type="number" min="3" max="120" value="${bdCfg().pSec||10}" style="width:80px"></label>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="bPAll"${bdCfg().pplAll?" checked":""} style="width:auto"> Pokazuj też osoby bez żadnego wyniku</label></div></div>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="bCh"${bdCfg().chances?" checked":""} style="width:auto"> Szanse na awans (SF) oraz na złoto i medal (F)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bBorder"${bdCfg().border!==false?" checked":""} style="width:auto"> Prawa kolumna w R1/SF: granica awansu (pewni / niepewni / bez szans)</label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="bStack"${bdCfg().stack!==false?" checked":""} style="width:auto"> Nazwisko wyśrodkowane, pod nim imię (odznaczone: „I. Nazwisko”)</label>
@@ -2291,7 +2785,7 @@ function renderAdmin(){
     <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Link z ustawieniami</h3>
       <p class="small" style="margin:0 0 10px">Link zapisuje wszystkie obecne ustawienia z tej przeglądarki: zawody, źródło (live/demo), tryb punktów, tablicę, slajdy, wybrane pojedynki. Kto go otworzy, widzi dokładnie ten widok, niezależnie od swoich zapisanych ustawień. Najpierw ustaw wszystko, potem wygeneruj link.</p>
       <div class="row" style="gap:14px;flex-wrap:wrap">
-        <label>Widok <select id="lRoute">${[["slajdy","Slajdy (rzutnik)"],["wyniki","Wyniki"],["tablica","Tablica"],["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]].map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>
+        <label>Widok <select id="lRoute">${[["slajdy","Slajdy (rzutnik)"],["wyniki","Wyniki"],["tablica","Tablica"]].concat(isDanish()?[["grupy","Grupy"]]:[]).concat(cfg.competitions.some(c=>c.league)?[["open","Generalka OPEN"],["liga","Konkurencje"],["kat","Kategorie"],["pojedynki","Pojedynki"]]:[]).map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>
         <label>Runda na slajdach <select id="lPin"><option value="">Automatycznie (trwające rundy)</option>${S.comp?S.comp.events.flatMap(ev=>ev.rounds.filter(r=>r.open).map(r=>`<option value="${r.key}">${esc(ev.name)} · ${esc(r.name)}</option>`)).join(""):""}</select></label>
       </div>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="lHc" checked style="width:auto"> Schowaj panel sterowania slajdów (przycisk ⚙ go przywraca)</label>
@@ -2299,19 +2793,28 @@ function renderAdmin(){
       <div class="row" style="margin-top:10px"><button class="btn" id="lGen" type="button">Generuj link</button><button class="btn ghost" id="lCopy" type="button" disabled>Kopiuj</button><a class="btn ghost" id="lOpen" target="_blank" rel="noopener" hidden>Otwórz</a></div>
       <textarea id="lOut" rows="3" readonly style="margin-top:8px;font-size:12px" placeholder="Tu pojawi się link"></textarea>
     </div>
+    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Plama na telewizorze</h3>
+      <p class="small" style="margin:0 0 10px">Zakryj plamę prostokątem, a slajdy i Tablica ułożą się nad nią na bieżąco. Obok plamy zostają logo, grupa i zegar. Działa na ekranie zdalnym oraz na slajdach i pełnym ekranie w tej przeglądarce. Najpierw ustaw telewizor na pełny ekran.</p>
+      <div class="row" style="gap:14px;flex-wrap:wrap;align-items:center"><button class="btn" id="hStart" type="button">Dopasuj do telewizora</button>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="hOn"${holeCfg().on?" checked":""} style="width:auto"> Omijaj plamę</label></div></div>
+    ${isDanish()?`<div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Czasy DNF (limit ${esc(fmtTime(LG.shared.cs).replace(/\.00$/,""))})</h3>
+      <p class="small" style="margin:0 0 10px">Jeden wiersz na zawodnika: imię i nazwisko, potem czasy jego prób DNF w kolejnych komórkach (np. 1:23.45). Może być też kilka wierszy na osobę. Kolumny z nazwą konkurencji są pomijane. Nie wklejaj tu udanych prób, bo te przychodzą z WCA Live. Dopóki brakuje czasu jakiegoś DNF, pasek jest oznaczony „≈”.</p>
+      <label>Wklej z Excela (działa w tej przeglądarce)<textarea id="dPaste" rows="4" placeholder="Jan Kowalski&#9;1:23.45&#9;0:58.10">${esc(LS.get("dnfPaste","")||"")}</textarea></label>
+      <label style="margin-top:8px">albo link CSV z Arkuszy Google (Plik → Udostępnij → Opublikuj w internecie → CSV), odświeżany co 30 s, trafia też na ekran zdalny<input id="dUrl" value="${esc(LS.get("dnfUrl","")||"")}" placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?output=csv"></label>
+      <p class="small" id="dStat" style="margin:8px 0 0"></p></div>`:""}
     ${rmAdminCard()}
     <label>Obsługiwane zawody (JSON: wcaId, name, search = fragment nazwy do wyszukania w WCA Live, league = liczyć klasyfikacje CFL)
       <textarea id="aComps" rows="8">${esc(JSON.stringify(cfg.competitions,null,2))}</textarea></label>
-    <label>Aliasy nazwisk: „nazwisko w WCA Live”: „nazwisko w klasyfikacji CF”
+    <label class="lgonly">Aliasy nazwisk: „nazwisko w WCA Live”: „nazwisko w klasyfikacji CF”
       <textarea id="aAliases">${esc(JSON.stringify(cfg.aliases,null,2))}</textarea></label>
-    <label>Dodatkowi członkowie kategorii
+    <label class="lgonly">Dodatkowi członkowie kategorii
       <textarea id="aExtra">${esc(JSON.stringify(cfg.extraMembers,null,2))}</textarea></label>
     <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Slajdy: co trafia do pokazu</h3>
-      <p class="small" style="margin:0 0 10px">Odznaczone slajdy wypadają z rotacji od razu, także gdy slajdy są otwarte w innej karcie tej przeglądarki. Pojedynki wybierasz niżej.</p>
+      <p class="small" style="margin:0 0 10px">Odznaczone slajdy wypadają z rotacji od razu, także gdy slajdy są otwarte w innej karcie tej przeglądarki. <span class="lgonly">Pojedynki wybierasz niżej.</span></p>
       <label style="margin-bottom:10px">Długość slajdu (s) <input id="aSlInt" type="number" min="4" max="120" value="${LS.get("slInt",12)}" style="width:80px"> <span class="small">tablica na żywo trwa 2× dłużej</span></label>
       <div class="slsel">${slideCatalogHtml()}</div>
     </div>
-    <div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Pojedynki na slajdach</h3>
+    <div class="card lgonly" style="padding:14px 16px"><h3 style="margin-bottom:8px">Pojedynki na slajdach</h3>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-bottom:10px"><input type="checkbox" id="aCharts"${chartsOn()?" checked":""} style="width:auto"> Wykresy szans w czasie (w kartach pojedynków i na slajdach)</label>
       <p class="small" style="margin:0 0 10px">Zaznaczone pojedynki trafiają do pokazu slajdów od razu, także gdy slajdy są otwarte w innej karcie tej przeglądarki.</p>
       <div style="display:grid;gap:6px">${(S.cfl?S.cfl.duels:[]).map(d=>`<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" data-duel="${esc(duelKey(d))}"${duelSel()[duelKey(d)]!==false?" checked":""} style="width:auto"> ${d.i+1}. ${esc(d.T.short)} · ${esc(placesTxt(d.places))} <span class="small">(${d.people.map(x=>esc(x.r.name.split(" ").slice(-1)[0])).join(", ")})${d.decided?" · rozstrzygnięte":""}</span></label>`).join("")||`<span class="small">Pojedynki pojawią się po wczytaniu wyników.</span>`}</div>
@@ -2319,7 +2822,7 @@ function renderAdmin(){
     </div>
     <label>Harmonogram rund (JSON, używany gdy WCA Live nie poda godzin), np. {"333-r1":"2026-12-13T09:00:00+01:00"}
       <textarea id="aSched" rows="4">${esc(JSON.stringify(cfg.schedule||{},null,2))}</textarea></label>
-    <label>Pojedynki (JSON)
+    <label class="lgonly">Pojedynki (JSON)
       <textarea id="aDuels" rows="10">${esc(JSON.stringify(cfg.duels,null,2))}</textarea></label>
     <label>Odświeżanie wyników co (sekundy)<input id="aRefresh" type="number" min="10" value="${cfg.refreshSec}"></label>
     <label>Adres API WCA Live<input id="aApi" value="${esc(cfg.api)}"></label>
@@ -2328,11 +2831,15 @@ function renderAdmin(){
   </div>`;
   const out = t => $("#aOut").textContent = t;
   rmAdminBind();
+  $("#hStart").onclick = holeStart; $("#hOn").onchange = e=>{ LS.set("hole", {...holeCfg(), on:e.target.checked, show:false}); holeApply(); };
+  if($("#dPaste")){ const st = ()=>{ const m = dnfTimes(); $("#dStat").textContent = (DNFQ.err?"Błąd linku: "+DNFQ.err+". ":"")+`Rozpoznano: ${m.size} os., ${[...m.values()].reduce((a,b)=>a+b.length,0)} czasów DNF.`; }; st();
+    $("#dPaste").oninput = e=>{ LS.set("dnfPaste", e.target.value); st(); };
+    $("#dUrl").onchange = async e=>{ LS.set("dnfUrl", e.target.value.trim()); DNFQ.at = null; await loadDnfSheet(); st(); }; }
   slideCatalogBind();
   $("#aSlInt").onchange=e=>{ const v = Math.max(4, Math.min(120, +e.target.value||12)); e.target.value = v; LS.set("slInt", v); SL.interval = v; out("Zapisano długość slajdu: "+v+" s."); };
   main.querySelectorAll("input[data-duel]").forEach(c=>c.onchange=()=>{ const s=duelSel(); s[c.dataset.duel]=c.checked; LS.set("duelSlides",s); });
-  const bSave = ()=>{ LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, max:Math.max(4,Math.min(200,+$("#bMax").value||30)), hold:Math.max(0,Math.min(60,+$("#bHold").value||0)), chances:$("#bCh").checked, need:$("#bNeed").checked, stack:$("#bStack").checked, border:$("#bBorder").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
-  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bMax","#bHold","#bCh","#bNeed","#bStack","#bBorder"].forEach(id=>$(id).onchange=bSave);
+  const bSave = ()=>{ DGQ.q = []; DGQ.until = 0; LS.set("board", {on:$("#bOn").checked, round:$("#bRound").value, sec:Math.max(2,Math.min(60,+$("#bSec").value||5)), slides:$("#bSlides").value, cols16:+$("#bCols").value, max:Math.max(4,Math.min(200,+$("#bMax").value||30)), hold:Math.max(0,Math.min(60,+$("#bHold").value||0)), rot:Math.max(0,Math.min(300,+$("#bRot").value||0)), grp:$("#bGrp").value, ppl:$("#bPpl").checked, pSec:Math.max(3,Math.min(120,+$("#bPSec").value||10)), pplAll:$("#bPAll").checked, chances:$("#bCh").checked, need:$("#bNeed").checked, stack:$("#bStack").checked, border:$("#bBorder").checked}); renderChrome(); out("Zapisano ustawienia tablicy."); };
+  ["#bOn","#bRound","#bSec","#bSlides","#bCols","#bMax","#bHold","#bRot","#bGrp","#bPpl","#bPSec","#bPAll","#bCh","#bNeed","#bStack","#bBorder"].forEach(id=>$(id).onchange=bSave);
   $("#aSkipDec").onchange=e=>LS.set("duelSkipDecided", e.target.checked);
   $("#lGen").onclick=()=>{ const u = makeViewLink({route:$("#lRoute").value, pin:$("#lPin").value||null, hc:$("#lHc").checked, na:$("#lNa").checked});
     $("#lOut").value = u; $("#lCopy").disabled = false; $("#lOpen").href = u; $("#lOpen").hidden = false; $("#lOut").select(); };
@@ -2376,7 +2883,7 @@ function buildSlides(){
   const bdSlide = {board:true, title:"Tablica na żywo", sub:"", html:()=>{ const v=bdBuild(true); bdSlide.title=v.title; bdSlide.sub=v.sub; return `<div id="bd" class="bd" data-slide="1" style="--fs:${BD.fs}px">${v.inner}</div>`; }};
   if(bdOn){ const v = bdBuild(true); bdSlide.title=v.title; bdSlide.sub=v.sub;
     if(bdMode==="pin") return [bdSlide];
-    const bk = bdPick()[1].key; fr = fr.filter(([,r])=>r.key!==bk); }
+    const bk = (bdPick()[1]||{}).key; fr = fr.filter(([,r])=>r.key!==bk); }
   if(SL.types.round) for(const [ev,r] of fr){
     const rows = r.results.filter(x=>x.attempts.length);
     const pages = Math.max(1, SL.pin ? Math.ceil(rows.length/per) : Math.min(3, Math.ceil(rows.length/per)));
@@ -2438,7 +2945,7 @@ function slideClass(kind, rows, n, from=0){
 function openSlides(){
   const el = $("#slides");
   if(el.hidden){ if(LINK && LINK.pin && !SL.linkPinUsed){ SL.linkPinUsed = true; SL.pin = LINK.pin; } else SL.pin = S.viewRound || null; }
-  el.hidden = false; document.body.style.overflow="hidden";
+  $("#bdPage")?.remove(); el.hidden = false; document.body.style.overflow="hidden";   // jedna #bd naraz
   SL.i = 0;
   if(SCREEN_KEY && RM.sl){ SL.pin = RM.sl.pin||null; SL.paused = !!RM.sl.p; SL.i = RM.sl.i||0; }
   drawSlide(); armSlide();
@@ -2447,7 +2954,7 @@ function openSlides(){
   try{ navigator.wakeLock && navigator.wakeLock.request("screen").catch(()=>{}); }catch(e){}
 }
 function closeSlides(){
-  const el = $("#slides"); el.hidden = true; document.body.style.overflow="";
+  const el = $("#slides"); el.hidden = true; el.innerHTML = ""; setTimeout(holeApply, 0); document.body.style.overflow="";
   clearTimeout(SL.timer); cancelAnimationFrame(SL.raf);
   if(document.fullscreenElement && !SCREEN_KEY) document.exitFullscreen().catch(()=>{});
 }
@@ -2487,13 +2994,13 @@ function drawSlide(){
       <label>Zmiana slajdu co <input type="number" id="slInt" min="4" max="120" value="${SL.interval}"> s</label>
       <label><input type="checkbox" data-t="board"${SL.types.board?" checked":""}> Tablica na żywo</label>
       <label><input type="checkbox" data-t="round"${SL.types.round?" checked":""}> Wyniki bieżących rund</label>
-      <label><input type="checkbox" data-t="open"${SL.types.open?" checked":""}> Generalka OPEN</label>
-      <label><input type="checkbox" data-t="league"${SL.types.league?" checked":""}> Liga: konkurencja bieżącej rundy</label>
-      <label><input type="checkbox" data-t="cat"${SL.types.cat?" checked":""}> Kategorie</label>
-      <label><input type="checkbox" data-t="duels"${SL.types.duels?" checked":""}> Pojedynki (wybór w panelu Admin)</label>
+      <label class="lgonly"><input type="checkbox" data-t="open"${SL.types.open?" checked":""}> Generalka OPEN</label>
+      <label class="lgonly"><input type="checkbox" data-t="league"${SL.types.league?" checked":""}> Liga: konkurencja bieżącej rundy</label>
+      <label class="lgonly"><input type="checkbox" data-t="cat"${SL.types.cat?" checked":""}> Kategorie</label>
+      <label class="lgonly"><input type="checkbox" data-t="duels"${SL.types.duels?" checked":""}> Pojedynki (wybór w panelu Admin)</label>
       <label><input type="checkbox" id="slSmooth"${SL.smooth?" checked":""}> Płynne przejścia między slajdami</label>
     </div>`;
-  SL.lastI = SL.i;
+  SL.lastI = SL.i; holeVars();
   if(s && s.board) bdAfter(bdFirst);
   $("#slPrev").onclick=()=>goSlide(-1);
   $("#slNext").onclick=()=>goSlide(1);
@@ -2608,7 +3115,7 @@ function rmApply(txt){
   cfg = Object.assign({}, CONFIG, LS.get("cfg",{}) || {});
   SL.interval = LS.get("slInt",12); SL.smooth = LS.get("slSmooth",false);
   SL.types = Object.assign({round:true,open:true,league:true,cat:true,duels:true,board:true}, LS.get("slTypes",{}));
-  RM.sl = st.sl || null;
+  RM.sl = st.sl || null; holeApply();
   let reload = false, redraw = false;
   if(st.comp && st.comp!==S.compId && cfg.competitions.some(c=>c.wcaId===st.comp)){ S.compId = st.comp; S.comp = null; S.roundCache = {}; S.prevTotals = {}; S.liveId = {}; reload = true; }
   if(st.src && st.src!==S.source){ S.source = st.src; S.comp = null; reload = true; }
@@ -2645,7 +3152,7 @@ function rmListen(){
 }
 function rmInit(){
   if(!SCREEN_KEY){
-    try{ RM.bc = new BroadcastChannel("cflive-remote"); }catch(e){}
+    try{ RM.bc = new BroadcastChannel(LS_NS+"remote"); }catch(e){}
     window.addEventListener("hashchange", ()=>rmPush());
     rmBadge(); rmPush(true);
     setInterval(()=>{ const c=rmCfg(); if(c.on && !c.paused) rmSend(true); }, 20*60*1000); // odświeża stan w pamięci serwera
@@ -2659,7 +3166,7 @@ function rmInit(){
   document.addEventListener("fullscreenchange", ()=>{ $("#rmFs").hidden = !!document.fullscreenElement; });
   let idleT = null; const wake = ()=>{ document.documentElement.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(()=>document.documentElement.classList.add("idle"), 3000); };
   document.addEventListener("mousemove", wake); wake();
-  try{ RM.bc = new BroadcastChannel("cflive-remote"); RM.bc.onmessage = e=>{ try{ const st = JSON.parse(e.data); if(st) rmApply(st); }catch(_){} }; }catch(e){}
+  try{ RM.bc = new BroadcastChannel(LS_NS+"remote"); RM.bc.onmessage = e=>{ try{ const st = JSON.parse(e.data); if(st) rmApply(st); }catch(_){} }; }catch(e){}
   rmPoll().then(ok=>{ if(!ok) rmDot("Brak połączenia z pilotem · łączę ponownie"); rmListen(); });
   // zabezpieczenie: gdy strumień milczy > 2 min, połącz od nowa i dociągnij brakujące wiadomości
   setInterval(async ()=>{ if(Date.now()-RM.seen > 120000){ await rmPoll(); rmListen(); } }, 30000);
@@ -2675,6 +3182,7 @@ async function refresh(full){
     S.comp = demoSnapshot(S.demoStep); S.err=null; S.updated=new Date();
   } else {
     S.loading = true; renderChrome();
+    if(isDanish()) await Promise.all([loadGroups(), loadDnfSheet()]);
     try{ S.comp = await loadLive(full); S.err=null; S.updated=new Date(); }
     catch(e){ S.err = e.message || String(e); }
     S.loading = false;

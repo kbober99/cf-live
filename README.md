@@ -15,3 +15,5 @@ Predykcje CFL Final Stryków 2026 (dashboard symulacji): https://kbober99.github
 - `gls/index.html` to ta sama aplikacja z profilem ligi GLS (punktacja GLS 2026, OPEN + Seniorzy z 3x3, motyw GLS). Strona: https://kbober99.github.io/cf-live/gls/
 - `gls/predykcje.html` to dashboard symulacji GLS Gdańsk Final 2026 (10 000 przebiegów).
 - Budowanie: `python3 src/build_gls.py` (dane w `src/gls/`: klasyfikacje przed finałem z gls.pawelduraj.dev, lista zgłoszeń, rundy, modele KDE). Skrypty symulacji i punktacji GLS w `src/gls/model/`.
+
+BrizZon Sylwester Open 2026: https://kbober99.github.io/cf-live/brizzon/ (`brizzon/index.html`, budowane `src/build_brizzon.py`; dane w `src/brizzon/` z publicznego WCIF i historii WCA przez `src/brizzon/prep.py`).

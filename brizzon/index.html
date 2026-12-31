@@ -880,24 +880,35 @@ function sharedUsed(comp, key){
 }
 /* arkusz z czasami DNF: wiersz = zawodnik i dowolna liczba czasów; nazwy konkurencji, nagłówki i puste komórki są pomijane */
 const DNFQ = {src:null, map:new Map(), csv:"", err:"", at:null};
+const DNF_EV = /^(777|7x7(x7)?|333(bf)?|3x3(x3)?|3bld|bld|blindfolded|clock|zegar|minx|mega(minx)?|sq-?1|sq|square-?1?)$/i;
+/* „1:23.45”, „1:23,45”, „83.45”, „83” (sekundy), same cyfry od 3 jak w WCA Live („12345” = 1:23.45); Excel z trzema polami (1:23:45, 1:23:00) = minuty:sekundy:setne, bo limit to 35 min */
 function parseSheetTime(c){
-  const t = String(c).trim().replace(/^DNF\s*\(?/i,"").replace(/\)$/,"").replace(",",".");
-  if(/^(777|7x7(x7)?|333bf|3x3.*|bld|clock|minx|mega.*|sq-?1|square.*)$/i.test(t)) return 0;
+  const t = String(c).trim().replace(/s$/i,"").replace(",","."); if(DNF_EV.test(t)) return 0;
+  if(/^\d{3,7}$/.test(t)){ const q = t.padStart(7,"0"); return +q.slice(0,3)*6000 + +q.slice(3,5)*100 + +q.slice(5); }
   const m = t.match(/^(?:(\d+):)?(?:(\d+):)?(\d+(?:\.\d+)?)$/); if(!m) return 0;
-  const h = m[2]!=null ? +m[1] : 0, mi = m[2]!=null ? +m[2] : +(m[1]||0);
-  return Math.round((h*3600 + mi*60 + +m[3])*100);
+  if(m[2]!=null) return +m[1] ? +m[1]*6000 + +m[2]*100 + Math.floor(+m[3]) : Math.round((+m[2]*60 + +m[3])*100);
+  return Math.round((+(m[1]||0)*60 + +m[3])*100);
 }
+/* wiersz = zawodnik (imię i nazwisko w dowolnej kolejności, także w dwóch komórkach, albo samo nazwisko) i jego czasy; separator dowolny: tabulator, spacja, średnik, przecinek.
+   Wiersz bez nazwiska z samymi czasami i nazwą konkurencji należy do osoby powyżej. „#3 8345” = numer na liście i setne sekundy (skrót wysyłany na ekran zdalny) */
 function parseSheet(txt){
-  const out = new Map(), names = new Set(DATA.roster.map(p=>aliasKey(p.name)));
+  const out = new Map(), W = q => norm(q).split(/[^\p{L}]+/u).filter(Boolean), ros = DATA.roster.map(p=>({k:aliasKey(p.name), w:W(p.name)})), cnt = {};
+  ros.forEach(p=>{ const l = p.w[p.w.length-1]; cnt[l] = (cnt[l]||0)+1; }); out.bad = []; let cur = null;
   for(const line of String(txt||"").split(/\r?\n/)){
-    const sep = line.includes("\t") ? "\t" : line.includes(";") ? ";" : ",";
-    const cells = sep==="," ? (line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[]).map(c=>c.replace(/,$/,"")) : line.split(sep);
-    const cl = cells.map(c=>c.trim().replace(/^"|"$/g,"").trim()), i = cl.findIndex(c=>names.has(aliasKey(c))); if(i<0) continue;
-    const k = aliasKey(cl[i]), ts = cl.filter((_,j)=>j!==i).map(parseSheetTime).filter(v=>v>0);
-    out.set(k, (out.get(k)||[]).concat(ts));
+    if(!line.trim()) continue; const id = line.match(/^#(\d+)((?: \d+)+)$/);
+    if(id && ros[+id[1]]){ const k = ros[+id[1]].k; out.set(k, (out.get(k)||[]).concat(id[2].trim().split(" ").map(Number))); continue; }
+    const tk = line.split(/[\t;"()|\/]+|\s+/).flatMap(t=>{ t = t.replace(/^,+|,+$/g,""); return /,/.test(t) && !/^\d+(:\d+)*,\d{1,2}$/.test(t) ? t.split(",") : [t]; }).filter(Boolean);
+    const ev = t => DNF_EV.test(t) || /^(dnf|dns|best|avg|ao5|mo3|próba|proba|s|sek)$/i.test(t), ws = new Set(tk.filter(t=>!ev(t)).flatMap(W));
+    const hit = ros.find(p=>p.w.every(w=>ws.has(w))) || ros.find(p=>cnt[p.w[p.w.length-1]]===1 && ws.has(p.w[p.w.length-1]));
+    let from = 0; if(hit){ cur = hit.k; from = tk.findIndex(t=>W(t).some(w=>hit.w.includes(w))); } else if(ws.size) cur = null;   // liczby przed nazwiskiem to np. numer wiersza
+    const ts = tk.slice(from).map(parseSheetTime).filter(v=>v>0);
+    if(!cur){ if(ts.length && !/zawodnik|nazwisko|konkurencja/i.test(line)) out.bad.push(line.trim().slice(0,40)); continue; }
+    if(hit || ts.length) out.set(cur, (out.get(cur)||[]).concat(ts));
   }
   return out;
 }
+/* wklejka w skrócie dla ekranu zdalnego: tylko numery na liście i czasy (limit wiadomości 4 KB) */
+function dnfCompact(){ const m = parseSheet(LS.get("dnfPaste","")||""); return DATA.roster.map((p,i)=>{ const t = m.get(aliasKey(p.name)); return t && t.length ? "#"+i+" "+t.join(" ") : ""; }).filter(Boolean).join("\n"); }
 function dnfTimes(){ const src = (LS.get("dnfPaste","")||"")+"\n"+DNFQ.csv; if(DNFQ.src!==src){ DNFQ.src = src; DNFQ.map = parseSheet(src); } return DNFQ.map; }
 async function loadDnfSheet(){
   const u = LS.get("dnfUrl","") || cfg.dnfUrl; if(!u){ DNFQ.csv = ""; DNFQ.err = ""; return; }
@@ -1245,7 +1256,7 @@ function simRest(comp, start, rnd, gauss){
 
 /* ---------- DEMO: symulacja finału na podstawie wyników zawodników z WCA (2025–2026) ---------- */
 function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const DEMO_SEED = 81447;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
+const DEMO_SEED = 777469;   // losowanie demo; build.py wstawia nowe ziarno przy każdej publikacji
 let DEMO_FULL = null;
 function simulateDemo(seed){
   const rnd = mulberry(seed), gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
@@ -1847,6 +1858,7 @@ window.addEventListener("storage", e=>{ if(e.key===LS_NS+"slInt"){ SL.interval =
   if(e.key && (e.key.startsWith(LS_NS+"duel") || e.key===LS_NS+"slideSel" || e.key===LS_NS+"charts" || e.key===LS_NS+"board") && !$("#slides").hidden) drawSlide();
   if(e.key===LS_NS+"board" && route()==="tablica") render();
   if(e.key===LS_NS+"hole") holeApply();
+  if((e.key===LS_NS+"dnfPaste" || e.key===LS_NS+"dnfUrl") && S.comp){ if(!$("#slides").hidden) drawSlide(); else if(route()!=="admin") render(); }
   if(e.key===LS_NS+"ptsMode"){ recalcCFL(); if(!$("#slides").hidden) drawSlide(); else if(route()!=="admin") render(); } });
 function ctxAlive(k,e){ return S.cfl && S.cfl.aliveEv ? S.cfl.aliveEv(k,e) : false; }
 function recalcCFL(){ if(!S.comp) return; S.cfl = computeCFL(S.comp); attachLive(); }
@@ -2799,10 +2811,10 @@ function renderAdmin(){
       <div class="row" style="gap:14px;flex-wrap:wrap;align-items:center"><button class="btn" id="hStart" type="button">Dopasuj do telewizora</button>
       <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="hOn"${holeCfg().on?" checked":""} style="width:auto"> Omijaj plamę</label></div></div>
     ${isDanish()?`<div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">Czasy DNF (limit ${esc(fmtTime(LG.shared.cs).replace(/\.00$/,""))})</h3>
-      <p class="small" style="margin:0 0 10px">Jeden wiersz na zawodnika: imię i nazwisko, potem czasy jego prób DNF w kolejnych komórkach (np. 1:23.45). Może być też kilka wierszy na osobę. Kolumny z nazwą konkurencji są pomijane. Nie wklejaj tu udanych prób, bo te przychodzą z WCA Live. Dopóki brakuje czasu jakiegoś DNF, pasek jest oznaczony „≈”.</p>
-      <label>Wklej z Excela (działa w tej przeglądarce)<textarea id="dPaste" rows="4" placeholder="Jan Kowalski&#9;1:23.45&#9;0:58.10">${esc(LS.get("dnfPaste","")||"")}</textarea></label>
+      <p class="small" style="margin:0 0 10px">Jeden wiersz na zawodnika: nazwisko, potem czasy jego prób DNF, np. „Kowalski 1:23.45 58.10”. Można wkleić komórki z Excela albo pisać ręcznie ze spacjami. Może być kilka wierszy na osobę, nazwy konkurencji są pomijane. Same cyfry działają jak w WCA Live: 12345 = 1:23.45. Nie wklejaj tu udanych prób, bo te przychodzą z WCA Live. Dopóki brakuje czasu jakiegoś DNF, pasek jest oznaczony „≈”.</p>
+      <label>Wklej z Excela albo wpisz (trafia też na ekran zdalny)<textarea id="dPaste" rows="4" placeholder="Jan Kowalski&#9;1:23.45&#9;0:58.10">${esc(LS.get("dnfPaste","")||"")}</textarea></label>
       <label style="margin-top:8px">albo link CSV z Arkuszy Google (Plik → Udostępnij → Opublikuj w internecie → CSV), odświeżany co 30 s, trafia też na ekran zdalny<input id="dUrl" value="${esc(LS.get("dnfUrl","")||"")}" placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?output=csv"></label>
-      <p class="small" id="dStat" style="margin:8px 0 0"></p></div>`:""}
+      <p class="small" id="dStat" style="margin:8px 0 0;white-space:pre-line"></p></div>`:""}
     ${rmAdminCard()}
     <label>Obsługiwane zawody (JSON: wcaId, name, search = fragment nazwy do wyszukania w WCA Live)
       <textarea id="aComps" rows="8">${esc(JSON.stringify(cfg.competitions,null,2))}</textarea></label>
@@ -2833,7 +2845,7 @@ function renderAdmin(){
   const out = t => $("#aOut").textContent = t;
   rmAdminBind();
   $("#hStart").onclick = holeStart; $("#hOn").onchange = e=>{ LS.set("hole", {...holeCfg(), on:e.target.checked, show:false}); holeApply(); };
-  if($("#dPaste")){ const st = ()=>{ const m = dnfTimes(); $("#dStat").textContent = (DNFQ.err?"Błąd linku: "+DNFQ.err+". ":"")+`Rozpoznano: ${m.size} os., ${[...m.values()].reduce((a,b)=>a+b.length,0)} czasów DNF.`; }; st();
+  if($("#dPaste")){ const st = ()=>{ const m = dnfTimes(); $("#dStat").textContent = (DNFQ.err?"Błąd linku: "+DNFQ.err+". ":"")+`Rozpoznano: ${m.size} os., ${[...m.values()].reduce((a,b)=>a+b.length,0)} czasów DNF.`+[...m].filter(x=>x[1].length).map(([k,t])=>`\n${(DATA.roster.find(p=>aliasKey(p.name)===k)||{}).name}: ${t.map(v=>fmtTime(v)).join(", ")}`).join("")+(m.bad.length?"\nNie rozpoznano nazwiska: "+m.bad.join(" | "):"")+(S.source==="demo"?"\nUwaga: włączone jest demo, a czasy DNF liczą się tylko w trybie Live.":""); }; st();
     $("#dPaste").oninput = e=>{ LS.set("dnfPaste", e.target.value); st(); };
     $("#dUrl").onchange = async e=>{ LS.set("dnfUrl", e.target.value.trim()); DNFQ.at = null; await loadDnfSheet(); st(); }; }
   slideCatalogBind();
@@ -3046,10 +3058,11 @@ function rmView(){ const r = route(); if(r!=="admin") RM.lastView = r; return RM
 function rmState(){
   const ls = {}; LINK_KEYS.forEach(k=>{ if(k!=="demoStep2") ls[k] = LS.raw(k); });
   if(ls.cfg && !Object.keys(ls.cfg).length) ls.cfg = null;
+  if(isDanish()) ls.dnfPaste = dnfCompact();
   return {v:1, t:Date.now(), comp:S.compId, src:S.source, demo:S.demoStep, play:!!S.demoPlay, view:rmView(),
     sl:{pin:SL.pin||null, i:SL.i, p:!!SL.paused}, ls};
 }
-function rmOnSet(k){ if(LINK_KEYS.includes(k) && k!=="demoStep2" || k.startsWith("src:")) rmPush(); }
+function rmOnSet(k){ if(k==="dnfPaste"){ clearTimeout(RM.pubT); RM.pubT = setTimeout(()=>rmSend(false), 2500); return; } if(LINK_KEYS.includes(k) && k!=="demoStep2" || k.startsWith("src:")) rmPush(); }
 function rmPush(now){ if(SCREEN_KEY) return; const c = rmCfg(); if(!c.on || c.paused || !c.key) return;
   clearTimeout(RM.pubT); RM.pubT = setTimeout(()=>rmSend(false), now?0:500); }
 async function rmSend(force){
